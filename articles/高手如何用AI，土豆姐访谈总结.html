@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高手如何用AI，土豆姐访谈总结 · 胡运奇</title>
+<meta name="description" content="高手如何用AI，土豆姐访谈总结 —— 胡运奇的文章分享。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">胡运奇<span class="logo-dot">.</span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html#articles">← 返回文章列表</a>
+    </div>
+  </div>
+</nav>
+<main class="article-page">
+  <header class="article-head">
+    <span class="article-kicker">📄 文章分享</span>
+    <h1 class="article-title">高手如何用AI，土豆姐访谈总结</h1>
+  </header>
+  <article class="article-body">
+<h4>高手如何用AI，土豆姐访谈总结</h4>
+<p>最近AI圈最火的人物莫过于土豆姐了，SpaceXSI首席工程师土豆姐（Lauren Tan），带着这个狂得没边的演讲《所有代码都是一坨（除了我的）》标题登上了AI Engineer CODE大会，她在技术分享会上狂言“除了我做的代码，其他人做的都是屎！”，以及十月份她一个人惊人的产出了3000+个PR，于是演讲内容在全网疯传。</p>
+<p>据她说，上月她一个人就提交了3000个PR。</p>
+<p>啥概念呢？上个月，整个Grok Bot团队一共提交了交付了1.1万个PR（撤回率只有0.5%）。</p>
+<p>土豆姐做AI前是学金融的，和AI一点都不搭边。这和我之前学工商管理，只接触过python，并无丰富的代码经验有很大相似，于是我迫不及待去看了她的访谈。（原地址）</p>
+<p>看完我缓了好一会儿——原来真正会用AI的人，思路跟普通人完全是反着来的。</p>
+<p>看完整场，我把她那些反常识的操作整理了一下。每一条都挺扎心的，因为你一边看一边会发现：自己过去用AI的方式，基本全是反着来的。</p>
+<h4>一、代码库不干净，AI只会越写越烂</h4>
+<p>土豆姐把代码库比作一座花园。</p>
+<p>花园里要是杂草丛生，全是临时补丁、废弃代码、各种技术债，那AI进来之后会把这些"垃圾"当成既有规范，照着模仿，越写越多。她有句话特别狠：如果你AI编程的产出就是一坨，那把这套流程自动化，只会制造出更多垃圾。</p>
+<p>所以在她的逻辑里，现在工程师最重要的工作反而不是写代码，而是当"园艺师"——不停清理杂草，给新代码腾出干净的土壤。</p>
+<p>这也解释了那个反直觉的现象：很多人拼命给AI塞提示词、加规则，想让AI写出好代码，结果代码库本身一塌糊涂，AI自然写不出好东西。问题不在AI，在环境。</p>
+<h4>二、别老往AGENTS.md里补规则</h4>
+<p>这条最戳我。</p>
+<p>大多数人（包括我自己）遇到AI犯错，第一反应就是打开AGENTS.md，补一句"以后不要这么写"。土豆姐直接泼冷水：自然语言规则得靠AI自己去理解、去遵守，实际上用处不大。</p>
+<p>她的做法是反过来——把每一条教训都变成"确定性的检查"。Agent老是引用错代码，就加一条Lint规则；某个API总被误用，就直接重新设计这个API，从架构层面消灭犯错的可能。总之让AI想犯错都犯不了，而不是靠嘴皮子劝它别犯错。</p>
+<p>这个逻辑挺朴素的：与其天天教育一个人，不如把路修好，让他只能走对的那条。</p>
+<h4>三、禁掉99%的代码注释</h4>
+<p>这个更狠。</p>
+<p>土豆姐在Cursor工作的时候吃过亏。当时他们的客户端是Electron架构，Agent特别爱用setTimeout、requestAnimationFrame这类定时器去打补丁，结果定时器反复创建又销毁，垃圾回收频繁，应用卡得不行。更要命的是，Agent还会在旁边写一大堆注释，解释自己为什么非得这么写。</p>
+<p>然后下一个Agent来了，看到这些代码和注释，觉得"哦，原来有道理啊"，于是接着照葫芦画瓢。临时补丁就这么越滚越多。</p>
+<p>所以她现在在Grok Bot里干脆禁掉了差不多99%的代码注释，改用Lint规则直接检查代码有没有问题，再通过明确的报错，逼着Agent去修根本原因，而不是写注释解释自己。</p>
+<p>这招反直觉，但细想有道理：注释本质上是"解释"，规则是"约束"。前者是商量的语气，后者没有商量余地。</p>
+<h4>四、不让AI写它容易写错的东西</h4>
+<p>土豆姐的团队在自研框架Dune里做了不少"预防性设计"，最典型的是useEffect。</p>
+<p>写过React的都懂，这个Hook要用对特别讲究，依赖数组、清理逻辑，稍不留神就出bug。用她的话说，"要想用好useEffect得先读个博士"。</p>
+<p>那怎么办？很简单——在产品代码里直接禁用useEffect，只允许在框架内部特定的API里用，一了百了。</p>
+<p>翻译一下就是：与其指望AI每次都能正确使用一个复杂的API，不如从一开始就别给它犯错的机会。</p>
+<h4>五、让AI自己验证自己</h4>
+<p>土豆姐说，现在她们团队很大一部分代码审查工作，已经转移到了"验证"环节。以前是人肉review代码，现在看的是截图、录屏、状态图，还有形式化验证的结果。</p>
+<p>具体来说，团队会给Agent提供运行应用的能力，还有Chrome DevTools这类调试工具；甚至给Agent做了一张"功能地图"，类似网站的Sitemap，让AI不用再猜你说的"左边侧边栏下面那个东西"到底是啥。</p>
+<p>她还提了个数字：身边有开发者70%的Token都花在验证上了，她自己现在也差不多。</p>
+<p>这个数字挺有意思。大部分人的Token都砸在"让AI生成"上，高手反而把Token砸在"验证AI有没有做对"上。</p>
+<p>看完这个访谈，我最大的感受是：我们大多数人把AI当成一个"更聪明的实习生"，拼命给它下指令；而土豆姐这批人，是把AI当成流水线上的一个环节，然后把大力气花在设计这个环节周围的护栏、质检和流水线本身。</p>
+<p>一个月3000个PR背后，不是什么玄乎的提示词技巧，而是六个月时间里，一点点把"低信任的工作环境"改造成"高信任的环境"。</p>
+<p>这套东西普通人确实很难照搬。但它至少提醒了我一件事：要是你总觉得AI"差点意思"，先别急着换工具、换提示词，回头看看自己喂给它的那片"花园"，是不是早就杂草丛生了。</p>
+  </article>
+</main>
+<footer class="footer">
+  <p>用铅笔和代码，一点一点画出来 ✏️</p>
+  <p class="footer-name">胡运奇 · 作品集</p>
+</footer>
+</body>
+</html>
