@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品 · 胡运奇</title>
+<meta name="description" content="胡运奇的 7 个作品：Easy CRM、B2B 获客雷达、Hooker、B站播放量预测、营销工作流优化，以及我的 Skill 和文章。全部独立开发，全部来自真实业务问题。">
+<meta name="keywords" content="胡运奇,作品,Easy CRM,B2B获客雷达,Hooker,B站播放量预测,自动化工作流,AI软件开发">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="作品 · 胡运奇">
+<meta property="og:description" content="Easy CRM、B2B 获客雷达、Hooker、B站播放量预测、营销工作流优化——5 个从 0 到 1 的项目，加上我的 Skill 和文章。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="作品 · 胡运奇">
+<meta name="twitter:description" content="Easy CRM、B2B 获客雷达、Hooker、B站播放量预测、营销工作流优化——5 个从 0 到 1 的项目，加上我的 Skill 和文章。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"胡运奇的作品","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Easy CRM","description":"给销售团队用的轻量客户管理系统","url":"works.html#easy-crm"}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"B2B 获客雷达","description":"搜索、AI 筛选、自动触达的批量获客工具","url":"works.html#b2b-leadradar"}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Hooker","description":"抖音/小红书/快手自动获客","url":"works.html#hooker"}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"B站播放量预测","description":"发视频前让 AI 给稿件打分","url":"works.html#bilibili-predictor"}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"营销工作流优化","description":"表格自动流转，把成本从两小时砍到 20 分钟","url":"works.html#marketing-workflow"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"我的 Skill","description":"沉淀成可复用 AI 技能的方法","url":"works.html#my-skills"}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"我的文章","description":"5 篇用 AI 做业务的实战文章","url":"works.html#my-articles"}}]}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html" aria-current="page">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+
+  <section class="phero" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 02 — 我的作品 )</span>
+      <h1 class="display">五个项目，<br>两个专题</h1>
+      <p class="phero__sub">从 CRM 到预测工具，从获客脚本到自动化工作流——全部独立开发，全部来自真实业务里被浪费掉的时间。</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track display">
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+    </div>
+  </div>
+
+  <section class="pitch" id="pitch" data-rail="开场" data-pose="0.78,0.4,0.6,0.2,0.4,0.2">
+    <div class="wrap">
+      <p class="lede" data-scrub>先说结论：我做的每个工具，都来自真实业务里被浪费掉的时间。重复的表格、靠人肉翻找的客户、猜不到结果的视频——我把它们变成了能跑的程序。</p>
+      <div class="cols">
+        <p data-reveal>这里没有拿来练手的玩具项目。Easy CRM 管着真实的销售数据，Hooker 在真实手机上跑过自动获客，B站预测工具每天被真实的创作者使用。</p>
+        <p data-reveal>所有项目都有完整的文档、截图和 GitHub 仓库——像看一份产品说明书一样看作品，比听我自我介绍更实在。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" data-rail="作品" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 全部作品 )</span>
+        <h2 class="display" data-reveal>5 个项目 + 2 个专题<br><span class="accent">逐个看</span></h2>
+      </header>
+      <div class="details">
+        <article class="detail" id="easy-crm" data-reveal>
+          <span class="mono detail__n">01</span>
+          <h3 class="display">Easy CRM</h3>
+          <div class="detail__copy">
+            <p class="detail__line">给销售团队用的轻量客户管理系统，双击即用，不用部署。</p>
+            <p>Python + Flask + SQLite 做的 Web 应用，桌面版双击即用。六大统计卡掌握全局，订单趋势与客户等级图表直观展示；销售数据按人隔离，越权访问直接 403；客户 30/90 天流失自动检测提醒；RBAC 五级角色、52 个权限点，137 条回归断言保证质量。</p>
+            <ul class="chips"><li class="chip mono">Python</li><li class="chip mono">Flask</li><li class="chip mono">SQLite</li><li class="chip mono">RBAC 权限</li><li class="chip mono">数据可视化</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/easy-crm" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="b2b-leadradar" data-reveal>
+          <span class="mono detail__n">02</span>
+          <h3 class="display">B2B 获客雷达</h3>
+          <div class="detail__copy">
+            <p class="detail__line">搜索、AI 筛选、自动触达一条龙的批量获客工具。</p>
+            <p>纯 Python 标准库开发，零第三方依赖。8 个搜索源（Serper、Bing、企查查、天眼查、LinkedIn、CNBizAPI、高德）按关键词批量搜企业；抓取官网自动回填电话邮箱；AI 自动筛出高意向客户、分组入库；一键生成开发信、微信话术、电话开场白。内置登录鉴权、多用户支持与 Excel 导出。</p>
+            <ul class="chips"><li class="chip mono">Python 标准库</li><li class="chip mono">8 搜索源</li><li class="chip mono">AI 筛选</li><li class="chip mono">AI 触达</li><li class="chip mono">Excel 导出</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/b2b-leadradar" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="hooker" data-reveal>
+          <span class="mono detail__n">03</span>
+          <h3 class="display">Hooker</h3>
+          <div class="detail__copy">
+            <p class="detail__line">抖音 / 小红书 / 快手 / 视频号自动获客：脚本采集 + AI 私信。</p>
+            <p>Web 管理端 + Node.js 后端 + AutoX.js 手机端的三层架构。41 个任务、274 个参数全部配置驱动，不用改一行代码；抖音截流、自动私信、弹幕采集在真机上验证过；AI 话术支持 DeepSeek、豆包、智谱多家服务商；带激活码与模拟支付，可交付使用。</p>
+            <ul class="chips"><li class="chip mono">Node.js</li><li class="chip mono">AutoX.js</li><li class="chip mono">配置驱动</li><li class="chip mono">AI 话术</li><li class="chip mono">真机验证</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/Hooker" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="bilibili-predictor" data-reveal>
+          <span class="mono detail__n">04</span>
+          <h3 class="display">B站播放量预测</h3>
+          <div class="detail__copy">
+            <p class="detail__line">发视频之前，先让 AI 给稿件打分。</p>
+            <p>纯前端应用，输入稿件让 AI 锐评：0–100 热力值预估、按分区差异化判断、逐句定位掉点、给出 1–3 个优先动作、留存趋势预估。历史记录存本地，一键导出 Word（重点黄高亮 + 问题红批注）。自动识别 DeepSeek、OpenAI、Kimi、通义、智谱等 API，已部署在 Cloudflare Pages。</p>
+            <ul class="chips"><li class="chip mono">纯前端</li><li class="chip mono">多模型 API</li><li class="chip mono">Word 导出</li><li class="chip mono">Cloudflare Pages</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/bilibili-hot-predictor" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="marketing-workflow" data-reveal>
+          <span class="mono detail__n">05</span>
+          <h3 class="display">营销工作流优化</h3>
+          <div class="detail__copy">
+            <p class="detail__line">表格自动流转，把成本从两小时砍到 20 分钟。</p>
+            <p>给公司设计的营销活动提效方案：原来 8 个环节各填各的表，现在只填一处，数据库表 + XLOOKUP 自动取数，缺失项标红提醒。交付 Excel 工作流、演示版网页，可对接飞书实现自动推送。</p>
+            <ul class="chips"><li class="chip mono">Excel 工作流</li><li class="chip mono">XLOOKUP</li><li class="chip mono">流程设计</li><li class="chip mono">飞书对接</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/marketing-activity-workflow" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="my-skills" data-reveal>
+          <span class="mono detail__n">06</span>
+          <h3 class="display">我的 Skill</h3>
+          <div class="detail__copy">
+            <p class="detail__line">把方法沉淀成可复用的 AI 技能，让 AI 按你的套路干活。</p>
+            <p>两个实战 Skill：skill-maker——教 AI 按标准流程从 0 到 1 产出新技能；teacher-explainer——让 AI 用费曼学习法把复杂概念讲透。都在真实协作中反复打磨过。</p>
+            <ul class="chips"><li class="chip mono">Skill Maker</li><li class="chip mono">Teacher Explainer</li><li class="chip mono">提示词工程</li></ul>
+            <a class="link mono" href="skills.html" data-cursor="打开">了解我的 Skill <b>→</b></a>
+            <a class="link mono" href="https://github.com/hudashuai36493729/teacher-skill" target="_blank" rel="noopener" data-cursor="打开">teacher-explainer 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="my-articles" data-reveal>
+          <span class="mono detail__n">07</span>
+          <h3 class="display">我的文章</h3>
+          <div class="detail__copy">
+            <p class="detail__line">5 篇实战文章：用 AI 做业务的真实经验，不端不装。</p>
+            <p>从 B2B 获客、内容创作到自动化工作流，把项目里踩过的坑和验证过的方法写成文章。不是教程搬运，是亲手做出来的复盘。</p>
+            <ul class="chips"><li class="chip mono">AI 获客</li><li class="chip mono">自动化</li><li class="chip mono">内容创作</li></ul>
+            <a class="link mono" href="articles.html" data-cursor="打开">阅读全部文章 <b>→</b></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" data-rail="怎么做" data-pose="0.8,0.5,0.6,0.3,-0.4,-0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 我的打法 )</span>
+        <h2 class="display" data-reveal>从想法到能跑<br>四步走</h2>
+      </header>
+      <ol class="steps">
+        <li data-reveal style="--d:0"><span class="mono">01</span><h3 class="display">找到真问题</h3><p>在业务一线观察哪里在浪费时间——重复填表、人肉翻客户、猜视频表现。值得做的问题，值得做成工具。</p></li>
+        <li data-reveal style="--d:1"><span class="mono">02</span><h3 class="display">最快跑通</h3><p>先做出一个能用的最小版本，丢进真实场景里跑。用户比我自己更会挑毛病。</p></li>
+        <li data-reveal style="--d:2"><span class="mono">03</span><h3 class="display">AI 加速</h3><p>把重复劳动交给 AI：话术生成、稿件分析、数据整理。人做判断，AI 做苦力。</p></li>
+        <li data-reveal style="--d:3"><span class="mono">04</span><h3 class="display">沉淀复用</h3><p>文档、Skill、文章——把方法留下来，下次做得更快。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faqs" id="faq" data-rail="FAQ" data-pose="0.8,0.35,0.7,0.2,0.9,0.1">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 常被问到 )</span>
+        <h2 class="display" data-reveal>快问快答</h2>
+      </header>
+      <div class="faq">
+        <details data-reveal open><summary class="display" data-cursor="Open">这些项目都是你独立完成的吗？<i></i></summary><p>是。从需求梳理、设计到开发、文档，全部一个人完成。营销背景让我天然知道业务痛点在哪，代码能力让我能把它们做成工具。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">你的技术栈是什么？<i></i></summary><p>主力是 Python（Flask）+ 前端三件套 + Node.js；移动端自动化用过 AutoX.js；AI 应用经验包括提示词工程、多模型 API 接入和自动化工作流搭建。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">没有科班背景，靠得住吗？<i></i></summary><p>AI 落地开发并无专门开设的专业，没有所谓的 AI 科班背景——现在的 AI 人才，都是自学前沿 AI 工程文章、在干中学出来的。我的 5 个项目都在真实场景里运行，有截图、有文档、有 GitHub 仓库。比背景更可靠的是成品——欢迎逐个验收。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">你现在找什么样的机会？<i></i></summary><p>AI 应用开发方向（8–11K，苏州）。也接受定制小工具、自动化提效的项目合作。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">可以远程工作吗？<i></i></summary><p>可以。营销出身最擅长的就是不受物理距离限制地交付结果。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="connect" data-rail="Connect" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <span class="tag mono" data-reveal>( 看完作品 )</span>
+      <h2 class="display" data-reveal>想聊聊细节？<br>或者 <span class="accent">一起做下一个</span></h2>
+      <p data-reveal>每个作品背后都有取舍和踩坑，欢迎交流，也欢迎一起做下一个。</p>
+      <a class="btn btn--solid btn--xl" href="contact.html" data-magnetic data-reveal><span>联系我</span><b>→</b></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>河南 · 新乡 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

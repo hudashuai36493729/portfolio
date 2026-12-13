@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章 · 胡运奇</title>
+<meta name="description" content="胡运奇的 5 篇实战文章：AI 工作流 vs Agent 的边界、零代码指挥 AI 做小程序、三年 AI 使用习惯、高手如何用 AI——每篇都来自真实项目。">
+<meta name="keywords" content="胡运奇,文章,AI工作流,Agent,零代码,小程序,DSH,AI使用习惯,实战经验">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="文章 · 胡运奇">
+<meta property="og:description" content="5 篇实战文章：AI 工作流 vs Agent、零代码做小程序、三年 AI 使用习惯、高手如何用 AI。每篇都来自真实项目。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="文章 · 胡运奇">
+<meta name="twitter:description" content="5 篇实战文章：AI 工作流 vs Agent、零代码做小程序、三年 AI 使用习惯、高手如何用 AI。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"胡运奇的文章","description":"用 AI 做业务的实战文章","author":{"@type":"Person","name":"胡运奇"},"blogPost":[{"@type":"BlogPosting","headline":"把营销填表，从两小时砍到了二十分钟","url":"articles.html#article-1"},{"@type":"BlogPosting","headline":"利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？","url":"articles.html#article-2"},{"@type":"BlogPosting","headline":"零代码实战：如何指挥 AI 做一个小程序","url":"articles.html#article-3"},{"@type":"BlogPosting","headline":"用了三年 AI，我留下来的七个习惯","url":"articles.html#article-4"},{"@type":"BlogPosting","headline":"高手如何用 AI：土豆姐访谈总结","url":"articles.html#article-5"}]}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+
+  <section class="phero" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 04 — 我的文章 )</span>
+      <h1 class="display">把经验写成文章<br>把文章变成工具</h1>
+      <p class="phero__sub">5 篇实战文章：AI 工作流的边界、零代码做小程序、三年 AI 使用习惯、高手如何用 AI。每一篇都来自亲手做过的项目。</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track display">
+      <span>把经验写成文章</span><svg><use href="#mark"/></svg>
+      <span class="out">把文章变成工具</span><svg><use href="#mark"/></svg>
+      <span>把经验写成文章</span><svg><use href="#mark"/></svg>
+      <span class="out">把文章变成工具</span><svg><use href="#mark"/></svg>
+      <span>把经验写成文章</span><svg><use href="#mark"/></svg>
+      <span class="out">把文章变成工具</span><svg><use href="#mark"/></svg>
+      <span>把经验写成文章</span><svg><use href="#mark"/></svg>
+      <span class="out">把文章变成工具</span><svg><use href="#mark"/></svg>
+      <span>把经验写成文章</span><svg><use href="#mark"/></svg>
+      <span class="out">把文章变成工具</span><svg><use href="#mark"/></svg>
+    </div>
+  </div>
+
+  <section class="pitch" id="pitch" data-rail="开场" data-pose="0.78,0.4,0.6,0.2,0.4,0.2">
+    <div class="wrap">
+      <p class="lede" data-scrub>我写文章只有一个标准：能帮别人少走弯路。以下 5 篇，分别来自营销工作流的实战改造、社区小程序的零代码开发，以及三年 AI 使用的踩坑总结。</p>
+      <div class="cols">
+        <p data-reveal>这里没有教程搬运。每个方法都先在真实项目里跑通，再写成文章——<em>写不清楚，说明我没想清楚</em>。</p>
+        <p data-reveal>文章会跟着项目持续更新：方法过时了就改，踩到新坑就补。当成活的复盘看，比当成教程看更合适。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" data-rail="作品" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 全部文章 )</span>
+        <h2 class="display" data-reveal>5 篇文章<br><span class="accent">逐个读</span></h2>
+      </header>
+      <div class="details">
+        <article class="detail" id="article-1" data-reveal>
+          <span class="mono detail__n">01</span>
+          <h3 class="display">把营销填表，从两小时砍到了二十分钟</h3>
+          <div class="detail__copy">
+            <p class="detail__line">8 张手工表 → 一处填写自动取数，XLOOKUP 就够。</p>
+            <p>我在某上市零食品牌做营销业务时，接手了部门的营销工作流：8 张提交表，同一件事要填 7 遍——时间、门店、执行人员每张表都填；同一张照片布展执行传一次、物料确认再传一次；15 项数据复盘当天填一遍，周复盘再照抄一遍。业务人员每天额外加班一小时填表。</p>
+            <p>改法就一句话：把数据收进一张数据库表（活动主表 + 日数据表），8 张提交表用 XLOOKUP 自动取数，缺失项标红提示。原来填表要一两个小时，现在 10–20 分钟。问题不在工具，在于原来没有「数据源」这个概念。</p>
+            <ul class="chips"><li class="chip mono">工作流优化</li><li class="chip mono">Excel</li><li class="chip mono">XLOOKUP</li><li class="chip mono">数据源</li><li class="chip mono">提效</li></ul>
+            <a class="link mono" href="articles.html#article-1" data-cursor="读完">全文见上方 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="article-2" data-reveal>
+          <span class="mono detail__n">02</span>
+          <h3 class="display">利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？</h3>
+          <div class="detail__copy">
+            <p class="detail__line">两条路线、七个维度、一个选择框架。</p>
+            <p>这两年谈 AI 应用，常听到两句话：一句是「我用 AI 搭了一套工作流」，另一句是「我让 AI 自己把活干完了」。前者把 AI 装进人设计好的流程里——人定流程，AI 打下手；后者把 AI 放到流程设计者的位置上——人定目标，AI 自己拆步骤、自己执行、自己修正。</p>
+            <p>我从控制权、确定性、复用性、透明度、风险、成本七个维度把两条路线拆开对比。结论：要稳选工作流，要灵活选 Agent；成熟的用法是两者结合——用 Agent 找方法，把找到的方法做成工作流上规模。</p>
+            <ul class="chips"><li class="chip mono">AI 工作流</li><li class="chip mono">Agent</li><li class="chip mono">方法论</li><li class="chip mono">选型</li></ul>
+            <a class="link mono" href="articles.html#article-2" data-cursor="读完">全文见上方 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="article-3" data-reveal>
+          <span class="mono detail__n">03</span>
+          <h3 class="display">零代码实战：如何指挥 AI 做一个小程序</h3>
+          <div class="detail__copy">
+            <p class="detail__line">「智汇集」复盘：零基础从需求到上线的全过程。</p>
+            <p>2024 年 11 月，我给社区直饮水机运营做微信小程序「智汇集」——充值、查余额、消费记录、客户管理、机器对接。当时我一行代码都不会写，手里的工具只有三样：DeepSeek V2.5、微信开发者工具、微信云开发。</p>
+            <p>整个项目我没有写一行真正的代码，写的是需求描述、测试反馈和修正意见。循环只有四步：我说需求 → AI 生成 → 我当第一个用户去测 → 反馈再改。最关键的能力不是写代码，而是把需求说清楚、把结果判断对。支付配置、接口对接这些真门槛，靠学长技术兜底。</p>
+            <ul class="chips"><li class="chip mono">零代码</li><li class="chip mono">微信小程序</li><li class="chip mono">DeepSeek</li><li class="chip mono">DSH</li><li class="chip mono">复盘</li></ul>
+            <a class="link mono" href="articles.html#article-3" data-cursor="读完">全文见上方 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="article-4" data-reveal>
+          <span class="mono detail__n">04</span>
+          <h3 class="display">用了三年 AI，我留下来的七个习惯</h3>
+          <div class="detail__copy">
+            <p class="detail__line">七个每天都在用的习惯，没有一个是虚的。</p>
+            <p>三年前我用 ChatGPT 只是为了应付课堂作业和替代搜索，三年后有几个习惯真留下来了：第一次就把话说全、聊崩了就换窗口、把它当概率别当数据库、让它反过来问我、攒一个自己的提示词库、大任务拆成小步走、记一笔账看它到底值不值。</p>
+            <p>这七个习惯没有一个是多高深的，但都是三年里反复验证过、每天都在用的。AI 说到底是个工具，好不好用，一半看它，一半看你是不是愿意为它多打几个字、多核一遍、多拆一步。</p>
+            <ul class="chips"><li class="chip mono">AI 习惯</li><li class="chip mono">提示词</li><li class="chip mono">经验总结</li></ul>
+            <a class="link mono" href="articles.html#article-4" data-cursor="读完">全文见上方 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="article-5" data-reveal>
+          <span class="mono detail__n">05</span>
+          <h3 class="display">高手如何用 AI：土豆姐访谈总结</h3>
+          <div class="detail__copy">
+            <p class="detail__line">一个月 3000 个 PR 背后的反常识操作。</p>
+            <p>SpaceXSI 首席工程师土豆姐（Lauren Tan）在 AI Engineer CODE 大会上的演讲火了：她一个人上个月提交了 3000+ 个 PR。更让我共鸣的是她做 AI 前学金融——和我学工商管理、只碰过 Python 的经历很像。</p>
+            <p>我把她的反常识操作整理成五条：代码库不干净 AI 只会越写越烂；别老往 AGENTS.md 里补规则，把教训变成确定性检查；禁掉 99% 的代码注释；不让 AI 写它容易写错的东西；让 AI 自己验证自己。大多数人把 Token 砸在「让 AI 生成」上，高手把 Token 砸在「验证 AI 有没有做对」上。</p>
+            <ul class="chips"><li class="chip mono">访谈</li><li class="chip mono">Agent 工程</li><li class="chip mono">代码质量</li><li class="chip mono">验证</li></ul>
+            <a class="link mono" href="articles.html#article-5" data-cursor="读完">全文见上方 <b>→</b></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" data-rail="写作原则" data-pose="0.8,0.5,0.6,0.3,-0.4,-0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 写作原则 )</span>
+        <h2 class="display" data-reveal>我写文章的<br>四条规矩</h2>
+      </header>
+      <ol class="steps">
+        <li data-reveal style="--d:0"><span class="mono">01</span><h3 class="display">只写真事</h3><p>每个方法都来自亲手做过的项目，没有编的案例。</p></li>
+        <li data-reveal style="--d:1"><span class="mono">02</span><h3 class="display">验证过再写</h3><p>写完先在自己项目里再跑一遍，跑通才发。</p></li>
+        <li data-reveal style="--d:2"><span class="mono">03</span><h3 class="display">拆到能照着做</h3><p>不写「要重视 XX」，写第一步干什么、第二步干什么。</p></li>
+        <li data-reveal style="--d:3"><span class="mono">04</span><h3 class="display">持续更新</h3><p>方法过时了就改，文章是活的。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faqs" id="faq" data-rail="FAQ" data-pose="0.8,0.35,0.7,0.2,0.9,0.1">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 常被问到 )</span>
+        <h2 class="display" data-reveal>快问快答</h2>
+      </header>
+      <div class="faq">
+        <details data-reveal open><summary class="display" data-cursor="Open">这些文章多久更新一次？<i></i></summary><p>不定时。有新项目、新踩坑就写。写一篇的周期通常是一周内——先在自己项目里验证，再整理成文。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">文章可以转载吗？<i></i></summary><p>可以。注明作者和出处即可，欢迎在评论区或 GitHub 上交流讨论。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">为什么写这些文章？<i></i></summary><p>两个原因：逼自己把经验讲清楚，以及帮同行少走弯路。写不清楚说明没想清楚，想清楚才能做得更好。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="connect" data-rail="Connect" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <span class="tag mono" data-reveal>( 看完文章 )</span>
+      <h2 class="display" data-reveal>有共鸣？<br>一起聊聊 <span class="accent">AI 提效</span></h2>
+      <p data-reveal>无论是交流文章里的方法，还是聊聊你业务里的 AI 场景，都欢迎。</p>
+      <a class="btn btn--solid btn--xl" href="contact.html" data-magnetic data-reveal><span>联系我</span><b>→</b></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>河南 · 新乡 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

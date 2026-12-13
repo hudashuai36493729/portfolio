@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 Skill · 胡运奇</title>
+<meta name="description" content="我的两个 Skill：skill-maker 把复盘沉淀成可复用的 AI 技能，teacher-explainer 把每件事的原理讲明白。都在真实协作中反复打磨。">
+<meta name="keywords" content="胡运奇,Skill,skill-maker,teacher-explainer,AI技能,提示词工程,费曼讲解">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="我的 Skill · 胡运奇">
+<meta property="og:description" content="skill-maker：把一次真实工作复盘变成可复用的 SKILL.md；teacher-explainer：任务做完顺手把原理讲明白。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我的 Skill · 胡运奇">
+<meta name="twitter:description" content="skill-maker：把一次真实工作复盘变成可复用的 SKILL.md；teacher-explainer：任务做完顺手把原理讲明白。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"胡运奇的 Skill","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"skill-maker","description":"把一次真实工作复盘做成可复用的 SKILL.md 的元技能","url":"skills.html#skill-maker"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"teacher-explainer","description":"任务完成后自动用大白话讲解原理并生成文档","url":"skills.html#teacher-explainer"}}]}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html" aria-current="page">我的 Skill</a>
+    <a href="articles.html">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main id="main">
+
+  <section class="phero" id="top" data-rail="Top" data-pose="0.72,-0.05,1.05,-0.2,0.6,0.15">
+    <div class="wrap">
+      <span class="tag mono">( 03 — 我的 Skill )</span>
+      <h1 class="display">两个 Skill，<br>越用越懂我</h1>
+      <p class="phero__sub">给 AI 装上的「工作习惯」：把复盘沉淀成技能，把讲解变成默认动作。</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track display">
+      <span>好方法，沉淀成</span><svg><use href="#mark"/></svg>
+      <span class="out">Skill</span><svg><use href="#mark"/></svg>
+      <span>好方法，沉淀成</span><svg><use href="#mark"/></svg>
+      <span class="out">Skill</span><svg><use href="#mark"/></svg>
+      <span>好方法，沉淀成</span><svg><use href="#mark"/></svg>
+      <span class="out">Skill</span><svg><use href="#mark"/></svg>
+      <span>好方法，沉淀成</span><svg><use href="#mark"/></svg>
+      <span class="out">Skill</span><svg><use href="#mark"/></svg>
+      <span>好方法，沉淀成</span><svg><use href="#mark"/></svg>
+      <span class="out">Skill</span><svg><use href="#mark"/></svg>
+      <span>好方法，沉淀成</span><svg><use href="#mark"/></svg>
+      <span class="out">Skill</span><svg><use href="#mark"/></svg>
+    </div>
+  </div>
+
+  <section class="pitch" id="pitch" data-rail="开场" data-pose="0.78,0.4,0.6,0.2,0.4,0.2">
+    <div class="wrap">
+      <p class="lede" data-scrub>Skill 不是插件，是一份写给 AI 的标准作业程序：把「怎么做」写死，AI 只负责执行。同样的任务，不用每一次都从头解释。</p>
+      <div class="cols">
+        <p data-reveal>每个 Skill 都来自一次真实任务的复盘——哪一步最容易卡、哪句提示词最有效、哪里踩了坑，全部记下来写成文件。下次同类任务，AI 直接按这套流程走。</p>
+        <p data-reveal>现在有两个：一个负责「沉淀」，一个负责「讲明白」。都在日常协作里反复改过，不是写出来摆着看的。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" data-rail="Skill" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 全部 Skill )</span>
+        <h2 class="display" data-reveal>两个 Skill<br><span class="accent">逐个看</span></h2>
+      </header>
+      <div class="details">
+        <article class="detail" id="skill-maker" data-reveal>
+          <span class="mono detail__n">01</span>
+          <h3 class="display skill-h">skill-maker</h3>
+          <div class="detail__copy">
+            <p class="detail__line">把一次真实工作复盘，做成可复用的 skill。</p>
+            <p>工作结束时说一句「总结 Skill」，它会带着复盘：这次做了什么、哪些命令和步骤是关键、哪里踩了坑、怎么验证算成功——然后生成一份 SKILL.md。下次同类任务，AI 直接调用，不用从头再说一遍。</p>
+            <ul class="chips"><li class="chip mono">元技能</li><li class="chip mono">SKILL.md</li><li class="chip mono">复盘</li><li class="chip mono">触发语</li><li class="chip mono">提示词工程</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/skill-maker-skill" target="_blank" rel="noopener" data-cursor="打开">skill-maker 仓库 <b>→</b></a>
+          </div>
+        </article>
+        <article class="detail" id="teacher-explainer" data-reveal>
+          <span class="mono detail__n">02</span>
+          <h3 class="display skill-h">teacher-explainer</h3>
+          <div class="detail__copy">
+            <p class="detail__line">任务做完，顺手把原理讲明白。</p>
+            <p>每次任务结束自动附一段「📚 知识讲解」：用大白话把刚做完的事讲一遍，打比方、拆步骤，还能生成本地讲解文档。默认自动开启——做项目不欠学习的账，边用边学。</p>
+            <ul class="chips"><li class="chip mono">费曼讲解</li><li class="chip mono">大白话</li><li class="chip mono">自动开启</li><li class="chip mono">文档输出</li></ul>
+            <a class="link mono" href="https://github.com/hudashuai36493729/teacher-skill" target="_blank" rel="noopener" data-cursor="打开">teacher-explainer 仓库 <b>→</b></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" data-rail="怎么做" data-pose="0.8,0.5,0.6,0.3,-0.4,-0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 制作流程 )</span>
+        <h2 class="display" data-reveal>从复盘到技能<br>四步走</h2>
+      </header>
+      <ol class="steps">
+        <li data-reveal style="--d:0"><span class="mono">01</span><h3 class="display">复盘任务</h3><p>做了什么、卡在哪、哪句提示词最好用——把过程完整还原出来，这是素材。</p></li>
+        <li data-reveal style="--d:1"><span class="mono">02</span><h3 class="display">提炼步骤</h3><p>把「只有我知道」的经验，写成任何人都能照着执行的步骤。</p></li>
+        <li data-reveal style="--d:2"><span class="mono">03</span><h3 class="display">写成文件</h3><p>一份标准作业程序：触发方式、步骤、命令、坑、验证标准，全部写清楚。</p></li>
+        <li data-reveal style="--d:3"><span class="mono">04</span><h3 class="display">直接调用</h3><p>同类任务一句话触发，AI 按老规矩走，结果稳定、可复现。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faqs" id="faq" data-rail="FAQ" data-pose="0.8,0.35,0.7,0.2,0.9,0.1">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 常被问到 )</span>
+        <h2 class="display" data-reveal>快问快答</h2>
+      </header>
+      <div class="faq">
+        <details data-reveal open><summary class="display" data-cursor="Open">Skill 是什么？怎么用？<i></i></summary><p>本质是一份写给 AI 的标准作业程序（SKILL.md）。放进 agent 的 skills 目录，或用「/技能名」直接触发；我的两个 Skill 都开源在 GitHub，拿走就能用。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">为什么做 Skill？<i></i></summary><p>因为解释同一件事太浪费时间。把复盘写成 Skill，同样的活只讲一遍——AI 记性好，比备忘录靠谱。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open">会不会过时？<i></i></summary><p>每个 Skill 都在真实任务里跑过、改过，踩坑记录跟着一起更新。哪天不适用了，我会改掉再写回去。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="connect" data-rail="Connect" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <span class="tag mono" data-reveal>( 想用？ )</span>
+      <h2 class="display" data-reveal>想直接用我的 Skill？<br><span class="accent">拿走不谢</span></h2>
+      <p data-reveal>两个 Skill 都开源在 GitHub，欢迎直接取用、提 issue，也欢迎聊聊你怎么做 Skill。</p>
+      <a class="btn btn--solid btn--xl" href="contact.html" data-magnetic data-reveal><span>联系我</span><b>→</b></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>河南 · 新乡 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,761 +1,261 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>胡运奇 · 作品集</title>
-<meta name="description" content="胡运奇的个人作品集 —— 会做业务的 AI 软件开发者。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胡运奇 · 会业务的 ai 软件开发者</title>
+<meta name="description" content="胡运奇的作品集：营销出身的 AI 软件开发者。CRM、获客工具、预测工具、自动化工作流——5 个从 0 到 1 的作品。求职中：AI 开发 · 8–11K · 苏州。">
+<meta name="keywords" content="胡运奇,作品集,AI软件开发,Python,CRM,获客工具,自动化工作流,求职,苏州">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="胡运奇 · 会业务的 ai 软件开发者">
+<meta property="og:description" content="营销出身的 AI 软件开发者。CRM、获客工具、预测工具、自动化工作流——5 个从 0 到 1 的作品。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="胡运奇 · 会业务的 ai 软件开发者">
+<meta name="twitter:description" content="营销出身的 AI 软件开发者。CRM、获客工具、预测工具、自动化工作流——5 个从 0 到 1 的作品。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"胡运奇","jobTitle":"AI 软件开发","description":"营销出身的 AI 软件开发者：CRM、获客工具、预测工具、自动化工作流——5 个从 0 到 1 的作品。","telephone":"+86-155-3740-9718","address":{"@type":"PostalAddress","addressCountry":"CN"},"knowsAbout":["Python","CRM","自动化工作流","AI 应用开发","数据分析"],"sameAs":["https://github.com/hudashuai36493729"]}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "vendor/three.module.min.js" } }</script>
 </head>
 <body>
 
-<nav class="nav" id="top">
-  <div class="nav-inner">
-    <a class="logo" href="#top">胡运奇<span class="logo-dot">.</span></a>
-    <div class="nav-links">
-      <a class="nav-link" href="#about">关于我</a>
-      <a class="nav-link" href="#timeline">经历</a>
-      <a class="nav-link" href="#awards">荣誉</a>
-      <a class="nav-link" href="#works">作品</a>
-      <a class="nav-link" href="#skills">Skill</a>
-      <a class="nav-link" href="#articles">文章</a>
-    </div>
-    <a class="sketch-btn sketch-btn--small" href="#contact">联系我</a>
-  </div>
-</nav>
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
 
-<!-- ================= HERO ================= -->
-<header class="hero">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <p class="hero-greeting">你好，我是</p>
-      <h1 class="hero-name">胡运奇</h1>
-      <svg class="hand-underline hero-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <p class="hero-role">销售 <span class="role-slash">/</span> AI 软件开发</p>
-      <p class="hero-tagline">会做业务的软件开发者 —— 既能把生意跑通，也能把工具造出来。</p>
-      <div class="hero-actions">
-        <a class="sketch-btn" href="#works">看看我的作品</a>
-        <a class="sketch-btn sketch-btn--ghost" href="assets/胡运奇-简历.docx" download>下载简历</a>
-      </div>
-    </div>
-    <div class="hero-side">
-      <figure class="avatar-frame">
-        <span class="pin"></span>
-        <img class="avatar" src="assets/avatar.jpg" alt="胡运奇的头像">
-        <span class="avatar-note">这是我 👋</span>
-      </figure>
-      <svg class="hero-doodle" viewBox="0 0 120 120" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M96 12 q 16 4 8 20 q -6 12 -2 24 q 3 10 0 18" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
-        <path class="draw" style="--d:.2s" pathLength="1" d="M112 74 l 6 4 -4 8" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="draw" style="--d:.4s" pathLength="1" d="M14 30 l 5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 Z" fill="none" stroke="#f39c12" stroke-width="2.5" stroke-linejoin="round"/>
-        <path class="draw" style="--d:.6s" pathLength="1" d="M26 84 q 6 12 0 20" fill="none" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-    </div>
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
   </div>
-  <a class="hero-scroll" href="#about" aria-label="向下滚动">
-    <span>往下翻</span>
-    <svg class="scroll-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d="M6 9 l6 6 l6 -6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
   </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html" aria-current="page">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
 </header>
 
-<!-- ================= ABOUT ================= -->
-<section class="section" id="about" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>关于我</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <p class="section-sub">河南师范大学 · 工商管理本科 · 专业前 10%</p>
-    </header>
-    <p class="about-intro">工商管理出身，把生意和代码都干过一遍 —— 从辅导班校长、五星社团主席，到营销储备组长、AI 软件开发，每个角色都在一线，每件工具都从真实业务里长出来。</p>
-    <div class="about-grid">
-      <article class="about-card" style="--tilt:-1deg">
-        <span class="about-icon">🏫</span>
-        <span class="about-num">20万+</span>
-        <h3 class="about-title">辅导班校长</h3>
-        <p class="about-desc">从 0 到 1 创办「1对5精品小班」，两季招生超 130 人，营收 20 万+。</p>
-      </article>
-      <article class="about-card" style="--tilt:1deg">
-        <span class="about-icon">⭐</span>
-        <span class="about-num">500人</span>
-        <h3 class="about-title">五星社团主席</h3>
-        <p class="about-desc">带领协会从三星升五星，招新创纪录达 500 人上限。</p>
-      </article>
-      <article class="about-card" style="--tilt:-1deg">
-        <span class="about-icon">🤝</span>
-        <span class="about-num">5万+</span>
-        <h3 class="about-title">校企合作能手</h3>
-        <p class="about-desc">累计拉取赞助超 5 万元，对接上海链家、腾讯公益等企业。</p>
-      </article>
-      <article class="about-card" style="--tilt:1deg">
-        <span class="about-icon">🎪</span>
-        <span class="about-num">30+场</span>
-        <h3 class="about-title">活动策划达人</h3>
-        <p class="about-desc">组织活动 30+ 场、覆盖 3 万人次，单场参与最高 5000+ 人。</p>
-      </article>
-      <article class="about-card" style="--tilt:-1deg">
-        <span class="about-icon">📈</span>
-        <span class="about-num">+500%</span>
-        <h3 class="about-title">业务赋能先锋</h3>
-        <p class="about-desc">提出新营销方法：3 天销售额破 1.5 万、新增 900 客，主导员工培训，业绩增长超 500%。</p>
-      </article>
-      <article class="about-card" style="--tilt:1deg">
-        <span class="about-icon">🤖</span>
-        <span class="about-num">全链路</span>
-        <h3 class="about-title">AI 软件开发达人</h3>
-        <p class="about-desc">需求调研、产品定制、UI 设计、运营优化全链路，独立交付多款工具。</p>
-      </article>
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+
+  <section class="hero" id="top" data-rail="Intro" data-pose="0.6,-0.5,1,0.15,-0.6,0.06">
+    <h1 class="hero__title display">
+      <span class="sr-only">胡运奇</span>
+      <span class="ch" aria-hidden="true"><i>胡</i></span><span class="ch" aria-hidden="true"><i>运</i></span><span class="ch" aria-hidden="true"><i>奇</i></span>
+    </h1>
+    <div class="hero__over" aria-hidden="true">
+      <p class="hero__good display"><span>会业务的<i class="ai">ai</i></span><span>软件开发者</span></p>
+      <p class="hero__too mono">哦... 还懂 AI 自动化工作流！</p>
+    </div>
+    <div class="hero__foot">
+      <a class="hero__scroll mono" href="#hello" data-magnetic><i></i>向下滚动</a>
+      <p class="hero__blurb">营销出身的 AI 软件开发者，把真实业务问题变成能跑的工具。</p>
+      <p class="hero__geo mono">35.3030° N<br>113.9268° E</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track display">
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
+      <span>会业务的</span><svg><use href="#mark"/></svg>
+      <span class="out"><i class="ai">ai</i>软件开发者</span><svg><use href="#mark"/></svg>
     </div>
   </div>
-</section>
 
-<!-- ================= TIMELINE ================= -->
-<section class="section" id="timeline" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>我的经历</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-    </header>
-    <div class="timeline">
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <span class="tl-date">2026.09–11</span>
-        <div class="tl-card" data-tl="haoxianglai" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看营销储备组长详情">
-          <h3 class="tl-title">营销储备组长</h3>
-          <span class="tl-org">好想来 · 南京万辰集团</span>
-          <p class="tl-desc">为新加盟门店做开业营销活动 13 场，场均业绩破 2 万、指标完成率 100%；带队复盘、分配活动、门店巡检。</p>
-          <span class="tl-open">点击查看详情 ↗</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <span class="tl-date">2026.05–09</span>
-        <div class="tl-card" data-tl="xingyouheng" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看行有恒运营与开发详情">
-          <h3 class="tl-title">运营 + AI 软件开发</h3>
-          <span class="tl-org">苏州行有恒科技</span>
-          <p class="tl-desc">管理引流视频矩阵、线索与客服；用 OpenClaw 优化 ERP，客户管理、部门对接自动化；承接 AI 产品定制、测试与 UI 设计。</p>
-          <span class="tl-open">点击查看详情 ↗</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <span class="tl-date">2024.09–2025.03</span>
-        <div class="tl-card" data-tl="shengwu" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看生物时代业务副管详情">
-          <h3 class="tl-title">业务副管 + 软件开发</h3>
-          <span class="tl-org">辽宁生物时代（实习）</span>
-          <p class="tl-desc">独立落地 5 个社区水站项目；总结一线营销、制定标准 SOP，活动期日销破万、盈利 +500%、日均获客 200+；开发「智汇集」小程序对接水机系统。</p>
-          <span class="tl-open">点击查看详情 ↗</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <span class="tl-date">2024.06–09</span>
-        <div class="tl-card" data-tl="bangni" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看邦尼校企班详情">
-          <h3 class="tl-title">校企班班长</h3>
-          <span class="tl-org">河南师范大学 · 邦尼</span>
-          <p class="tl-desc">管培轮岗运营 / 电商 / 外贸；独立开发校园端库存管理系统；负责公众号与抖音账号的运营。</p>
-          <span class="tl-open">点击查看详情 ↗</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <span class="tl-date">2023.07–2024.09</span>
-        <div class="tl-card" data-tl="zhongyou" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看辅导班校长详情">
-          <h3 class="tl-title">辅导班校长</h3>
-          <span class="tl-org">新乡众优教育</span>
-          <p class="tl-desc">走访调研市场痛点，创立「1 对 5 精品小班」；暑期首班招生 50+ 人、营收破 9 万，第二季度 80+ 人、营收超 11 万。</p>
-          <span class="tl-open">点击查看详情 ↗</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <span class="tl-dot"></span>
-        <span class="tl-date">2022.06–2024.04</span>
-        <div class="tl-card" data-tl="shetuan" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看社团主席与外联详情">
-          <h3 class="tl-title">市场营销协会会长 / 外联部主席</h3>
-          <span class="tl-org">河南师范大学</span>
-          <p class="tl-desc">协会三星升五星、招新 500 人创纪录；拉取链家 / 腾讯公益等赞助超 5 万；组织活动 30+ 场、覆盖 3 万人次。</p>
-          <span class="tl-open">点击查看详情 ↗</span>
-        </div>
+  <section class="intro" id="hello" data-rail="Hello" data-pose="0.74,0.1,1.15,0.2,0.6,-0.12" data-pose-mobile="0.74,-0.62,1,0.2,0.6,-0.12">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 自我介绍 · 河南 新乡 )</span>
+        <h2 class="display" data-reveal>从营销到开发者，<br>一个懂业务的 <span class="accent">AI 选手</span></h2>
+      </header>
+      <p class="lede" data-scrub>2023 年，我还在给客户打电话，被自动化流程困扰却不懂代码。2024 年开始用 AI 做软件，那还是 DSH V2.5。后来从 CRM 到自动获客，业务是我的第一语言，代码是第二语言，而 AI 是共同语言。</p>
+      <div class="cols">
+        <p data-reveal>河南师范大学工商管理出身，从一线业务做起，做过校园市场、销售、渠道管理和区域运营。<em>我做的每个工具都来自真实业务里被浪费掉的时间</em>——重复的表格、低效的工作流、靠人肉翻找的获客、混乱的流程。</p>
+        <p data-reveal>转型做 AI 软件开发后，我保持同一个习惯：<em>基于业务的真实场景跑工具，再谈技术含量。</em>独立完成从 0 到 1 的全栈开发，积累了丰富的 AI 开发经验。</p>
+        <a class="link mono" href="about.html" data-reveal>所以... 我是谁？ <b>→</b></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= AWARDS ================= -->
-<section class="section" id="awards" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>荣誉墙</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-    </header>
-    <div class="award-grid">
-      <div class="award-card" style="--tilt:-1deg"><span class="award-medal">🥇</span><h3 class="award-title">抖音创新营销大赛</h3><p class="award-desc">商学院 · 一等奖</p></div>
-      <div class="award-card" style="--tilt:1deg"><span class="award-medal">🏅</span><h3 class="award-title">互联网+ 创新创业大赛</h3><p class="award-desc">校级奖</p></div>
-      <div class="award-card" style="--tilt:-1deg"><span class="award-medal">🏆</span><h3 class="award-title">五星级社团证书</h3><p class="award-desc">市场营销协会</p></div>
-      <div class="award-card" style="--tilt:1deg"><span class="award-medal">🎖️</span><h3 class="award-title">社团优秀工作服务奖</h3><p class="award-desc">校级表彰</p></div>
-      <div class="award-card" style="--tilt:-1deg"><span class="award-medal">⛰️</span><h3 class="award-title">精英实验班攀峰奖</h3><p class="award-desc">商学院</p></div>
-      <div class="award-card" style="--tilt:1deg"><span class="award-medal">📜</span><h3 class="award-title">人力资源管理师</h3><p class="award-desc">三级证书</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WORKS（卡片册） ================= -->
-<section class="section section--works" id="works" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>我的作品</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <p class="section-sub">六个作品，从业务到工具 —— 悬停右侧图案看动效，点击查看详情</p>
-    </header>
-
-    <div class="work-modules">
-
-      <!-- 01 · Easy CRM -->
-      <article class="work-module" data-project="crm" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 Easy CRM 详情" style="--tilt:-0.5deg; --accent:#3498db">
-        <div class="work-text">
-          <span class="work-index">01</span>
-          <h3 class="work-name">Easy CRM</h3>
-          <p class="work-tagline">从线索到成交，一站式客户关系管理</p>
-          <p class="work-desc">面向中小销售团队打造的轻量 CRM。把客户、商机、跟进记录和报表收进一张界面——登录即用，无需部署数据库，几分钟就能把散落在表格里的客户整理成一条可追踪的销售流水线。</p>
-          <ul class="work-points">
-            <li>六大统计卡仪表盘，客户 / 商机 / 回款 / 业绩一目了然</li>
-            <li>客户流失自动检测：30 天未跟进预警、90 天自动判流失</li>
-            <li>RBAC 52 个权限点，销售数据级隔离，越权返回 403</li>
-          </ul>
-          <div class="work-tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>Bootstrap 5</span></div>
-        </div>
-        <div class="work-logo" data-brand="crm">
-          <canvas class="line-field" aria-hidden="true"></canvas>
-          <span class="work-logo-tip">点击查看详情 ↗</span>
-        </div>
-      </article>
-
-      <!-- 02 · B2B 获客雷达 -->
-      <article class="work-module" data-project="b2b" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 B2B 获客雷达详情" style="--tilt:0.5deg; --accent:#27ae60">
-        <div class="work-text">
-          <span class="work-index">02</span>
-          <h3 class="work-name">B2B 获客雷达</h3>
-          <p class="work-tagline">输入关键词，自动挖出潜在客户</p>
-          <p class="work-desc">把「搜索 → AI 筛选 → 建库 → 开发信」四步合为一条流水线。输入行业关键词，自动聚合多个数据源的企业线索，AI 判定意向、抓官网补全电话邮箱，一键生成并发送开发信。</p>
-          <ul class="work-points">
-            <li>八大数据源聚合：Serper / Bing / 企查查 / 天眼查 / LinkedIn 等</li>
-            <li>纯 Python 标准库实现，零第三方依赖，开箱即用</li>
-            <li>AI 意向筛选 + 一键生成开发信 / 微信话术 / 电话开场白</li>
-          </ul>
-          <div class="work-tags"><span>Python</span><span>SQLite</span><span>REST API</span></div>
-        </div>
-        <div class="work-logo" data-brand="b2b">
-          <canvas class="line-field" aria-hidden="true"></canvas>
-          <span class="work-logo-tip">点击查看详情 ↗</span>
-        </div>
-      </article>
-
-      <!-- 03 · Hooker -->
-      <article class="work-module" data-project="hooker" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 Hooker 详情" style="--tilt:-0.5deg; --accent:#e74c3c">
-        <div class="work-text">
-          <span class="work-index">03</span>
-          <h3 class="work-name">Hooker</h3>
-          <p class="work-tagline">四平台短视频私信获客自动化</p>
-          <p class="work-desc">一套覆盖抖音 / 小红书 / 快手 / 视频号的任务编排引擎，把「找目标用户 → 自动私信 → AI 话术 → 转化」做成可配置的自动化流程。网页管理端 + 后端服务 + 手机端自动化三端打通。</p>
-          <ul class="work-points">
-            <li>41 个任务 · 274 个参数，config 驱动表单可视化配置</li>
-            <li>抖音四大核心获客流程（截流 / 私信 / 弹幕）真机验证通过</li>
-            <li>AI 话术生成，支持 DeepSeek / 豆包 / 智谱</li>
-          </ul>
-          <div class="work-tags"><span>Node.js</span><span>AutoX.js</span><span>三端架构</span></div>
-        </div>
-        <div class="work-logo" data-brand="hooker">
-          <canvas class="line-field" aria-hidden="true"></canvas>
-          <span class="work-logo-tip">点击查看详情 ↗</span>
-        </div>
-      </article>
-
-      <!-- 04 · 学习助手 -->
-      <article class="work-module" data-project="study" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看学习助手详情" style="--tilt:0.5deg; --accent:#6c5ce7">
-        <div class="work-text">
-          <span class="work-index">04</span>
-          <h3 class="work-name">学习助手</h3>
-          <p class="work-tagline">从计划到笔记，一站式 AI 学习闭环</p>
-          <p class="work-desc">本地优先的桌面学习工作台，用 AI 把「定计划 → 学教材 → 记笔记 → 自测」串成闭环。个性化教材生成、双向链接笔记、基于个人认知的 RAG 问答，数据全部留在本地。</p>
-          <ul class="work-points">
-            <li>学习规划 + 个性化教材，围绕叶子项目组织学习</li>
-            <li>双向链接笔记 + 闪卡自测 + 知识图谱导航</li>
-            <li>个人认知 RAG + STORM 式研究 + H5P 互动内容</li>
-          </ul>
-          <div class="work-tags"><span>Electron 35</span><span>React 19</span><span>TypeScript</span></div>
-        </div>
-        <div class="work-logo" data-brand="study">
-          <canvas class="line-field" aria-hidden="true"></canvas>
-          <span class="work-logo-tip">点击查看详情 ↗</span>
-        </div>
-      </article>
-
-      <!-- 05 · B站播放量预测 -->
-      <article class="work-module" data-project="bilibili" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 B站播放量预测详情" style="--tilt:-0.5deg; --accent:#f39c12">
-        <div class="work-text">
-          <span class="work-index">05</span>
-          <h3 class="work-name">B站播放量预测</h3>
-          <p class="work-tagline">发布前，预判这条视频能不能爆</p>
-          <p class="work-desc">粘贴文案或链接，AI 从标题、分区、节奏、掉点四个维度给视频打一个 0–100 的热力值，并定位到「哪句话让人划走」，再给出 1–3 条优先优化动作。支持导出带批注的 Word 报告。</p>
-          <ul class="work-points">
-            <li>分区化判断，按投稿分区用不同标准评判</li>
-            <li>0–100 热力值，逐句掉点定位到原稿句子</li>
-            <li>一键导出带黄高亮 + 红批注的 Word 报告</li>
-          </ul>
-          <div class="work-tags"><span>纯前端</span><span>多服务商 AI 直连</span></div>
-        </div>
-        <div class="work-logo" data-brand="bilibili">
-          <canvas class="line-field" aria-hidden="true"></canvas>
-          <span class="work-logo-tip">点击查看详情 ↗</span>
-        </div>
-      </article>
-
-      <!-- 06 · 营销工作流优化 -->
-      <article class="work-module" data-project="workflow" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看营销工作流优化详情" style="--tilt:0.5deg; --accent:#16a085">
-        <div class="work-text">
-          <span class="work-index">06</span>
-          <h3 class="work-name">营销工作流优化</h3>
-          <p class="work-tagline">把重复填表，变成一处填写、自动生成</p>
-          <p class="work-desc">营销活动数据收集自动化工作流 —— 把「8 张表来回抄」重构为「一处填写、自动生成」。活动信息、物料、照片只录一次，其余提交表用公式自动带出，缺失自动标红提示。</p>
-          <ul class="work-points">
-            <li>一张数据库表收口，同一条信息只填一次</li>
-            <li>XLOOKUP 自动取数，8 张提交表不再手抄</li>
-            <li>缺失字段标红 + 「待补填 N 项」提示</li>
-          </ul>
-          <div class="work-tags"><span>Excel 工作流</span><span>演示版网页</span><span>可对接飞书</span></div>
-        </div>
-        <div class="work-logo" data-brand="workflow">
-          <canvas class="line-field" aria-hidden="true"></canvas>
-          <span class="work-logo-tip">点击查看详情 ↗</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ================= SKILL ================= -->
-<section class="section" id="skills" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>我的 Skill</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <p class="section-sub">两个给 AI 用的「技能包」—— 一个帮你沉淀方法，一个帮你讲解知识</p>
-    </header>
-    <div class="skill-grid">
-      <article class="skill-card" style="--tilt:-0.8deg; --accent:#e67e22">
-        <span class="skill-icon">🧩</span>
-        <div class="skill-text">
-          <h3 class="skill-name">skill-maker</h3>
-          <p class="skill-tagline">把重复的工作，沉淀成可复用的技能</p>
-          <p class="skill-desc">一个「元技能」：复盘一段工作后，帮你找出可复用的方法，并生成一个标准的 SKILL.md 技能文件 —— 下次同类任务，AI 直接照着做。</p>
-          <p class="skill-trigger"><strong>触发方式</strong>：任务完成后说「总结 Skill / 总结一下」</p>
-          <a class="skill-link" href="https://github.com/hudashuai36493729/skill-maker-skill" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-        </div>
-      </article>
-      <article class="skill-card" style="--tilt:0.8deg; --accent:#16a085">
-        <span class="skill-icon">📚</span>
-        <div class="skill-text">
-          <h3 class="skill-name">teacher-explainer</h3>
-          <p class="skill-tagline">每次任务后，用大白话给你讲一遍</p>
-          <p class="skill-desc">默认自动开启：任务完成后附一段「📚 知识讲解」，把这次用到的知识和工具用大白话 + 打比方讲清楚，并生成讲解文档 —— 零基础也能看懂。</p>
-          <p class="skill-trigger"><strong>触发方式</strong>：默认自动开启，无需指令</p>
-          <a class="skill-link" href="https://github.com/hudashuai36493729/teacher-skill" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ARTICLES ================= -->
-<section class="section" id="articles" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>我的文章</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <p class="section-sub">把踩过的坑和攒下的经验，写成能带走的文章</p>
-    </header>
-    <div class="article-grid">
-      <a class="article-card" href="articles/工作流实战经验分享.html" style="--tilt:-0.6deg; --accent:#16a085">
-        <span class="article-num">NO.01</span>
-        <h3 class="article-name">工作流实战经验分享</h3>
-        <p class="article-desc">把营销填表从两小时砍到二十分钟 —— 8 张表哪儿在重复、怎么改成只填一次，全拆给你看。</p>
-        <span class="article-open">阅读全文 <span class="open-arrow">↗</span></span>
-      </a>
-      <a class="article-card" href="articles/高手如何用AI，土豆姐访谈总结.html" style="--tilt:0.6deg; --accent:#e67e22">
-        <span class="article-num">NO.02</span>
-        <h3 class="article-name">高手如何用 AI：土豆姐访谈总结</h3>
-        <p class="article-desc">SpaceXSI 首席工程师、月 3000+ PR 的土豆姐，分享 5 条反常识的 AI 使用法。</p>
-        <span class="article-open">阅读全文 <span class="open-arrow">↗</span></span>
-      </a>
-      <a class="article-card" href="articles/利用AI制作工作流与让AI自主生成工作的区别.html" style="--tilt:-0.6deg; --accent:#3498db">
-        <span class="article-num">NO.03</span>
-        <h3 class="article-name">利用 AI 制作工作流，与让 AI 自主生成工作的区别</h3>
-        <p class="article-desc">Workflow 和 Agent 到底差在哪？7 个维度对比，什么时候该用哪个。</p>
-        <span class="article-open">阅读全文 <span class="open-arrow">↗</span></span>
-      </a>
-      <a class="article-card" href="articles/零代码实战经验分享_如何指挥AI做一个小程序.html" style="--tilt:0.6deg; --accent:#6c5ce7">
-        <span class="article-num">NO.04</span>
-        <h3 class="article-name">零代码实战：如何指挥 AI 做一个小程序</h3>
-        <p class="article-desc">「智汇集」小程序复盘 —— 一个不会写代码的人，怎么靠指挥 AI 从需求走到上线。</p>
-        <span class="article-open">阅读全文 <span class="open-arrow">↗</span></span>
-      </a>
-      <a class="article-card" href="articles/用了三年AI我留下来的七个习惯.html" style="--tilt:-0.6deg; --accent:#e74c3c">
-        <span class="article-num">NO.05</span>
-        <h3 class="article-name">3年跑AI项目总结的7个经验</h3>
-        <p class="article-desc">从无数踩坑里长出来的 7 个真实习惯：说全、换窗、核验、反问……</p>
-        <span class="article-open">阅读全文 <span class="open-arrow">↗</span></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="section" id="contact" data-animate>
-  <div class="container">
-    <header class="section-title">
-      <h2>联系我</h2>
-      <svg class="hand-underline" viewBox="0 0 220 10" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M4 6 Q 40 2 80 5 T 150 4 T 216 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <p class="section-sub">正在寻找「AI 开发」方向的机会 · 期望 8–11K · 苏州</p>
-    </header>
-    <div class="contact-card" style="--tilt:-0.5deg">
-      <div class="contact-item">
-        <span class="contact-icon">📞</span>
-        <div class="contact-text"><span class="contact-label">电话</span><span class="contact-value">155 3740 9718</span></div>
-      </div>
-      <div class="contact-item">
-        <span class="contact-icon">🎯</span>
-        <div class="contact-text"><span class="contact-label">求职意向</span><span class="contact-value">AI 开发 · 8–11K · 苏州</span></div>
-      </div>
-      <div class="contact-item">
-        <span class="contact-icon">🎓</span>
-        <div class="contact-text"><span class="contact-label">学历</span><span class="contact-value">河南师范大学 · 工商管理本科</span></div>
+  <section class="creed" id="creed" data-rail="Creed" data-pose="0.74,0.5,0.62,0.3,0.7,-0.2">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 个人信条 )</span>
+        <h2 class="display creed__title" data-reveal>
+          做产品，带点 <span class="swap"><span class="swap__reel">
+            <em>务实</em><em>好奇</em><em>专注</em><em>勇气</em><em>作品</em>
+          </span></span>
+        </h2>
+      </header>
+      <div class="cards">
+        <article class="card" data-tilt data-reveal style="--d:0"><span class="mono">01</span><h3 class="display">务实</h3><p>基于业务场景解决真实问题，即便为了需求做自行车，也不为了酷造火箭。</p></article>
+        <article class="card" data-tilt data-reveal style="--d:1"><span class="mono">02</span><h3 class="display">好奇</h3><p>不懂就学、保持学习，从学业务到做软件，靠的就是终身学习的信念。</p></article>
+        <article class="card" data-tilt data-reveal style="--d:2"><span class="mono">03</span><h3 class="display">专注</h3><p>做好一件事比做十个花架子有用，深入开发细节，不断优化研磨给交付。</p></article>
+        <article class="card" data-tilt data-reveal style="--d:3"><span class="mono">04</span><h3 class="display">勇气</h3><p>跳出舒适圈，从营销到代码，压力和挑战带给我成长。</p></article>
+        <article class="card card--k" data-tilt data-reveal style="--d:4"><span class="mono">05</span><h3 class="display">作品</h3><p>少解释，把结果做出来摆在那里。</p><svg class="card__mark"><use href="#mark"/></svg></article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="services" id="services" data-rail="Services" data-pose="0.78,0.56,0.6,-0.2,-0.8,0.25">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 精选作品 )</span>
+        <h2 class="display" data-reveal>我的作品：<br>把业务问题变成工具</h2>
+      </header>
+      <ul class="svc">
+        <li data-reveal><a class="svc__row" href="works.html#easy-crm" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">01</span><h3 class="display">Easy CRM</h3><p>给销售团队用的轻量客户管理系统，双击即用。</p><b class="svc__arrow">↗</b>
+        </a></li>
+        <li data-reveal><a class="svc__row" href="works.html#b2b-leadradar" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">02</span><h3 class="display">B2B 获客雷达</h3><p>搜索、AI 筛选、自动触达一条龙的批量获客工具。</p><b class="svc__arrow">↗</b>
+        </a></li>
+        <li data-reveal><a class="svc__row" href="works.html#hooker" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">03</span><h3 class="display">Hooker</h3><p>抖音 / 小红书 / 快手自动获客，脚本采集 + AI 私信。</p><b class="svc__arrow">↗</b>
+        </a></li>
+        <li data-reveal><a class="svc__row" href="works.html#bilibili-predictor" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">04</span><h3 class="display">B站播放量预测</h3><p>发视频之前，先让 AI 给稿件打分。</p><b class="svc__arrow">↗</b>
+        </a></li>
+        <li data-reveal><a class="svc__row" href="works.html#marketing-workflow" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">05</span><h3 class="display">营销工作流优化</h3><p>表格自动流转，把成本从两小时砍到 20 分钟。</p><b class="svc__arrow">↗</b>
+        </a></li>
+        <li data-reveal><a class="svc__row" href="skills.html" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">06</span><h3 class="display">我的 Skill</h3><p>把方法沉淀成可复用的 AI 技能。</p><b class="svc__arrow">↗</b>
+        </a></li>
+        <li data-reveal><a class="svc__row" href="works.html#my-articles" data-cursor="看详情">
+          <i class="svc__fill"></i><span class="mono">07</span><h3 class="display">我的文章</h3><p>5 篇实战文章：用 AI 做业务的真实经验。</p><b class="svc__arrow">↗</b>
+        </a></li>
+      </ul>
+      <a class="link mono" href="works.html" data-reveal>全部作品，完整介绍 <b>→</b></a>
+    </div>
+  </section>
+
+  <section class="local" id="local" data-rail="Local" data-pose="-0.7,-0.1,0.9,0.25,0.5,0.1">
+    <div class="wrap">
+      <header class="head">
+        <span class="tag mono" data-reveal>( 技能图谱 )</span>
+        <h2 class="display" data-reveal>会的东西：<br><span class="accent">营销 × 代码 × AI</span></h2>
+      </header>
+      <div class="local__grid">
+        <p data-reveal>营销教会我理解业务，代码让我把它实现出来，AI 把两者都加速。以下是我的常用工具箱——每一项都在真实项目里用过。</p>
+        <ul class="chips" data-reveal>
+          <li class="chip mono">Python</li><li class="chip mono">Flask</li><li class="chip mono">HTML · CSS · JS</li><li class="chip mono">Node.js</li><li class="chip mono">SQLite</li><li class="chip mono">AutoX.js</li><li class="chip mono">AI 提示词工程</li><li class="chip mono">自动化工作流</li><li class="chip mono">数据分析</li><li class="chip mono">获客增长</li><li class="chip mono">内容创作</li><li class="chip mono">项目管理</li>
+          <li class="chip chip--pop mono">...以及学得很快的新东西</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="connect" data-rail="Connect" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <span class="tag mono" data-reveal>( 找我有事？ )</span>
+      <h2 class="display" data-reveal>有项目想法？<br>或者一份 <span class="accent">工作机会</span></h2>
+      <p data-reveal>无论是招聘 AI 开发、定制小工具，还是交流 AI 提效，都欢迎聊聊。</p>
+      <a class="btn btn--solid btn--xl" href="contact.html" data-magnetic data-reveal><span>联系我</span><b>→</b></a>
+    </div>
+  </section>
+</main>
 
 <footer class="footer">
-  <p>用铅笔和代码，一点一点画出来 ✏️</p>
-  <p class="footer-name">胡运奇 · 作品集</p>
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>河南 · 新乡 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
 </footer>
 
-<!-- ================= MODALS ================= -->
-
-<!-- ================= 我的经历 · 详情弹窗 ================= -->
-<div class="modal" id="modal-tl-haoxianglai" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-tl-haoxianglai-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <span class="modal-index">Exp · 01</span>
-    <h3 class="modal-title" id="modal-tl-haoxianglai-title">🛒 营销储备组长</h3>
-    <span class="modal-form">好想来 · 南京万辰集团 · 2026.09–11</span>
-    <p class="modal-pitch">为新加盟门店举行营销活动 13 场，场均业绩破 2 万，公司指标完成率 100%。</p>
-    <h4 class="modal-h">营销活动</h4>
-    <p class="modal-p">为新加盟门店举行营销活动，对接加盟商定制门店营销活动，参与营销活动中从活动申请、物资准备到活动执行、执行反馈各个环节。参与门店营销活动 13 场，场均营销业绩破 2 万，公司营销指标完成率 100%。</p>
-    <h4 class="modal-h">团队管理</h4>
-    <p class="modal-p">每周总结小组营销活动数据，督促组内成员进行活动复盘，总结优秀经验和实践教训，每周进行数据总结向上级汇报。对接业务部和加盟商，为组员分配营销活动。定期进行活动巡检，检查组员营销活动质量，为组员提供工作支持。</p>
-    <h4 class="modal-h">门店管理</h4>
-    <p class="modal-p">为组员分配门店巡检指标，每周进行门店巡检，检查门店标准执行情况和临期产品管控。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal-tl-xingyouheng" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-tl-xingyouheng-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <span class="modal-index">Exp · 02</span>
-    <h3 class="modal-title" id="modal-tl-xingyouheng-title">⚙️ 运营 + AI 软件开发</h3>
-    <span class="modal-form">苏州行有恒科技 · 2026.05–09</span>
-    <p class="modal-pitch">用 OpenClaw 优化 ERP 客户管理与部门对接自动化；承接 AI 产品定制与 UI 设计。</p>
-    <h4 class="modal-h">引流视频矩阵</h4>
-    <p class="modal-p">负责公司引流视频矩阵的账号运营管理，参与文案撰写、拍摄、剪辑与审核，负责线索收集与客服对接。</p>
-    <h4 class="modal-h">公司软件开发</h4>
-    <p class="modal-p">基于一线业务，对公司 ERP 系统利用 OpenClaw 进行代码和功能优化，主要解决业务部客户管理流程和各部门对接流程自动化，提升客户管理质量和部门间对接效率。</p>
-    <h4 class="modal-h">AI 产品制作</h4>
-    <p class="modal-p">基于业务部对接的客户需求，为客户提供软件功能定制、测试、优化服务和 UI 设计服务。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal-tl-shengwu" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-tl-shengwu-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <span class="modal-index">Exp · 03</span>
-    <h3 class="modal-title" id="modal-tl-shengwu-title">💧 业务副管 + 软件开发</h3>
-    <span class="modal-form">辽宁生物时代（实习）· 2024.09–2025.03</span>
-    <p class="modal-pitch">独立落地 5 个社区水站；营销 SOP 日销破万、盈利 +500%；开发「智汇集」小程序对接水机系统。</p>
-    <h4 class="modal-h">开发副管</h4>
-    <p class="modal-p">参与社区水站一线业务，选址开发、政府用地协商、机器运营、营销活动全流程参与，独立开发落地五个社区水站项目。参与营销活动 20 余次。</p>
-    <h4 class="modal-h">营销组长</h4>
-    <p class="modal-p">总结一线营销方案，学习其他公司营销活动，提出新营销方法，与团队共同制定标准营销 SOP，实现活动期日销破万，盈利涨幅超 500%，日均获客 200+。</p>
-    <h4 class="modal-h">人员培训</h4>
-    <p class="modal-p">出差支援分区水站标准 SOP 培训并进行人员培训和水站管理，参与分区营销活动。实习期间支援总计三个分区，培养过关营销人员近 20 人，最高帮助分区单次营销业绩破 5 万。</p>
-    <h4 class="modal-h">程序开发</h4>
-    <p class="modal-p">基于一线业务，开发微信小程序「智汇集」系统，使用 AI 辅助开发消费、客户管理等功能，设计 UI 与商标，并将系统与厂家水机管理系统对接，实现程序消费、运营、机器管理一体化，优化运营效率。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal-tl-bangni" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-tl-bangni-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <span class="modal-index">Exp · 04</span>
-    <h3 class="modal-title" id="modal-tl-bangni-title">🎓 校企班班长</h3>
-    <span class="modal-form">河南师范大学 · 邦尼 · 2024.06–09</span>
-    <p class="modal-pitch">管培轮岗运营 / 电商 / 外贸；独立开发校园端库存管理系统；运营公众号与抖音。</p>
-    <h4 class="modal-h">运营学习</h4>
-    <p class="modal-p">参加新乡邦尼生物工程在校管培生培养计划，学习产品运营、电商销售、外贸销售知识，在运营部、电商部、外贸部进行轮岗学习。</p>
-    <h4 class="modal-h">软件开发</h4>
-    <p class="modal-p">负责产品销售校园端库存管理系统 AI 开发与维护，独立开发软件代码与测试，根据销售端需求不断优化。</p>
-    <h4 class="modal-h">账号运营</h4>
-    <p class="modal-p">负责校企实验班项目公众号、抖音的视频运营，参与并管理文案撰写、拍摄、剪辑、审核等工作。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal-tl-zhongyou" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-tl-zhongyou-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <span class="modal-index">Exp · 05</span>
-    <h3 class="modal-title" id="modal-tl-zhongyou-title">🏫 辅导班校长</h3>
-    <span class="modal-form">新乡众优教育 · 2023.07–2024.09</span>
-    <p class="modal-pitch">从 0 到 1 创办「1对5精品小班」，两季招生超 130 人，营收 20 万+。</p>
-    <h4 class="modal-h">市场调研</h4>
-    <p class="modal-p">走访调研新乡大召营镇辅导班市场情况，针对大班教学粗放、一对一价格高的市场痛点，针对性提出了「1对5精品小班」模式，极大受当地家长圈欢迎。</p>
-    <h4 class="modal-h">团队管理</h4>
-    <p class="modal-p">在河南师范大学招募优质年轻教师，设计教学激励，并参与一线教学，组织周会，与教师每周开展家访活动，帮助教师处理学情。</p>
-    <h4 class="modal-h">招生营销</h4>
-    <p class="modal-p">聚焦卖点与教师年轻化优势，组织试听课、家长面谈与电话沟通，暑期首班招生超 50 人、营收破 9 万元；后凭借口碑第二季度招生超 80 人、营收超 11 万元。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal-tl-shetuan" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-tl-shetuan-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <span class="modal-index">Exp · 06</span>
-    <h3 class="modal-title" id="modal-tl-shetuan-title">🎪 市场营销协会会长 / 外联部主席</h3>
-    <span class="modal-form">河南师范大学 · 2022.06–2024.04</span>
-    <p class="modal-pitch">协会三星升五星、招新 500 人创纪录；拉赞助超 5 万；组织活动 30+ 场覆盖 3 万人次。</p>
-    <h4 class="modal-h">校园经历</h4>
-    <p class="modal-p">2022.06–2024.04 任市场营销协会会长、英语口语协会副会长、社团联合会外联部主席。</p>
-    <h4 class="modal-h">团队管理</h4>
-    <p class="modal-p">2022 年 4 月竞选为市场营销协会会长与英语协会副会长，重组部门架构，确立「营销自我，营销人生」理念，路演吸引新会员达 500 人上限，创招新纪录。带领协会从三星升至五星，获校方发展资金支持；推动协会成为全校唯一公平选举、竞争上岗的学生组织。</p>
-    <h4 class="modal-h">校企合作</h4>
-    <p class="modal-p">拉取上海链家、研途考研、腾讯公益等赞助，累计超 5 万元；单场活动参与最高超 5000 人，超预期完成甲方要求。</p>
-    <h4 class="modal-h">活动策划</h4>
-    <p class="modal-p">累计举办活动 20 余次，培养新人举办活动 10 余次，总参与超 3 万人，重启疫情延误三年的模拟面试会，成功拉取企业 HR、在校 MBA 学生共计 30 余人参加评委团。</p>
-  </div>
-</div>
-
-<div class="modal" id="modal-crm" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-crm-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <svg class="modal-icon" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M6 30 h28" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M12 30 V18 M20 30 V12 M28 30 V24" stroke="#3498db" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <span class="modal-index">Project 01</span>
-    <h3 class="modal-title" id="modal-crm-title">Easy CRM</h3>
-    <span class="modal-form">Web 应用 · Python + Flask</span>
-    <p class="modal-pitch">轻量、现代、开箱即用的客户关系管理系统 —— 双击即用，无需 MySQL / Redis / Tomcat，首次启动自动建库并注入演示数据。</p>
-    <h4 class="modal-h">核心亮点</h4>
-    <ul class="modal-list">
-      <li>六大统计卡仪表盘 + 订单趋势 / 客户等级图表</li>
-      <li>销售角色数据级隔离，越权访问返回 403</li>
-      <li>客户流失自动检测（30 天预警 / 90 天流失）</li>
-      <li>RBAC 52 个权限点，菜单按权限动态渲染</li>
-    </ul>
-    <h4 class="modal-h">技术栈</h4>
-    <div class="modal-tags">
-      <span>Python</span><span>Flask</span><span>SQLite</span><span>Bootstrap 5</span><span>Chart.js</span>
-    </div>
-    <div class="modal-actions">
-      <a class="sketch-btn" href="https://hudashuai36493729.github.io/easy-crm/" target="_blank" rel="noopener">打开网页版 ↗</a>
-      <a class="sketch-btn sketch-btn--ghost" href="https://github.com/hudashuai36493729/easy-crm" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-b2b" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-b2b-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <svg class="modal-icon" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="18" cy="18" r="12" fill="none" stroke="#2c2c2c" stroke-width="2.5"/>
-      <circle cx="18" cy="18" r="7" fill="none" stroke="#3498db" stroke-width="1.6" stroke-dasharray="2 3"/>
-      <path d="M18 6 V30 M6 18 h24" stroke="#2c2c2c" stroke-width="1.4" stroke-dasharray="2 3"/>
-      <path d="M18 18 L18 8" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <span class="modal-index">Project 02</span>
-    <h3 class="modal-title" id="modal-b2b-title">B2B 获客雷达</h3>
-    <span class="modal-form">桌面软件 · Python 纯标准库</span>
-    <p class="modal-pitch">一套「联网找客户 → AI 自动筛选 → 线索库管理 → AI 触达」的 B2B 自动获客软件，零第三方依赖，开箱即用。</p>
-    <h4 class="modal-h">核心亮点</h4>
-    <ul class="modal-list">
-      <li>一键获客：搜索 → AI 逐条筛选 → 分组入库，串成一步</li>
-      <li>八种搜索源：Serper / Bing / 企查查 / 天眼查 / LinkedIn 等</li>
-      <li>抓官网首页，正则回填电话 / 邮箱</li>
-      <li>AI 触达：一键生成开发信 / 微信话术 / 电话开场白</li>
-    </ul>
-    <h4 class="modal-h">技术栈</h4>
-    <div class="modal-tags">
-      <span>Python</span><span>SQLite</span><span>REST API</span><span>Web + CLI</span>
-    </div>
-    <div class="modal-actions">
-      <a class="sketch-btn" href="https://hudashuai36493729.github.io/b2b-leadradar/" target="_blank" rel="noopener">打开网页版 ↗</a>
-      <a class="sketch-btn sketch-btn--ghost" href="https://github.com/hudashuai36493729/b2b-leadradar" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-hooker" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-hooker-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <svg class="modal-icon" viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="14" y="6" width="14" height="28" rx="3" fill="none" stroke="#2c2c2c" stroke-width="2.5"/>
-      <path d="M17 14 l7 4 -7 4 Z" fill="none" stroke="#e74c3c" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M8 22 h12 v5 h-8 l-4 3 v-3 h-0 z" fill="none" stroke="#3498db" stroke-width="2" stroke-linejoin="round"/>
-    </svg>
-    <span class="modal-index">Project 03</span>
-    <h3 class="modal-title" id="modal-hooker-title">Hooker</h3>
-    <span class="modal-form">Web + 手机端 · Node.js + AutoX.js</span>
-    <p class="modal-pitch">短视频平台（抖音 / 小红书 / 快手 / 视频号）自动获客工具 —— 网页管理端 + 后端服务 + 手机端自动化三端打通。</p>
-    <h4 class="modal-h">核心亮点</h4>
-    <ul class="modal-list">
-      <li>41 个任务 · 274 个参数，config 驱动表单渲染</li>
-      <li>抖音四大核心获客流程（截流 / 私信 / 弹幕）真机验证通过</li>
-      <li>AI 话术：评论 / 私信 / 弹幕，支持 DeepSeek / 豆包 / 智谱</li>
-      <li>激活码管理 + 模拟支付闭环，可切真实支付宝</li>
-    </ul>
-    <h4 class="modal-h">技术栈</h4>
-    <div class="modal-tags">
-      <span>Web</span><span>Node.js</span><span>AutoX.js</span><span>多平台任务引擎</span>
-    </div>
-    <div class="modal-actions">
-      <a class="sketch-btn" href="https://hudashuai36493729.github.io/Hooker/" target="_blank" rel="noopener">打开网页版 ↗</a>
-      <a class="sketch-btn sketch-btn--ghost" href="https://github.com/hudashuai36493729/Hooker" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-study" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-study-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <svg class="modal-icon" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="18" r="9" fill="none" stroke="#3498db" stroke-width="2.5"/>
-      <path d="M17 18 h6 M18 22 h4 M20 25 h1" stroke="#2c2c2c" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M16 27 h8" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <span class="modal-index">Project 04</span>
-    <h3 class="modal-title" id="modal-study-title">学习助手</h3>
-    <span class="modal-form">Windows 桌面 · Electron + React</span>
-    <p class="modal-pitch">本地优先的 AI 学习工作台 —— 从一份学习计划出发，把教材、简测、复述与认知图谱连成可持续的学习路径。</p>
-    <h4 class="modal-h">核心亮点</h4>
-    <ul class="modal-list">
-      <li>学习规划 + 个性化教材，围绕叶子项目组织学习</li>
-      <li>简测卡片：围绕「概念 / 判断 / 推理」检查真实理解</li>
-      <li>双向链接笔记 + 个人认知 RAG + 知识图谱导航</li>
-      <li>STORM 式研究 + S2 插件 / H5P 互动内容</li>
-    </ul>
-    <h4 class="modal-h">技术栈</h4>
-    <div class="modal-tags">
-      <span>Electron 35</span><span>React 19</span><span>TypeScript</span><span>Tailwind 4</span>
-    </div>
-    <div class="modal-actions">
-      <a class="sketch-btn" href="https://hudashuai36493729.github.io/study-assistant/" target="_blank" rel="noopener">打开网页版 ↗</a>
-      <a class="sketch-btn sketch-btn--ghost" href="https://github.com/hudashuai36493729/study-assistant" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-bilibili" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-bilibili-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <svg class="modal-icon" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M8 28 A 14 14 0 0 0 32 28" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
-      <path d="M20 28 L20 16" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="20" cy="28" r="3.5" fill="none" stroke="#2c2c2c" stroke-width="2"/>
-      <path d="M12 22 A 11 11 0 0 0 26 21" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <span class="modal-index">Project 05</span>
-    <h3 class="modal-title" id="modal-bilibili-title">B站播放量预测</h3>
-    <span class="modal-form">Web 工具 · 纯前端</span>
-    <p class="modal-pitch">判断你的 B站视频稿件能否爆火、并告诉你「先改哪里」的创作工具。</p>
-    <h4 class="modal-h">核心亮点</h4>
-    <ul class="modal-list">
-      <li>分区化判断，按投稿分区用不同标准评判</li>
-      <li>0–100 热力值，把爆火概率量化成分档</li>
-      <li>掉点定位到原稿句子，并给出改法</li>
-      <li>一键导出带黄高亮 + 红批注的 Word 文档</li>
-    </ul>
-    <h4 class="modal-h">技术栈</h4>
-    <div class="modal-tags">
-      <span>HTML</span><span>CSS</span><span>JS</span><span>多服务商 AI 直连</span>
-    </div>
-    <div class="modal-actions">
-      <a class="sketch-btn" href="https://hudashuai36493729.github.io/bilibili-hot-predictor/" target="_blank" rel="noopener">在线使用 ↗</a>
-      <a class="sketch-btn sketch-btn--ghost" href="https://github.com/hudashuai36493729/bilibili-hot-predictor" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-workflow" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-workflow-title">
-    <button class="modal-close" data-close aria-label="关闭">✕</button>
-    <svg class="modal-icon" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M8 12 h24 l-6 9 v5 h-12 v-5 Z" fill="none" stroke="#2c2c2c" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M12 6 h16" stroke="#16a085" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M20 26 v6" stroke="#16a085" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <span class="modal-index">Project 06</span>
-    <h3 class="modal-title" id="modal-workflow-title">营销工作流优化</h3>
-    <span class="modal-form">展示版 · Excel 工作流 + 网页演示</span>
-    <p class="modal-pitch">营销活动数据收集自动化工作流 —— 把营销团队从「重复填表」里解放出来：一处填写，自动生成 8 张提交表。</p>
-    <h4 class="modal-h">核心亮点</h4>
-    <ul class="modal-list">
-      <li>一处填写：活动主表 + 日数据表，同一条信息只录一次</li>
-      <li>自动取数：XLOOKUP 按活动名自动带出时间、门店、人员、数据</li>
-      <li>缺失提示：未填字段标红「⚠️缺失」，表头统计「待补填 N 项」</li>
-      <li>演示版网页可在线体验完整填表流程</li>
-    </ul>
-    <h4 class="modal-h">技术栈</h4>
-    <div class="modal-tags">
-      <span>Excel 公式</span><span>XLOOKUP</span><span>网页演示版</span><span>飞书可对接</span>
-    </div>
-    <div class="modal-actions">
-      <a class="sketch-btn" href="https://hudashuai36493729.github.io/marketing-activity-workflow/" target="_blank" rel="noopener">打开演示版 ↗</a>
-      <a class="sketch-btn sketch-btn--ghost" href="https://github.com/hudashuai36493729/marketing-activity-workflow" target="_blank" rel="noopener">GitHub 源码 ↗</a>
-    </div>
-  </div>
-</div>
-
-<script src="js/script.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
