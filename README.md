@@ -332,3 +332,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-16（九）去掉副标前缀
 
 - index.html 服务区中文副标去掉「我的作品：」前缀，仅保留「把业务问题变成软件工具」；部署 commit f3009d8，线上已验证。
+
+## 2026-12-16（十）技术栈区与联系区文案
+
+- index.html #local：「( 技能图谱 )」→「( 我的技术栈 )」；h2 英文「Marketing × Code × AI」→「Business & Code & AI」，中文「会的东西：营销 × 代码 × AI」→「业务 & 代码 & AI」；段落改为「在营销和业务场景中发现真实问题，用代码和 AI 制造工具。」
+- index.html + about.html #connect：tag「( 找我有事？ )」→「( 联系我 )」；h2 英文「Got a Project? / Or a Job Offer」→「Got a Job Offer?」，中文「有项目想法？或者一份工作机会」→「有一份工作机会」；段落改「招聘 AI 开发，欢迎聊一聊。」
+- 部署 commit e7b224a，线上已验证。
