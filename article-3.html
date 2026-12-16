@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零代码实战：如何指挥 AI 做一个小程序 · 胡运奇</title>
+<meta name="description" content="零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
+<meta name="keywords" content="胡运奇,文章,零代码实战：如何指挥 AI 做一个小程序">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="零代码实战：如何指挥 AI 做一个小程序 · 胡运奇">
+<meta property="og:description" content="零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="零代码实战：如何指挥 AI 做一个小程序 · 胡运奇">
+<meta name="twitter:description" content="零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"零代码实战：如何指挥 AI 做一个小程序","description":"零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。","url":"article-3.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 文章 · 03 / 05 )</span>
+      <h1 class="display bi"><span class="en">Zero-Code: Directing AI</span><span class="cn">零代码实战：如何指挥 AI 做一个小程序</span></h1>
+      <p class="phero__sub">「智汇集」社区水机小程序复盘：一个零基础的人，如何靠「指挥 AI」从需求走到上线，附 DSH Harness 实操方法。</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<h2>一、先交代背景：我不是程序员，但我想做一个能收钱的小程序</h2>
+<p>2024 年 11 月，我接了一个真实需求：给社区直饮水机（就是小区里那种扫码、刷卡就能打水的机器）的运营业务，做一个微信小程序，取名「智汇集」。在我利用AI做程序之前，我只学过学校里的python课程和相关的练习，根本没有独立开发软件的能力。但幸运的是：2024年是AI元年！</p>
+<p>它要解决三件事：</p>
+<p>1. 居民端：能充值、能查到自己的余额和每一笔消费记录；</p>
+<p>2. 员工端：公司的人能管理客户、管理水卡套餐和商品；</p>
+<p>3. 机器管理：能查看和操作机器——不过这部分功能是机器厂家现成的，我只需要「接过来」，不用自己重写。</p>
+<p>放到现在，这听起来是个挺标准的「小程序」。但当时的我，一行代码都不会写。</p>
+<p>我手里的工具，其实只有三样：</p>
+<p>• 一个便宜的 AI 对话+Coder助手——DeepSeek V2.5（当时还是V2.5已经能写代码，虽然能力不是最强的，但当时它的 API 价格几乎是 Claude/GPT 的几十分之一，被称为"价格屠夫"。而且作为国产模型，也更容易理解我输出的自然语言。）；</p>
+<p>• 一个官方免费的微信开发者工具（预览、调试、上线都要靠它）；</p>
+<p>• 微信自带的「云开发」（点几下就能建好存数据的地方，不用自己搭服务器）。</p>
+<p>对一个零基础的人来说，这已经是能想到的最友好的起点了。</p>
+<p>当然，先坦白一句：我并不是全程一个人硬扛下来的。有几个纯技术门槛，是那位学长帮我过的——这个我会在后面专门讲清楚。</p>
+<h2>二、最关键的一步，其实是心态转变</h2>
+<p>很多人卡在「不会写代码」，但后来我发现，用 AI 做软件，真正需要的能力不是写代码，而是另外两件人人都能做的事：把需求说清楚，和判断结果对不对。</p>
+<p>这个观点不是我的原创。Anthropic 在 《Building Effective Agents》 里讲得很清楚：人的角色从「亲手做每一步」变成了「定目标、做判断、做编排」。OpenAI 在 《Harness Engineering》 里更进一步，说我们正在进入一个「智能体优先（agent-first）」的世界，人的精力应该花在设计环境、给反馈、做控制上，而不是逐行抠代码。</p>
+<p>把这两句话翻译成人话，就是我整个项目里反复在做的事：我负责想清楚「要什么」和「对不对」，AI 负责「怎么做」。</p>
+<h2>三、完整流程拆解：从需求到上线，我做了什么、AI 做了什么</h2>
+<h3>阶段 1：先别急着写代码，把需求聊清楚</h3>
+<p>我没有一上来就让 AI「给我做个小程序」。我先把脑子里的业务，用大白话讲给它听：</p>
+<p>「居民扫我发的小程序码进去，能充值、查余额、查每一笔消费；公司员工用另一个入口，能加客户、卖水卡套餐、看机器。」</p>
+<p>AI 没有直接甩代码，而是先帮我把这些话整理成一份需求清单，还反过来问我几个问题——比如「充值之后钱进哪个账户」「机器管理你想做到什么程度」。这一步特别值钱：它逼我把模糊的想法想清楚。</p>
+<p>对应方法论：OpenAI 在 《A Practical Guide to Building Agents》 里反复强调「从简单开始」，第一步永远是先把任务定义清楚，而不是急着堆功能。</p>
+<h3>阶段 2：让 AI 搭出框架，我先看到一个「壳」</h3>
+<p>需求定下来后，我让 AI 先搭一个能点开的框架：居民端和员工端两个入口、几个空页面、导航结构。</p>
+<p>这一步我没提任何技术词，DeepSeek 自己生成了小程序的代码，我把它粘贴进微信开发者工具里，马上就能看到效果。我做的事是：打开预览，点一点，告诉它哪里不对——比如「员工入口应该和居民入口分开，居民不该看到员工的东西」。哪里报错，我就把报错信息截图丢回给 DeepSeek，让它改。</p>
+<p>到这里，我才第一次有「这东西真能做出来」的感觉。</p>
+<h3>阶段 3：一块一块推进，别想一口吃成胖子</h3>
+<p>框架有了，我没有让 AI 一次性做完所有功能（那样会乱），而是一块一块来：</p>
+<p>• 先做居民端最核心的：充值 + 消费查询。我描述「充值的流程应该是：选金额 → 微信支付 → 到账 → 能看到记录」，DeepSeek 生成，我粘贴、测、反馈、改。</p>
+<p>• 再做员工端：客户管理（加客户、看客户）、商品运营（水卡套餐、价格、优惠）。</p>
+<p>存用户、余额、消费记录这些数据，我用的是微信「云开发」的数据库，不用自己写后端。每一块都走同一个循环：我说需求 → AI 生成 → 我当第一个用户去测 → 反馈问题 → 改。这个循环，是我整个项目里重复最多的动作。</p>
+<h3>阶段 4：学会「对接」，而不是「重写」——这是最省力的一课</h3>
+<p>机器管理这块，是最有意思的。机器是厂家的，机器怎么出水、怎么计量、怎么联网，厂家早就做好了，我根本不需要（也做不了）这些底层的东西。</p>
+<p>我的问题原话大概是：「机器管理是厂家的功能，我能不能直接把它弄进我的小程序里，而不是重新做一个？」</p>
+<p>AI 给的答案是「对接」——把厂家现成的功能，用接口或嵌入页面的方式接到我的小程序里，让员工在我的小程序里就能操作机器，而不用再去登厂家的后台。（真动手对接时，学长帮了忙，后面会说。）</p>
+<p>这件事对我的冲击很大：做软件不是什么都自己写，而是把现成的东西拼起来、连起来。 这也正好是 OpenAI《Harness Engineering》里讲的「harness」（马具）的本意——你不是在造一匹马，你是在给一匹已经很能跑的马配好缰绳和鞍，让它朝你要的方向跑。</p>
+<h3>阶段 5：微信支付，最紧张、也最需要耐心的一块</h3>
+<p>支付是整件事里最不能出错的部分。我的做法还是老一套：让 AI 把「微信支付要开通什么、要填什么、密钥放哪里、回调怎么处理」一步步列出来，我照着在微信公众平台和商户平台操作，它负责写对应的代码——只是商户号、密钥、签名这几处最硬的骨头，最后是学长帮我过的（下一节专门说）。</p>
+<p>我不需要理解加密和回调的底层原理，但我做了两件很关键的事：</p>
+<p>1. 每一步都让 AI 解释「为什么」，确保我照做的时候没抄错；</p>
+<p>2. 拿真钱做最小测试——我自己先充 1 块钱，看钱能不能正常到账、记录对不对。</p>
+<p>Google 在 《A dev's guide to production-ready AI agents》 里说，AI 写的代码更要重视测试、对账和安全。我一个新手，靠「自己充钱当小白鼠」这个笨办法，歪打正着地做到了它说的「测试」。</p>
+<h3>阶段 6：有几道「技术坎」，是学长扶我过去的</h3>
+<p>说了这么多「零代码」，我得诚实交代：全程不是我一个人搞定的。有几个纯技术门槛，是那位软件学院的学长帮我过的——而且这几件事，零基础的人确实很难靠自己糊弄过去：</p>
+<p>1. 微信支付的商户号开通和密钥配置。 申请商户号、填密钥、配回调，还涉及「签名」「证书」这种看不见摸不着的东西。我自己照着 AI 的指引操作过，但错了好几次，最后是学长带着我一步步配对的。这是整个项目里最「技术」的一关。</p>
+<p>2. 读懂厂家机器管理的接口文档、把对接调通。 「把厂家的功能接进来」听着轻松，真要动手，得有人能看懂厂家给的接口文档——哪些字段是干什么的、返回的数据怎么用。这个我确实看不懂，是学长先帮我把对接理顺，再教我怎么「照着抄」。</p>
+<p>3. 上线前的那些「坑」。 域名备案、HTTPS、小程序类目和审核要求，这些零碎但必须过的东西，也是学长提醒我、帮我看的。</p>
+<p>要说明的是：学长的角色是技术兜底，不是代写。需求是什么、产品做成什么样、哪里不对要改、怎么测，这些事从头到尾还是我在主导、AI 在干活。他只是在我和 AI 都搞不定的那几道「真门槛」上搭了把手。</p>
+<p>这恰恰说明一件事：零代码 ≠ 零门槛，但门槛已经低到——一个完全不懂技术的人，只需要在少数几个点上有懂的人扶一下，就能把项目做成。 这也是我觉得这件事值得写出来的原因：它真实，而且可复制。</p>
+<h3>阶段 7：上线，以及上线之后才懂的「维护」</h3>
+<p>测试没问题后，提交审核、发布上线。上线不是结束——上线后用户会提出新需求、会报问题，我又回到「阶段 3」的那个循环里继续迭代。</p>
+<p>回头看，整个项目里，我没有写过一行真正的代码。我写的东西，是需求描述、是测试反馈、是给 AI 的修正意见。</p>
+<h2>四、今天再让我做一遍，我会用 DSH Harness 把它变得更省力</h2>
+<p>有意思的是，DSH Harness 背后的公司，正是当年我用的那个 DeepSeek 对话助手——当年它只是个对话框，今天它长成了一个完整的开发环境，而且价格依旧感人，我想说：“伟大无需多言！”</p>
+<p>如果这个项目放到今天做，我用 DSH Harness，方法没变，但工具强了很多，同样的事能做得更专业、更省力：</p>
+<p>1. 需求拆解 → DSH 的待办和规划：把「做个小程序」拆成一块块可执行的任务，不再靠脑子记。</p>
+<p>2. 搭框架、写代码 → DSH 直接读写文件、跑命令：它不只是聊天，还能真的在项目里动手改文件、运行、看报错。</p>
+<p>3. 沉淀经验 → DSH 的技能（Skills）：把「我们项目里支付怎么对接、机器厂家接口怎么调」这些约定写成技能，它下次自动就懂，不用每次重新教。这对应 OpenAI 在 《Using skills to accelerate OSS maintenance》 里讲的思路——把可重复的工作流沉淀下来。</p>
+<p>4. 记住项目 → DSH 的长期记忆：它记得「智汇集」这个项目的背景、约定、踩过的坑，下次接着干不用从头解释。</p>
+<p>5. 并行推进 → DSH 的多智能体：居民端、员工端、机器对接，可以拆给多个 AI 分工并行。DeepSeek 自家的 super-agent 架构 讲过一个痛点——人同时只能盯 3~5 个会话，多智能体协作能突破这个上限；Anthropic 的 《Agent teams》 也是同样的思路：像带团队一样，主 AI 分工、各干各的、最后汇总。</p>
+<p>工具变了，但那两件事没变：把需求说清楚，把结果判断对。</p>
+<h2>五、给同样「小白」的几句实在话</h2>
+<p>1. 别怕技术，怕的是说不清需求。 你越能用大白话讲清楚「用户要什么」，AI 越能帮你做好。</p>
+<p>2. 一次只做一小块。 想一口吃成胖子，AI 也容易乱；一块跑通了再做下一块。</p>
+<p>3. 能对接的，绝不自建。 像机器管理这种现成的东西，接过来用，别重写。</p>
+<p>4. 自己当第一个用户，拿真金白银去测。 尤其是支付，最小金额真跑一遍，比看一百遍代码都管用。</p>
+<p>5. 把过程沉淀下来。 你的需求描述、你踩的坑、你定的约定，都是资产——用 DSH 的技能和记忆存起来，AI 会越用越懂你。</p>
+<p>6. 该找人帮忙就找人。 支付配置、接口对接这些真门槛，别一个人死磕，找个懂的人扶一下，省下的时间远超你的想象。</p>
+<h2>写在最后</h2>
+<p>「智汇集」不是什么炫技的项目，它就是一个社区水机运营的小工具。但对我这个不懂编程的人来说，它证明了一件事：在 AI 面前，「不会写代码」不再是做软件的硬门槛；会想、会判断、会把 AI 组织起来，才是。</p>
+<p>而 DSH Harness 这样的工具，正在把后面这些能力，也变成人人都能学会的东西。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-2.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？</b></a>
+        <a class="article-nav__item article-nav__item--next" href="article-4.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>用了三年 AI，我留下来的七个习惯</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261216f"></script>
+</body>
+</html>

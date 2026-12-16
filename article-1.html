@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把营销填表，从两小时砍到了二十分钟 · 胡运奇</title>
+<meta name="description" content="营销工作流实战：把 8 张重复填写的表收进一张数据库表，用 XLOOKUP 自动取数，填表从一两个小时压缩到 10–20 分钟。">
+<meta name="keywords" content="胡运奇,文章,把营销填表，从两小时砍到了二十分钟">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="把营销填表，从两小时砍到了二十分钟 · 胡运奇">
+<meta property="og:description" content="营销工作流实战：把 8 张重复填写的表收进一张数据库表，用 XLOOKUP 自动取数，填表从一两个小时压缩到 10–20 分钟。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把营销填表，从两小时砍到了二十分钟 · 胡运奇">
+<meta name="twitter:description" content="营销工作流实战：把 8 张重复填写的表收进一张数据库表，用 XLOOKUP 自动取数，填表从一两个小时压缩到 10–20 分钟。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把营销填表，从两小时砍到了二十分钟","description":"营销工作流实战：把 8 张重复填写的表收进一张数据库表，用 XLOOKUP 自动取数，填表从一两个小时压缩到 10–20 分钟。","url":"article-1.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 文章 · 01 / 05 )</span>
+      <h1 class="display bi"><span class="en">From 2 Hours to 20 Minutes</span><span class="cn">把营销填表，从两小时砍到了二十分钟</span></h1>
+      <p class="phero__sub">8 张手工表 → 一处填写自动取数，XLOOKUP 就够。</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<p>前阵子我在某上市零食品牌做营销业务，接手干了一个月就变成“老员工”了，我不得不吐槽原公司的工作流程，很难想象在2026年了，业务人员还需要手动重复填表，将相同的工作材料手动填到各个不同的对接表中。新营销部门已经创建了近一年了，工作流程却冗杂且低效率，导致业务人员每天除了正常的工作，经常需要恶心的再额外加班至少一个小时填写表格。许多业务人员纷纷离职，而领导层也只是想办法减少表格的填写，而不是制作自动化流程。</p>
+<p>我接手整理我们这边的营销工作流，整理完的第一反应不是“原来有这么多表”，而是“怎么同一件事要填这么多遍”。</p>
+<p>以下是我的实战过程以及经验分享。AI开发人员并非只是开发工具才能实现价值， 在流程上进行改进和优化，同样会给团队带来极大的效率提升。</p>
+<h2>原来的表长什么样</h2>
+<p>原来的营销工作流一共 8 张表：今日工作报告、今日营销活动数据复盘、每周组内复盘、活动执行、布展执行、物料确认、活动申请、商品配送。</p>
+<p>除开日报，其余 7 张表开头都得填时间、门店名称、执行人员这三样。一个营销同事手上通常同时挂着好几个活动，每个活动又要过好几张表，光这三个格子，一天就能填出几十个一模一样的答案。</p>
+<p>但这还不是最离谱的。物料确认表里白纸黑字写着：</p>
+<p>提交内场物料照片。（与内场照片相同）</p>
+<p>提交外场物料照片。（与外场照片相同）</p>
+<p>自己都在括号里注了“与内场照片相同”，还是要让人再传一遍。同一张照片，布展执行传一次，物料确认再传一次。</p>
+<p>数据复盘也一样。今日营销活动数据复盘、每周组内复盘，两张表内容完全一样，15 个步骤一个不差，PPT 里还自己写着“与今日营销活动数据复盘表相同，不过需重新填表”。同一个数，当天填一遍，过一周再照抄一遍。</p>
+<p>我把重复的地方扒了一遍，主要是这么几处：</p>
+<ul>
+<li>时间、门店、执行人员，7 张表都要，填 7 遍；</li>
+<li>数据复盘的 15 项，今日复盘和每周复盘两份一样，填 2 遍；</li>
+<li>活动方案，日报、活动申请、商品配送 3 张表都要，填 3 遍；</li>
+<li>物资的物资表、商品代码、仓库代码、仓库、到货日，申请和配送两张表都要，填 2 遍。</li>
+</ul>
+<p>再算上复盘里那些“提升比”，本来就是（今天−上周）÷上周，一个公式的事，原来也是让人自己算。</p>
+<p>所以营销同事说填表要一两个小时，我一开始还当是夸张。看完这几张表就信了——这不叫填表，这叫给同一个答案当搬运工。</p>
+<h2>改法就一句话</h2>
+<p>改起来其实不复杂：把数据都收进一张“数据库表”，8 张提交表的内容全从这张表里自动取，不再让人手填。</p>
+<p>拆开是三件事。</p>
+<p>只填一次。活动相关的所有东西——基本信息、物资、布展的照片视频、执行材料、每天的数据——都只进数据库这一次。数据库我分成了两张：一张“活动主表”，一个活动一行，方案、物资、照片这些一个活动只填一次的都放这；一张“日数据表”，一个活动每天一行，销售业绩、拉新额、客单价这些每天一个数的放这。分两张，是因为“一个活动一条信息”和“一个活动每天一条数据”生命周期不一样，硬塞一张表里，公式引用会乱。</p>
+<p>自动取数。每张提交表顶部放一个“选择活动”的下拉框，选完活动，下面的时间、门店、人员、数据、材料全自动带出来，用的是 XLOOKUP，按活动名去数据库里找对应的值。</p>
+<p>缺失提示。数据库里还没填的字段，提交表对应格子显示“⚠️缺失”并标红，表头再放个计数“待补填 N 项”。打开表先看这个数，是 0 就说明齐了、能直接交。</p>
+<p>顺带把那些“提升比”也改成了公式自动算，人只填今天和上周的原始数就行。</p>
+<h2>省了多少</h2>
+<p>就一个数：原来填完这些表要一两个小时，现在 10 到 20 分钟。</p>
+<p>省下来的主要是“抄”和“找”的时间，不是“填”的时间。同一个答案以前填七遍，现在填一遍；同一张照片以前传两次，现在传一次；提升比以前要开计算器，现在公式直接出。</p>
+<h2>回头想，这事给我提了个醒</h2>
+<p>动手之前我差点想复杂了，总觉得是不是得买套系统、上个工具。真改下来才发现，问题根本不在工具，在原来没有“数据源”这个概念——每张表各自为政、各存一份，数据散着，谁也没法复用谁。把“一份数据只存一次、到处引用”落到 Excel 上，一个 XLOOKUP 就解决了。</p>
+<p>如果你那边也有类似的表，三个建议，都挺实在：</p>
+<ol>
+<li>先把每张表要填的东西列出来，看哪些字段在反复出现，重复越多的越值得先改；</li>
+<li>别一上来就想着上系统，很多“重复填表”Excel 公式就能解决，成本低、见效快；</li>
+<li>落地前把同义不同名的字段问清楚。我这次就有两处拿不准——“布置图片”是不是就是“内/外场照片”、“执行视频”是不是就是“引流视频”。这种不问清楚，改完还得返工。</li>
+</ol>
+<p>最后说一句：要是同事填表要花一两个小时，先别急着说他动作慢，去看看那张表——多半是表的问题，不是人的问题。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <span class="article-nav__item is-empty"></span>
+        <a class="article-nav__item article-nav__item--next" href="article-2.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261216f"></script>
+</body>
+</html>

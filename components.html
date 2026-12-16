@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件库 · SeeK 探索</title>
+<meta name="description" content="SeeK 探索网页组件库：标志标准字、标准色与文字样式组件（大标题 / 小标题 / 正文，中英文）。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efefef">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
+<link rel="stylesheet" href="css/components.css?v=20261216f">
+<style>
+/* ---- 组件库页面自身布局（不属于组件规范） ---- */
+.cb-main{ position:relative; z-index:3; padding-bottom:clamp(60px,10vh,140px) }
+.cb-wrap{ width:min(100%,1280px); margin-inline:auto; padding-inline:var(--g) }
+.cb-bar{ position:sticky; top:0; z-index:70; border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(14px) }
+.cb-bar__in{ display:flex; align-items:center; justify-content:space-between; gap:20px;
+  height:clamp(60px,7vh,76px) }
+.cb-bar__brand{ display:flex; align-items:center; gap:16px; color:var(--fg) }
+.cb-bar__brand .c-logo{ height:26px }
+.cb-bar__brand span{ font:500 11px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted) }
+.cb-bar__right{ display:flex; align-items:center; gap:14px }
+.cb-back{ font:500 12px/1 var(--mono); letter-spacing:.14em; padding:9px 16px; border:1px solid var(--line); border-radius:99px; transition:background-color .3s,color .3s }
+.cb-back:hover{ background:var(--fg); color:var(--bg) }
+
+.cb-hero{ padding:clamp(60px,11vh,140px) 0 clamp(30px,6vh,64px) }
+.cb-hero .tag{ color:var(--accent); margin-bottom:20px }
+/* 大标题：英文最大，中文缩小 */
+.cb-hero h1{ margin-bottom:26px; font-weight:700 }
+.cb-hero h1 .en{ display:block; font-family:"Coign","Bebas Neue","Arial Narrow",Impact,sans-serif;
+  font-size:clamp(64px,11vw,190px); line-height:.86; letter-spacing:.005em; text-transform:uppercase }
+.cb-hero h1 .cn{ display:block; font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:clamp(22px,2.6vw,42px); line-height:1.25; letter-spacing:.02em; margin-top:10px }
+.cb-hero p.cb-lead{ color:color-mix(in srgb,var(--fg) 78%,transparent); font-size:clamp(16px,1.3vw,20px); max-width:44ch; line-height:1.7 }
+/* 目录：中英双语，英文比中文大 */
+.cb-toc{ display:flex; flex-wrap:wrap; gap:10px; margin-top:34px }
+.cb-toc a{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:11px 18px 12px;
+  border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--bg) 60%,transparent);
+  transition:background-color .3s,color .3s,transform .3s var(--ease) }
+.cb-toc a b{ font-family:"Coign","Bebas Neue","Arial Narrow",Impact,sans-serif; font-weight:700; font-size:17px;
+  line-height:1; letter-spacing:.06em; text-transform:uppercase }
+.cb-toc a span{ font:500 10.5px/1 var(--mono); letter-spacing:.12em; color:var(--muted); transition:color .3s }
+.cb-toc a:hover{ background:var(--fg); color:var(--bg); transform:translateY(-2px) }
+.cb-toc a:hover span{ color:var(--bg); opacity:.72 }
+
+.cb-sec{ padding-top:clamp(50px,9vh,110px) }
+.cb-sec__head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  border-top:1px solid var(--line); padding-top:26px; margin-bottom:clamp(28px,5vh,54px) }
+.cb-sec__head .no{ font:500 11px/1 var(--mono); letter-spacing:.18em; color:var(--accent) }
+/* 小标题：中英双语，英文大、中文小 */
+.cb-sec__head h2{ display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:10px }
+.cb-sec__head h2 .en{ font-family:var(--display); font-weight:700; line-height:.9; font-size:clamp(40px,5.4vw,84px);
+  letter-spacing:.005em; text-transform:uppercase }
+.cb-sec__head h2 .cn{ font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif; font-weight:700;
+  font-size:clamp(15px,1.5vw,22px); line-height:1.2; letter-spacing:.08em; color:color-mix(in srgb,var(--fg) 66%,transparent) }
+.cb-sec__head p{ color:var(--muted); font-size:14px; max-width:38ch; line-height:1.6; text-align:right }
+
+/* 使用方式小标题：英文大、中文小 */
+.cb-use-h{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin-bottom:14px }
+.cb-use-h b{ font-family:"Coign","Bebas Neue","Arial Narrow",Impact,sans-serif; font-size:24px; font-weight:700;
+  line-height:1; letter-spacing:.04em; text-transform:uppercase }
+.cb-use-h span{ font:500 11px/1 var(--mono); letter-spacing:.14em; color:var(--muted) }
+
+/* panels */
+.cb-panel{ background:var(--bg2); border:1px solid var(--line); border-radius:20px; padding:clamp(18px,2.4vw,34px); min-width:0 }
+.cb-use>*{ min-width:0 }
+
+/* logo */
+.cb-logo-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:18px }
+.cb-logo-show{ display:flex; align-items:center; justify-content:center; min-height:190px; background:var(--bg) }
+.cb-logo-show svg{ width:min(100%,420px); height:auto }
+.cb-logo-show--dark{ background:var(--void); color:var(--bone) }
+.cb-logo-show--salmon{ background:var(--salmon); color:#19191a }
+.cb-logo-label{ font:500 10px/1 var(--mono); letter-spacing:.16em; color:var(--muted); margin-top:12px; text-transform:uppercase }
+.cb-spec-list{ display:grid; gap:14px; margin-top:20px }
+.cb-spec-list div{ display:grid; grid-template-columns:92px 1fr; gap:16px; font-size:14px; line-height:1.6 }
+.cb-spec-list dt{ font:500 10px/1.8 var(--mono); letter-spacing:.14em; color:var(--accent); text-transform:uppercase }
+.cb-spec-list dd{ margin:0; color:color-mix(in srgb,var(--fg) 82%,transparent) }
+.cb-row3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px }
+.cb-size-row{ display:flex; align-items:flex-end; gap:clamp(16px,3vw,40px); flex-wrap:wrap }
+.cb-size-row figure{ margin:0; display:grid; gap:10px; justify-items:start }
+.cb-size-row figcaption{ font:500 10px/1 var(--mono); letter-spacing:.14em; color:var(--muted) }
+.cb-dos{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:18px }
+.cb-do,.cb-dont{ border:1px solid var(--line); border-radius:16px; padding:16px 20px; font-size:14px; line-height:1.6 }
+.cb-do b,.cb-dont b{ display:block; font:500 10px/1 var(--mono); letter-spacing:.16em; margin-bottom:8px }
+.cb-do b{ color:#2e7d32 }
+.cb-dont b{ color:#c62828 }
+
+/* colors */
+.cb-swatches{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px }
+.cb-swatch{ border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--bg2) }
+.cb-swatch i{ display:block; height:96px; border-bottom:1px solid var(--line) }
+.cb-swatch div{ padding:12px 14px 14px; display:grid; gap:4px }
+.cb-swatch b{ font-size:13px; font-weight:600 }
+.cb-swatch span{ font:500 10.5px/1.3 var(--mono); letter-spacing:.05em; color:var(--muted) }
+.cb-swatch em{ font-style:normal; font-size:12px; color:color-mix(in srgb,var(--fg) 66%,transparent) }
+.cb-themes{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px }
+.cb-theme{ border:1px solid var(--line); border-radius:18px; overflow:hidden; display:grid; grid-template-rows:auto 1fr }
+.cb-theme__show[data-theme=bone]{ --bg:#efefef; --fg:#161617; --pop:#ff6f6f; --accent:#ff7b7b; --on-accent:#161617; --line:rgba(22,22,23,.16) }
+.cb-theme__show[data-theme=black]{ --bg:#0c0c0d; --fg:#efefef; --pop:#ff9797; --accent:#ff9797; --on-accent:#0c0c0d; --line:rgba(239,239,239,.14) }
+.cb-theme__show[data-theme=salmon]{ --bg:#ff9797; --fg:#19191a; --pop:#efefef; --accent:#19191a; --on-accent:#ff9797; --line:rgba(25,25,26,.2) }
+.cb-theme__show{ padding:22px; display:grid; gap:10px; background:var(--bg); color:var(--fg); min-height:150px }
+.cb-theme__show .t{ font-family:var(--display); font-weight:700; font-size:38px; line-height:.95 }
+.cb-theme__show .t i{ font-style:normal; color:var(--pop) }
+.cb-theme__show .b{ font-size:13px; line-height:1.6; color:color-mix(in srgb,var(--fg) 78%,transparent) }
+.cb-theme__show .pill{ justify-self:start; font:500 10px/1 var(--mono); letter-spacing:.12em; padding:8px 14px; border-radius:99px; background:var(--pop); color:var(--on-accent) }
+.cb-theme__meta{ padding:14px 18px; background:var(--bg2); display:grid; gap:6px; font:500 11px/1.5 var(--mono); color:var(--muted) }
+.cb-theme__meta b{ color:var(--fg); font-size:13px; font-family:var(--sans); font-weight:600; letter-spacing:0 }
+.cb-ratio{ display:flex; height:44px; border-radius:12px; overflow:hidden; margin-top:20px; border:1px solid var(--line) }
+.cb-ratio i{ display:grid; place-items:center; font:500 10px/1 var(--mono); letter-spacing:.06em; white-space:nowrap }
+.cb-ratio-note{ display:flex; justify-content:space-between; gap:12px; margin-top:8px; font:500 10px/1.4 var(--mono); letter-spacing:.08em; color:var(--muted) }
+
+/* type components */
+.cb-tcard{ border:1px solid var(--line); border-radius:20px; background:var(--bg2); margin-bottom:18px; overflow:hidden }
+.cb-tcard__tag{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  padding:16px 22px; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--bg) 55%,transparent) }
+.cb-tcard__tag h3{ font-size:16px; font-weight:600; display:flex; align-items:center; gap:10px }
+.cb-tcard__tag h3 span{ font:500 10px/1 var(--mono); letter-spacing:.16em; color:var(--accent) }
+.cb-tcard__tag code{ font:500 11px/1 var(--mono); color:var(--muted); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 10px }
+.cb-tcard__spec{ display:grid; grid-template-columns:1.35fr 1fr }
+.cb-tcard__show{ padding:clamp(22px,3.4vw,48px); display:flex; align-items:center; min-height:170px; background:var(--bg) }
+.cb-tcard__meta{ border-left:1px solid var(--line); padding:20px 22px; display:grid; gap:12px; align-content:start }
+.cb-tcard__meta div{ display:grid; grid-template-columns:64px 1fr; gap:10px; font-size:13px; line-height:1.55 }
+.cb-tcard__meta dt{ font:500 10px/1.7 var(--mono); letter-spacing:.12em; color:var(--muted); text-transform:uppercase }
+.cb-tcard__meta dd{ margin:0; color:color-mix(in srgb,var(--fg) 84%,transparent) }
+.cb-code{ border-top:1px solid var(--line); padding:16px 22px; background:color-mix(in srgb,var(--bg) 45%,transparent); position:relative }
+.cb-code pre{ margin:0; overflow:auto; font:500 12px/1.7 var(--mono); color:color-mix(in srgb,var(--fg) 86%,transparent); padding-right:80px }
+.cb-copy{ position:absolute; top:12px; right:14px; font:500 10px/1 var(--mono); letter-spacing:.1em; padding:8px 12px;
+  border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); cursor:pointer; transition:background-color .25s,color .25s }
+.cb-copy:hover,.cb-copy.ok{ background:var(--fg); color:var(--bg) }
+.cb-extra{ display:grid; gap:12px }
+.cb-extra .box{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border:1px solid var(--line); border-radius:14px; padding:16px 20px; background:var(--bg2) }
+
+/* use section */
+.cb-use{ display:grid; grid-template-columns:1fr 1fr; gap:18px }
+.cb-tokens{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-top:18px }
+.cb-token{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--bg2); display:grid; gap:4px; font-size:13px }
+.cb-token code{ font:500 11px/1.4 var(--mono); color:var(--accent) }
+.cb-token span{ color:var(--muted); font-size:12px; word-break:break-word }
+.cb-foot{ border-top:1px solid var(--line); margin-top:clamp(50px,9vh,110px); padding-top:24px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:var(--muted); font:500 11px/1.6 var(--mono); letter-spacing:.08em }
+.cb-foot a:hover{ color:var(--accent) }
+
+@media (max-width:600px){ .cb-code pre{ white-space:pre-wrap; word-break:break-word } .cb-tcard__tag{ padding:14px 16px } }
+@media (max-width:900px){
+  .cb-logo-grid,.cb-themes,.cb-tcard__spec,.cb-use,.cb-dos{ grid-template-columns:1fr }
+  .cb-row3{ grid-template-columns:1fr }
+  .cb-tcard__meta{ border-left:0; border-top:1px solid var(--line) }
+  .cb-sec__head p{ text-align:left }
+  .cb-bar__brand span{ display:none }
+}
+</style>
+</head>
+<body>
+
+<!-- Brand sprite（与 index.html 相同）：页头标准字 / 页尾标准字 / 图形标 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<header class="cb-bar">
+  <div class="cb-wrap cb-bar__in">
+    <a class="cb-bar__brand" href="index.html" aria-label="SeeK·探索 首页">
+      <svg class="c-logo" viewBox="0 0 284 77"><use href="#logo"/></svg>
+      <span>Design System</span>
+    </a>
+    <div class="cb-bar__right">
+      <button class="theme" type="button" aria-label="切换配色主题">
+        <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+      </button>
+      <a class="cb-back" href="index.html">← 返回网站</a>
+    </div>
+  </div>
+</header>
+
+<main class="cb-main">
+  <div class="cb-wrap">
+
+    <!-- ================= Hero ================= -->
+    <section class="cb-hero">
+      <p class="tag mono">( 组件库 · Design System )</p>
+      <h1><span class="en">Web Components</span><span class="cn">网页组件库</span></h1>
+      <p class="cb-lead">从「SeeK·探索」作品集的现有代码里整理出的品牌规范：标志标准字、标准色，以及大标题、小标题、正文与等宽标签组件。</p>
+      <nav class="cb-toc" aria-label="目录">
+        <a href="#brand"><b>Brand Mark</b><span>01 · 标志标准字</span></a>
+        <a href="#color"><b>Colour</b><span>02 · 标准色</span></a>
+        <a href="#type"><b>Typography</b><span>03 · 文字样式组件</span></a>
+        <a href="#use"><b>How to Use</b><span>04 · 使用方式</span></a>
+      </nav>
+    </section>
+
+    <!-- ================= 01 标志 ================= -->
+    <section class="cb-sec" id="brand">
+      <div class="cb-sec__head">
+        <div>
+          <span class="no">01</span>
+          <h2><span class="en">Brand Mark</span><span class="cn">标志 · 标准字</span></h2>
+        </div>
+        <p>标准字只有一种字体：Noto Sans SC Black（900），中英文统一。页头与页尾是同一套字的两种组合。</p>
+      </div>
+
+      <div class="cb-logo-grid">
+        <div class="cb-panel">
+          <div class="cb-logo-show cb-logo-show--dark" style="border-radius:14px">
+            <svg viewBox="0 0 284 77"><use href="#logo"/></svg>
+          </div>
+          <p class="cb-logo-label">页头标准字 · SeeK·探索（viewBox 284 × 77）</p>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-logo-show" style="border-radius:14px;min-height:190px">
+            <svg viewBox="0 0 203 77" style="width:min(100%,240px)"><use href="#logo-footer"/></svg>
+          </div>
+          <p class="cb-logo-label">页尾标准字 · See（viewBox 203 × 77），K 由 3D 模型归位补全</p>
+        </div>
+      </div>
+
+      <div class="cb-row3">
+        <div class="cb-panel">
+          <div class="cb-logo-show cb-logo-show--salmon" style="min-height:120px;border-radius:12px">
+            <svg viewBox="0 0 284 77" style="width:min(100%,260px)"><use href="#logo"/></svg>
+          </div>
+          <p class="cb-logo-label">反白用法 · 珊瑚底 / 浅底黑字均可</p>
+        </div>
+        <div class="cb-panel" style="display:grid;place-content:center;gap:14px">
+          <div class="cb-size-row">
+            <figure>
+              <svg class="c-logo c-logo--lg" viewBox="0 0 284 77"><use href="#logo"/></svg>
+              <figcaption>56px · 大</figcaption>
+            </figure>
+            <figure>
+              <svg class="c-logo" viewBox="0 0 284 77"><use href="#logo"/></svg>
+              <figcaption>32px · 页头默认</figcaption>
+            </figure>
+            <figure>
+              <svg class="c-logo c-logo--sm" viewBox="0 0 284 77"><use href="#logo"/></svg>
+              <figcaption>24px · 最小</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="cb-panel">
+          <dl class="cb-spec-list">
+            <div><dt>字体</dt><dd>Noto Sans SC 900（唯一标准字字体）</dd></div>
+            <div><dt>页头组合</dt><dd>SeeK + 圆点 + 探索，viewBox 284 × 77</dd></div>
+            <div><dt>页尾组合</dt><dd>See，viewBox 203 × 77；K 由 3D 模型停靠补全</dd></div>
+            <div><dt>图形标</dt><dd>双三角几何 K，viewBox 22 × 48，用作 favicon</dd></div>
+            <div><dt>最小尺寸</dt><dd>完整标准字高度 ≥ 24px；更小场合只用图形标</dd></div>
+            <div><dt>安全留白</dt><dd>上下左右 ≥ 图形标 K 宽度的 50%</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="cb-dos">
+        <div class="cb-do"><b>✓ 可以</b>黑 / 白 / 主题色三选一做单色呈现；桌面与移动端只接受等比缩放；放在纯色或主题背景上。</div>
+        <div class="cb-dont"><b>✕ 不要</b>不改字体、不拉伸压扁、不加描边或阴影、不移动圆点与「探索」的位置、不使用主题色板以外的颜色。</div>
+      </div>
+    </section>
+
+    <!-- ================= 02 标准色 ================= -->
+    <section class="cb-sec" id="color">
+      <div class="cb-sec__head">
+        <div>
+          <span class="no">02</span>
+          <h2><span class="en">Colour</span><span class="cn">标准色</span></h2>
+        </div>
+        <p>全站只有一套基础色板，通过三套主题（骨白 / 黑 / 珊瑚）切换同一批语义变量。</p>
+      </div>
+
+      <div class="cb-swatches">
+        <div class="cb-swatch"><i style="background:#0c0c0d"></i><div><b>深黑 Void</b><span>#0C0C0D · --void</span><em>黑主题背景 / 骨白主题正文</em></div></div>
+        <div class="cb-swatch"><i style="background:#161617"></i><div><b>炭黑 Coal</b><span>#161617 · --coal</span><em>次级背景 / 卡片</em></div></div>
+        <div class="cb-swatch"><i style="background:#444444"></i><div><b>石墨 Graphite</b><span>#444444 · --graphite</span><em>中性细节</em></div></div>
+        <div class="cb-swatch"><i style="background:#efefef"></i><div><b>骨白 Bone</b><span>#EFEFEF · --bone</span><em>默认主题背景 / 黑主题正文</em></div></div>
+        <div class="cb-swatch"><i style="background:#ff9797"></i><div><b>珊瑚粉 Salmon</b><span>#FF9797 · --salmon</span><em>主题底色 / 强调色</em></div></div>
+        <div class="cb-swatch"><i style="background:#ff5a3c"></i><div><b>炽橙 Ember</b><span>#FF5A3C · --ember</span><em>强调 / 悬停</em></div></div>
+        <div class="cb-swatch"><i style="background:#8d8d8f"></i><div><b>中性灰 Muted</b><span>#8D8D8F · --muted</span><em>次要文字（黑主题）</em></div></div>
+      </div>
+
+      <div class="cb-themes">
+        <div class="cb-theme">
+          <div class="cb-theme__show" data-theme="bone">
+            <span class="t">会业务的 <i>ai</i></span>
+            <span class="b">骨白主题：默认主题，浅底深字，珊瑚粉做强调。</span>
+            <span class="pill">CONTACT</span>
+          </div>
+          <div class="cb-theme__meta">
+            <b>骨白 · Bone（默认）</b>
+            <span>bg #EFEFEF · fg #161617 · pop #FF6F6F · accent #FF7B7B</span>
+            <span>line rgba(22,22,23,.16)</span>
+          </div>
+        </div>
+        <div class="cb-theme">
+          <div class="cb-theme__show" data-theme="black">
+            <span class="t">会业务的 <i>ai</i></span>
+            <span class="b">黑主题：深色场合与夜间浏览，强调色提亮为珊瑚粉。</span>
+            <span class="pill">CONTACT</span>
+          </div>
+          <div class="cb-theme__meta">
+            <b>深黑 · Black</b>
+            <span>bg #0C0C0D · fg #EFEFEF · pop #FF9797 · accent #FF9797</span>
+            <span>line rgba(239,239,239,.14)</span>
+          </div>
+        </div>
+        <div class="cb-theme">
+          <div class="cb-theme__show" data-theme="salmon">
+            <span class="t">会业务的 <i>ai</i></span>
+            <span class="b">珊瑚主题：高饱和整屏底色，正文用墨色，强调反白。</span>
+            <span class="pill">CONTACT</span>
+          </div>
+          <div class="cb-theme__meta">
+            <b>珊瑚 · Salmon</b>
+            <span>bg #FF9797 · fg #19191A · pop #EFEFEF · accent #19191A</span>
+            <span>line rgba(25,25,26,.2)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cb-ratio" aria-hidden="true">
+        <i style="flex:90;background:var(--bg);color:var(--fg);border-right:1px solid var(--line)">背景 90%</i>
+        <i style="flex:7;min-width:92px;background:var(--fg);color:var(--bg)">文字 7%</i>
+        <i style="flex:3;min-width:88px;background:var(--pop);color:var(--on-accent)">强调 3%</i>
+      </div>
+      <p class="cb-ratio-note"><span>配色比例建议：大面积留白用背景色，文字用前景色，珊瑚/炽橙只做点睛</span><span>点右上角圆点可切换整页主题</span></p>
+    </section>
+
+    <!-- ================= 03 文字样式组件 ================= -->
+    <section class="cb-sec" id="type">
+      <div class="cb-sec__head">
+        <div>
+          <span class="no">03</span>
+          <h2><span class="en">Typography</span><span class="cn">文字样式组件</span></h2>
+        </div>
+        <p>大标题英文最大、中文缩小；小标题中英双语，中文比英文小；正文单语，不做中英双语。样式集中在 css/components.css，复制 class 即可复用。</p>
+      </div>
+
+      <!-- 大标题 · 中文 -->
+      <article class="cb-tcard">
+        <div class="cb-tcard__tag">
+          <h3><span>01</span>大标题 · 中文</h3>
+          <code>.c-h1.c-h1--cn</code>
+        </div>
+        <div class="cb-tcard__spec">
+          <div class="cb-tcard__show"><p class="c-h1 c-h1--cn">会业务的 AI 软件开发者</p></div>
+          <dl class="cb-tcard__meta">
+            <div><dt>字体</dt><dd>Noto Sans SC 900（Coign 无中文字形时自动回退）</dd></div>
+            <div><dt>字重</dt><dd>700（浏览器按 900 字面渲染）</dd></div>
+            <div><dt>字号</dt><dd>clamp(28px, 3.6vw, 72px)（约为英文大标题的一半）</dd></div>
+            <div><dt>行高</dt><dd>1.05</dd></div>
+            <div><dt>字距</dt><dd>0.005em</dd></div>
+            <div><dt>颜色</dt><dd>var(--fg)，强调词用 var(--pop)</dd></div>
+          </dl>
+        </div>
+        <div class="cb-code">
+          <pre id="code-h1-cn">&lt;p class="c-h1 c-h1--cn"&gt;会业务的 AI 软件开发者&lt;/p&gt;</pre>
+          <button class="cb-copy" data-target="code-h1-cn" type="button">复制</button>
+        </div>
+      </article>
+
+      <!-- 大标题 · 英文 -->
+      <article class="cb-tcard">
+        <div class="cb-tcard__tag">
+          <h3><span>02</span>大标题 · 英文</h3>
+          <code>.c-h1.c-h1--en</code>
+        </div>
+        <div class="cb-tcard__spec">
+          <div class="cb-tcard__show"><p class="c-h1 c-h1--en">Good Websites</p></div>
+          <dl class="cb-tcard__meta">
+            <div><dt>字体</dt><dd>Coign 57 Bold（站点自托管 woff2）</dd></div>
+            <div><dt>字重</dt><dd>700</dd></div>
+            <div><dt>字号</dt><dd>clamp(44px, 7.2vw, 140px)（全页最大）</dd></div>
+            <div><dt>行高</dt><dd>0.95</dd></div>
+            <div><dt>字距</dt><dd>0.005em，全大写</dd></div>
+            <div><dt>颜色</dt><dd>var(--fg)</dd></div>
+          </dl>
+        </div>
+        <div class="cb-code">
+          <pre id="code-h1-en">&lt;p class="c-h1 c-h1--en"&gt;Good Websites&lt;/p&gt;</pre>
+          <button class="cb-copy" data-target="code-h1-en" type="button">复制</button>
+        </div>
+      </article>
+
+      <!-- 小标题 · 中英双语 -->
+      <article class="cb-tcard">
+        <div class="cb-tcard__tag">
+          <h3><span>03</span>小标题 · 中英双语</h3>
+          <code>.c-h2</code>
+        </div>
+        <div class="cb-tcard__spec">
+          <div class="cb-tcard__show"><p class="c-h2"><span class="c-h2__en">Step by step</span><span class="c-h2__cn">从销售到开发者</span></p></div>
+          <dl class="cb-tcard__meta">
+            <div><dt>字体</dt><dd>英文 Coign 57 Bold ／ 中文 Noto Sans SC 900</dd></div>
+            <div><dt>字重</dt><dd>700</dd></div>
+            <div><dt>字号</dt><dd>英文 clamp(26px, 3vw, 48px) ／ 中文 clamp(15px, 1.5vw, 24px)，中文更小</dd></div>
+            <div><dt>行高</dt><dd>英文 1.02 ／ 中文 1.15</dd></div>
+            <div><dt>字距</dt><dd>0.01em，英文全大写</dd></div>
+            <div><dt>颜色</dt><dd>var(--fg)</dd></div>
+          </dl>
+        </div>
+        <div class="cb-code">
+          <pre id="code-h2">&lt;h2 class="c-h2"&gt;&lt;span class="c-h2__en"&gt;Step by step&lt;/span&gt;&lt;span class="c-h2__cn"&gt;从销售到开发者&lt;/span&gt;&lt;/h2&gt;</pre>
+          <button class="cb-copy" data-target="code-h2" type="button">复制</button>
+        </div>
+      </article>
+
+      <!-- 正文 · 中文 -->
+      <article class="cb-tcard">
+        <div class="cb-tcard__tag">
+          <h3><span>04</span>正文 · 中文（单语）</h3>
+          <code>.c-body.c-body--cn</code>
+        </div>
+        <div class="cb-tcard__spec">
+          <div class="cb-tcard__show"><p class="c-body c-body--cn">2023 年我还在给客户打电话，被自动化流程困扰却不懂代码。2024 年开始用 AI 做软件，后来从 CRM 到自动获客——业务是我的第一语言，代码是第二语言，而 AI 是共同语言。</p></div>
+          <dl class="cb-tcard__meta">
+            <div><dt>字体</dt><dd>Instrument Sans + Noto Sans SC / 微软雅黑回退</dd></div>
+            <div><dt>字重</dt><dd>400</dd></div>
+            <div><dt>字号</dt><dd>clamp(15px, 1.15vw, 18px)</dd></div>
+            <div><dt>行高</dt><dd>1.8</dd></div>
+            <div><dt>字距</dt><dd>0.01em</dd></div>
+            <div><dt>颜色</dt><dd>color-mix(fg 84%)，行宽 ≤ 62ch</dd></div>
+          </dl>
+        </div>
+        <div class="cb-code">
+          <pre id="code-body-cn">&lt;p class="c-body c-body--cn"&gt;2023 年我还在给客户打电话……&lt;/p&gt;</pre>
+          <button class="cb-copy" data-target="code-body-cn" type="button">复制</button>
+        </div>
+      </article>
+
+      <!-- 正文 · 英文 -->
+      <article class="cb-tcard">
+        <div class="cb-tcard__tag">
+          <h3><span>05</span>正文 · 英文（单语）</h3>
+          <code>.c-body.c-body--en</code>
+        </div>
+        <div class="cb-tcard__spec">
+          <div class="cb-tcard__show"><p class="c-body c-body--en">I turn real business problems into tools that actually run — from CRM and lead generation to prediction tools and automation workflows.</p></div>
+          <dl class="cb-tcard__meta">
+            <div><dt>字体</dt><dd>Instrument Sans</dd></div>
+            <div><dt>字重</dt><dd>400</dd></div>
+            <div><dt>字号</dt><dd>clamp(15px, 1.15vw, 18px)</dd></div>
+            <div><dt>行高</dt><dd>1.75</dd></div>
+            <div><dt>字距</dt><dd>0.005em</dd></div>
+            <div><dt>颜色</dt><dd>color-mix(fg 84%)，行宽 ≤ 62ch</dd></div>
+          </dl>
+        </div>
+        <div class="cb-code">
+          <pre id="code-body-en">&lt;p class="c-body c-body--en"&gt;I turn real business problems into tools that actually run.&lt;/p&gt;</pre>
+          <button class="cb-copy" data-target="code-body-en" type="button">复制</button>
+        </div>
+      </article>
+
+      <!-- 辅助 · 等宽标签 -->
+      <article class="cb-tcard">
+        <div class="cb-tcard__tag">
+          <h3><span>+</span>辅助 · 等宽标签（眉题）</h3>
+          <code>.c-mono</code>
+        </div>
+        <div class="cb-tcard__spec">
+          <div class="cb-tcard__show"><p class="c-mono">( 2026 · 作品集 · SEE YOU )</p></div>
+          <dl class="cb-tcard__meta">
+            <div><dt>字体</dt><dd>JetBrains Mono</dd></div>
+            <div><dt>字重</dt><dd>500</dd></div>
+            <div><dt>字号</dt><dd>11px</dd></div>
+            <div><dt>行高</dt><dd>1.4</dd></div>
+            <div><dt>字距</dt><dd>0.14em，全大写</dd></div>
+            <div><dt>颜色</dt><dd>var(--muted)；强调用 var(--accent)</dd></div>
+          </dl>
+        </div>
+        <div class="cb-code">
+          <pre id="code-mono">&lt;p class="c-mono"&gt;( 2026 · 作品集 · SEE YOU )&lt;/p&gt;</pre>
+          <button class="cb-copy" data-target="code-mono" type="button">复制</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= 04 使用方式 ================= -->
+    <section class="cb-sec" id="use">
+      <div class="cb-sec__head">
+        <div>
+          <span class="no">04</span>
+          <h2><span class="en">How to Use</span><span class="cn">使用方式</span></h2>
+        </div>
+        <p>新建页面时：引入两个样式表 → 复制品牌 sprite → 套组件 class，即可获得和全站一致的视觉。</p>
+      </div>
+
+      <div class="cb-use">
+        <div class="cb-panel">
+          <p class="cb-use-h"><b>Import</b><span>① 引入样式</span></p>
+          <div class="cb-code" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:static">
+            <pre id="code-link" style="padding-right:0">&lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;link rel="stylesheet" href="css/components.css"&gt;</pre>
+            <button class="cb-copy" data-target="code-link" type="button" style="top:8px;right:8px">复制</button>
+          </div>
+        </div>
+        <div class="cb-panel">
+          <p class="cb-use-h"><b>Use Components</b><span>② 套用组件</span></p>
+          <div class="cb-code" style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:static">
+            <pre id="code-use" style="padding-right:0">&lt;h1 class="c-h1 c-h1--en"&gt;Big Title&lt;/h1&gt;
+&lt;h1 class="c-h1 c-h1--cn"&gt;中文大标题（更小）&lt;/h1&gt;
+&lt;h2 class="c-h2"&gt;&lt;span class="c-h2__en"&gt;Small Title&lt;/span&gt;&lt;span class="c-h2__cn"&gt;中文小标题&lt;/span&gt;&lt;/h2&gt;
+&lt;p class="c-body c-body--cn"&gt;正文段落（单语）&lt;/p&gt;
+&lt;p class="c-mono"&gt;TAG / 眉题&lt;/p&gt;</pre>
+            <button class="cb-copy" data-target="code-use" type="button" style="top:8px;right:8px">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="cb-logo-label" style="margin-top:28px">设计变量（来自 css/style.css 的 :root）</p>
+      <div class="cb-tokens">
+        <div class="cb-token"><code>--display</code><span>Coign / Noto Sans SC / Bebas Neue / Impact</span></div>
+        <div class="cb-token"><code>--sans</code><span>Instrument Sans / 系统字体 / 微软雅黑</span></div>
+        <div class="cb-token"><code>--mono</code><span>JetBrains Mono / ui-monospace / Consolas</span></div>
+        <div class="cb-token"><code>--bg · --bg2</code><span>背景色 / 卡片与次级背景</span></div>
+        <div class="cb-token"><code>--fg · --muted</code><span>正文色 / 次要文字色</span></div>
+        <div class="cb-token"><code>--accent · --pop · --hot</code><span>强调色 / 高亮色 / 悬停热色</span></div>
+        <div class="cb-token"><code>--line</code><span>分隔线、描边</span></div>
+        <div class="cb-token"><code>--g</code><span>页面左右留白 clamp(20px, 4vw, 64px)</span></div>
+        <div class="cb-token"><code>data-theme</code><span>bone（默认）/ black / salmon，挂在 &lt;html&gt; 上</span></div>
+      </div>
+
+      <div class="cb-foot">
+        <span>© 2026 胡运奇 · SeeK·探索 组件库</span>
+        <span><a href="index.html">返回首页 →</a></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  // 主题切换（与全站共用 seek-theme 记忆）
+  var root = document.documentElement;
+  try { var t = localStorage.getItem('seek-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.querySelectorAll('.cb-bar .theme i').forEach(function (d) {
+    d.addEventListener('click', function () {
+      root.dataset.theme = d.dataset.t;
+      try { localStorage.setItem('seek-theme', d.dataset.t); } catch (e) {}
+    });
+  });
+  // 复制代码
+  document.querySelectorAll('.cb-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = document.getElementById(btn.dataset.target);
+      if (!pre) return;
+      var text = pre.textContent;
+      function done() { btn.textContent = '已复制 ✓'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1400); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

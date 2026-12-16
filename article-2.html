@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？ · 胡运奇</title>
+<meta name="description" content="用七个维度拆开「AI 工作流」与「AI Agent」两条路线：控制权、确定性、人的角色、复用性、透明度、风险与成本，以及一个选择框架。">
+<meta name="keywords" content="胡运奇,文章,利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？ · 胡运奇">
+<meta property="og:description" content="用七个维度拆开「AI 工作流」与「AI Agent」两条路线：控制权、确定性、人的角色、复用性、透明度、风险与成本，以及一个选择框架。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？ · 胡运奇">
+<meta name="twitter:description" content="用七个维度拆开「AI 工作流」与「AI Agent」两条路线：控制权、确定性、人的角色、复用性、透明度、风险与成本，以及一个选择框架。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？","description":"用七个维度拆开「AI 工作流」与「AI Agent」两条路线：控制权、确定性、人的角色、复用性、透明度、风险与成本，以及一个选择框架。","url":"article-2.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 文章 · 02 / 05 )</span>
+      <h1 class="display bi"><span class="en">Workflow vs. AI Agent</span><span class="cn">利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？</span></h1>
+      <p class="phero__sub">两条路线、七个维度、一个选择框架。</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<h2>引言</h2>
+<p>这两年谈 AI 应用，常听到两句话：一句是「我用 AI 搭了一套工作流」，另一句是「我让 AI 自己把活干完了」。听起来都是在「用 AI」，但背后是两条完全不同的路线。前者把 AI 装进一个人设计好的流程里，后者把 AI 放到了流程设计者的位置上。</p>
+<p>我在刚开始使用AI生成工具的时候，一个前辈就告诫我“分清什么时候该用工作流workflow，什么时候该让AI自主去工作。”至少90%的工作都是workflow。</p>
+<p>很多人（包括我）一开始没意识到这层区别，等出了问题——要么 AI 跑偏不知道怎么救，要么是流程太死改不动——才发现自己选错方向。</p>
+<p>这篇文章把两者的边界讲清楚，帮你判断什么时候该「让 AI 打下手」，什么时候该「让 AI 自己当家」。</p>
+<h2>一、先把两条路线分清楚</h2>
+<h3>路线 A：利用 AI 制作工作流（WORKFLOW）</h3>
+<p>人定流程，AI 负责流程里的节点。</p>
+<p>我们不妨先把一件事拆成明确的步骤：收集资料、提炼要点、写成初稿、排版发布。然后你决定哪些步骤交给 AI——比如「提炼要点」这步用 AI 来总结，或者「写初稿」这步用 AI 来起草。但步骤的先后、每步做什么、产出什么、下一步进不进去，都是人定的。</p>
+<p>AI 在这里的角色是流程中的一个工具，一个聪明的「零件」。它干得好就留在流程里，干得不好就换掉它，或者加一道人工审核卡在它后面。举个例子：</p>
+<p>你用提示词模板让 AI 写周报草稿，人改一改再发；用 AI 把客户邮件翻译成中文，人确认无误后回复；在代码提交前用 AI 做一次静态审查，把结果交给人工复核。</p>
+<h3>路线 B：让 AI 自主生成工作(AGENT)</h3>
+<p>人定目标，AI 自己拆步骤、自己执行、自己检查、自己修正。</p>
+<p>你只说一句「帮我调研这个行业的三个竞品，写一份对比分析」，AI 自己去判断要先查什么资料、怎么查、查到后怎么整理、最后怎么成文。它可能在执行中发现自己漏了某个维度，主动回头补；发现某条数据可疑，自己去交叉验证。「怎么做」这件事本身，是 AI 在现场临时决定的。</p>
+<p>这就是当下热门的 Agent（智能体）路线。AI 不再是一个被调用的零件，而是一个会自己规划路径的协作者——它生成的工作流是「涌现」出来的，不是人预先画好的。举个例子：</p>
+<p>让 Claude Code / Codex 这类编码智能体「把这个模块的重构做完」，它自己读代码、列计划、改文件、跑测试、修 bug；或者让一个调研 Agent 从零开始完成「摸清某个细分市场」的完整任务。</p>
+<h2>二、七个维度看本质区别</h2>
+<p>把两条路线放一起对比，差距不在「用没用 AI」，而在下面七个更底层的地方。</p>
+<h4>1. 控制权在谁手里</h4>
+<p>路线 A 里，人是「导演」，AI 是「演员」，每场戏怎么演都要过导演。路线 B 里，人是「制片人」，定好预算和目标，剩下交给 AI 这个「编剧兼导演」去发挥。</p>
+<h4>2. 确定性 vs 带随机的确定性</h4>
+<p>路线 A 是可复现的：同样的流程，今天跑和明天跑，结果的结构一致。因为步骤是固定的，AI 只影响单步的质量，不影响整体的骨架。你可以在流程里明确写「这一环必须人工签字才能进入下一环」。</p>
+<p>路线 B 是带随机的复现的：同一个目标，AI 两次执行走的路可能不一样——第一次它先搜资料后写，第二次它先列框架再填空。结果可能都对，但过程不可精确复现。你能控制的是「目标」和「约束」，控制不了「路径」。</p>
+<p>这决定了它们的核心取舍：要稳，选 A；要省心、要灵活，选 B。</p>
+<h4>3. 人的角色变了</h4>
+<p>路线 A 里，人仍然是操作者——你要盯着流程，判断 AI 每个输出合不合格，不合格就打回重来。人的工作量只是从「亲手做」变成了「审 AI 做」。</p>
+<p>路线 B 里，人退成了监督者——你不必关心 AI 具体怎么干，但要关心三件事：目标给得清不清楚、边界（权限、预算、不可做的事）划得明不明白、结果靠不靠谱。人的精力从「过程」转移到「验收」和「兜底」。</p>
+<h4>4. 复用性不同</h4>
+<p>路线 A 的产出天然可复用：一条验证过的「AI 辅助写作流程」可以沉淀成模板，团队每个人照着用，新人上手也快。因为它把「怎么做事」固定成了资产。</p>
+<p>路线 B 的产出不太可复用：AI 自主生成的路径是一次性的，难以原样复制给别人。你能沉淀的通常是目标描述、约束模板和验收标准，而不是那套「它是怎么干的」。</p>
+<h4>5. 透明度与可审计性</h4>
+<p>路线 A 因为步骤清晰、节点有人工卡口，过程是可审计的——出了问题能定位到「第三步的 AI 输出被漏检了」。</p>
+<p>路线 B 的过程相对「黑盒」——AI 可能走了二十步才产出结果，中间怎么推理、为什么这么选，未必都摊给你看。这带来信任问题：结果对了还好，结果错了，你很难知道是目标没讲清，还是 AI 中途决策失误。</p>
+<h4>6. 风险与信任边界</h4>
+<p>路线 A 的风险被「流程 + 人工卡口」层层过滤，适合容错率低、合规要求高的场景（金融、医疗、正式对外文件）。</p>
+<p>路线 B 的风险集中在「AI 的自主决策」上，适合容错率相对高、试错成本低的场景（调研、草稿、代码重构的可回滚部分）。一旦任务涉及不可逆操作（对外发布、资金划转、删除数据），必须给人留出拦截点——哪怕是路线 B，也要在关键动作前强制人工确认。</p>
+<h4>7. 成本不同</h4>
+<p>将固定的工作总结为工作流，而AI只负责其中的节点，按照已经定好的规则运行，它花费的时间和token都比自己重新探索要低的多。打个比方来说，制作workflow相当于你建立一个公司制定了制度，让AI作为你的员工按照你的方式来做事，那么AI就无需思考其他的，只需按照你的规则把业务做完就行。而Agent相当于，你提出了一个想法或目标，AI要自己创建一个公司自己制定规则，搜索资料并完成你吩咐的任务。显而易见后者所需的时间和token都是要比前者高的。</p>
+<h2>三、一个比喻：流水线 vs 全权委托</h2>
+<p>想象你要做一顿晚餐。</p>
+<p>路线 A 是你搭好一条流水线：洗菜、切菜、炒菜、装盘，每个工位你安排一个人（或让 AI 顶替其中一个工位），你站在旁边逐个检查。菜是你设计的，工序是你定的，AI 只是「切菜切得又快又好」的那个师傅。</p>
+<p>路线 B 是你对 AI 说：「今晚四菜一汤，有荤有素有汤，预算 200 块，别用花生（有人过敏）。」然后你出门散步，回来桌上已经摆好了。至于是先炖汤还是先炒菜、买什么菜、怎么搭配，都是 AI 现场决定的。</p>
+<p>前者你能精确控制每一刀的轻重，但你人必须在场；后者你彻底省心，但万一它做了道「创新菜」，你得接受这个不确定。</p>
+<h2>四、各自的适用场景</h2>
+<h3>什么时候选「利用 AI 制作工作流」（路线 A）</h3>
+<ul>
+<li>流程高度固定、要反复执行：周报、日报、标准化的翻译、批量生成固定格式的文档。</li>
+<li>容错率低、要合规可追溯：对外发布的正式内容、财务/法律/医疗相关的产出。</li>
+<li>你希望结果可控、可复制给团队：把「AI 辅助写作」「AI 辅助代码审查」沉淀成团队标准动作。</li>
+<li>AI 能力还不够强、容易跑偏的那一步：用工作流把它框住，配人工审核。</li>
+</ul>
+<h3>什么时候选「让 AI 自主生成工作」（路线 B）</h3>
+<ul>
+<li>目标清楚、路径不固定的探索性任务：市场调研、竞品分析、头脑风暴、代码重构。</li>
+<li>步骤繁琐、机械、你懒得拆也不想拆：把「从一堆资料里提取、整理、成文」整个交给 AI。</li>
+<li>容错率相对高、可回滚：草稿、初版代码、内部研究，错了可以重来或回退。</li>
+<li>你想验证 AI 的自主能力边界：试探它能独立走多远，再决定后续怎么把它的能力固化下来。</li>
+</ul>
+<h2>五、更现实的答案：两者结合</h2>
+<p>成熟的用法很少是「非 A 即 B」，而是用 B 去探索、用 A 去固化。</p>
+<p>一个常见的闭环是：先让 AI 自主跑几遍（路线 B），观察它稳定有效的做法，然后把这些做法沉淀成工作流（路线 A），配好人工卡口，再规模化、可复用地跑起来。等业务变了、流程跟不上了，再放 AI 自主去探索新做法，如此循环。</p>
+<p>换句话说：让 AI 自主生成工作，是「找方法」；把找到的方法做成工作流，是「上规模」。前者负责创新和探索，后者负责稳定和复制。两者不是对立的路线，而是同一件事的两个阶段。</p>
+<h2>结语</h2>
+<p>「利用 AI 制作工作流」和「让 AI 自主生成工作」的区别，本质上是「AI 在流程之内」还是「AI 在流程之上」。</p>
+<ul>
+<li>前者把 AI 当工具，人握方向盘，赢在确定、可控、可复用；</li>
+<li>后者把 AI 当协作者，人定方向，赢在省心、灵活、能处理路径不明的事。</li>
+</ul>
+<p>选哪条，不取决于「哪个更先进」，而取决于你的任务需要确定性，还是需要探索性；取决于你愿意投入精力盯过程，还是投入精力盯结果。想清楚这两点，你就知道什么时候该让 AI 打下手，什么时候该让 AI 自己当家了。</p>
+<div class="article__table"><table><thead><tr><th>维度</th><th>Workflow</th><th>Agent</th></tr></thead><tbody><tr><td>流程设计者</td><td>人</td><td>AI（人只给目标）</td></tr><tr><td>决策点</td><td>人逐个把关</td><td>AI 自主决策</td></tr><tr><td>人喊停的方式</td><td>随时介入每一步</td><td>设边界、看结果、出问题再干预</td></tr></tbody></table></div>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-1.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>把营销填表，从两小时砍到了二十分钟</b></a>
+        <a class="article-nav__item article-nav__item--next" href="article-3.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>零代码实战：如何指挥 AI 做一个小程序</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261216f"></script>
+</body>
+</html>

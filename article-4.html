@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用了三年 AI，我留下来的七个习惯 · 胡运奇</title>
+<meta name="description" content="用了三年 AI 留下来的七个习惯：第一次就把话说全、聊崩了就换窗口、把它当概率别当数据库、让它反过来问我、攒提示词库、大任务拆小步、记一笔账。">
+<meta name="keywords" content="胡运奇,文章,用了三年 AI，我留下来的七个习惯">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="用了三年 AI，我留下来的七个习惯 · 胡运奇">
+<meta property="og:description" content="用了三年 AI 留下来的七个习惯：第一次就把话说全、聊崩了就换窗口、把它当概率别当数据库、让它反过来问我、攒提示词库、大任务拆小步、记一笔账。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用了三年 AI，我留下来的七个习惯 · 胡运奇">
+<meta name="twitter:description" content="用了三年 AI 留下来的七个习惯：第一次就把话说全、聊崩了就换窗口、把它当概率别当数据库、让它反过来问我、攒提示词库、大任务拆小步、记一笔账。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用了三年 AI，我留下来的七个习惯","description":"用了三年 AI 留下来的七个习惯：第一次就把话说全、聊崩了就换窗口、把它当概率别当数据库、让它反过来问我、攒提示词库、大任务拆小步、记一笔账。","url":"article-4.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 文章 · 04 / 05 )</span>
+      <h1 class="display bi"><span class="en">Seven AI Habits I Kept</span><span class="cn">用了三年 AI，我留下来的七个习惯</span></h1>
+      <p class="phero__sub">七个每天都在用的习惯，没有一个是虚的。</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<p>先说句实话。三年前我刚开始用 AI 的时候，跟大多数人一样，觉得这玩意儿在文本上啥都能干，我刚开始使用ChatGPT，只是为了应付大学课堂的作业，和替代浏览器搜索的工具。用了三年，踩过的坑比学到的技巧多，但有几个习惯是真留下来了，现在每天都用。今天不整虚的，就一个个说。</p>
+<h2>一、第一次就把话说完</h2>
+<p>我最早犯的错特别典型：扔一句“帮我写个课堂知识笔记”就等着收货。结果它写出来的东西，格式不对、重点不对、语气也不对，我还觉得是 AI 不行。</p>
+<p>后来才明白，AI 能看到的，只有你打在对话框里的那几行字。你的项目背景、你的老板在意什么、你脑子里那些没说的前提，它一概不知道。你让它猜，它就真给你编一个，编得还挺像那么回事。</p>
+<p>所以现在我养成一个习惯：第一次提问就把话说全。写周报，我会说清楚——这周具体做了哪几件事、发给谁看、对方关心什么、字数大概多少、语气要正式还是随意。多打几十个字，后面能少改十几分钟。</p>
+<p>现在，DSH插件市场又出了一个grill-me（拷问我）的插件，你提出目标后，AI会追着你问，让你把信息补全。</p>
+<h2>二、聊崩了就换窗口，别死磕</h2>
+<p>你有没有过这种体验：一个对话聊到后面，AI 开始答非所问，或者把前面说过的内容给忘了。很多人第一反应是“AI 变笨了”。</p>
+<p>其实很多时候不是它笨，是上下文被撑满了。一个窗口里塞了几十轮，你最早交代的细节它早就“记”不住了，只能靠猜。更糟的是，你中途纠正过的东西，它可能又给翻出来当成依据。</p>
+<p>我的做法很简单：一个任务一个窗口，聊完就关。换个新任务，就开个新对话，把必要的背景重新贴一遍。多花这一分钟，比在烂掉的上下文里来回拉扯划算得多。</p>
+<h2>三、把它当概率，别当数据库</h2>
+<p>这是我最想跟人讲清楚的一点。AI 不是一本查啥有啥的字典，它是在“猜”最可能的下一个词。猜，就意味着它会出错，还会一本正经地出错。</p>
+<p>有时候你问它一个事实，它张口就来一个听起来特别靠谱、其实完全编出来的答案。不是它想骗你，是它的机制就长这样。所以凡是关键信息——数字、日期、法条、代码里的 API——我都不偷懒，自己再核一遍。</p>
+<p>另外还有个现象：同一个模型，可能今天好用明天就变钝了。原因挺多，可能是服务端偷偷换了模型版本，也可能是推理资源紧张了。这时候别死磕，换个模型试试往往就好了。</p>
+<h2>四、让它反过来问我</h2>
+<p>这条是我从别人那儿学来的，试了之后觉得特别值。</p>
+<p>我们经常以为自己说清楚了，其实没说明白。这时候有个笨办法很管用：在你交代完需求之后，补一句“为了把这事做好，你觉得我还需要补充什么信息？”</p>
+<p>就这一句，它会把你的漏洞一个个点出来——“这个方案是给谁看的？”“预算有上限吗？”“截止到什么时候？”你会发现，你以为清楚的东西，其实一堆都没交代。</p>
+<p>这比你自己憋着想要高效多了。让它问，而不是你问它。</p>
+<h2>五、攒一个自己的提示词库</h2>
+<p>我以前特烦每次都要重新教 AI 一遍。后来干脆建了个笔记，把好用的提示词、模板、常用的话术都存下来。写周报的、改简历的、拆需求的、翻译的，各来一份。</p>
+<p>要用的时候复制粘贴，微调两下就行。这件事看起来不起眼，但省下的时间是真不少——尤其是那些你反复要做的事。</p>
+<h2>六、大任务拆成小步走</h2>
+<p>指望它一次吐出一篇五千字的好文章、或者一段没 bug 的代码，基本是做梦。我现在学乖了：先让它列大纲，再一段段写；先写骨架，再补细节；代码先跑通，再一点点加功能。</p>
+<p>每一步都能看到结果、都能纠正方向，比一口气憋个大的然后全盘推倒强多了。慢，反而快。</p>
+<h2>七、记一笔账，看它到底值不值</h2>
+<p>最后这条听着有点斤斤计较，但我觉得最实在。AI 到底帮你省了多少时间？别凭感觉。感觉这个东西太不靠谱——你可能会因为某天它答错了一句，就全盘否定；也可能因为新鲜感，高估它的价值。</p>
+<p>我现在会随手记一下：今天用它做了几件事，每件大概省了多久，哪些是真省了、哪些反而更折腾。记上一个月，你心里就有数了，哪些场景值得用、哪些场景趁早自己干。</p>
+<p>写到这儿基本就说完了。这七个习惯没有一个是多高深的东西，甚至有点“啰嗦”。但它们是我三年里反复验证过的，留下来的，每天真在用的。AI 这东西，说到底是个工具，好不好用，一半看它，一半看你——看你是不是愿意为它多打几个字、多核一遍、多拆一步。</p>
+<p>如果你也在用 AI 干活，挑一两个顺眼的习惯先试起来，比什么都强。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-3.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>零代码实战：如何指挥 AI 做一个小程序</b></a>
+        <a class="article-nav__item article-nav__item--next" href="article-5.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>高手如何用 AI：土豆姐访谈总结</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="tel:15537409718">155 3740 9718</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261216f"></script>
+</body>
+</html>

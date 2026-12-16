@@ -125,8 +125,12 @@ export function createScene(canvas, state) {
   kGeo.scale(.052, .052, .052);
   const kMat = new THREE.MeshPhysicalMaterial({ transparent: true, roughness: .22, metalness: .15, clearcoat: 1, clearcoatRoughness: .12, envMapIntensity: 1.1 });
   const kMesh = new THREE.Mesh(kGeo, kMat);
-  const kEdges = new THREE.LineSegments(new THREE.EdgesGeometry(kGeo, 30), new THREE.LineBasicMaterial({ transparent: true, opacity: .55 }));
-  kEdges.scale.setScalar(1.012);
+  // 浅色半透明细描边：只增强棱线，不再有黑色轮廓
+  const kEdges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(kGeo, 30),
+    new THREE.LineBasicMaterial({ transparent: true, opacity: .32, depthWrite: false })
+  );
+  kEdges.scale.setScalar(1.004);
   // layer 1 = the solid K and its lights; layer 0 = constellation + dust
   kMesh.layers.set(1); kEdges.layers.set(1);
   const kSpin = new THREE.Group(); kSpin.add(kMesh, kEdges);
@@ -225,7 +229,7 @@ export function createScene(canvas, state) {
     // hand-off: the solid K fades out as the flat logo K fades in right on top of it
     const hand = smooth(clamp((m - .9) / .1));
     // 页尾词标的 K 由 3D 模型本人担任：K 始终可见，不淡出
-    kMat.opacity = 1; kEdges.material.opacity = .55;
+    kMat.opacity = 1;
     kPivot.visible = true;
     if (hand !== lastHand) { logoEl?.style.setProperty('--k-op', hand.toFixed(3)); lastHand = hand; }
 

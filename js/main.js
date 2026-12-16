@@ -37,16 +37,16 @@ if (location.hash.length > 1) addEventListener('load', () => setTimeout(() => go
 /* ---------- WebGL ---------- */
 let stage = null;
 const THEMES = {
-  black:  { fg: '#efefef', accent: '#ff9797', k: '#ff9797', kEdge: '#ffffff', hot: '#ff5a3c', lineOpacity: .45 },
-  bone:   { fg: '#161617', accent: '#ff7b7b', k: '#ff8a8a', kEdge: '#161617', hot: '#e8442a', lineOpacity: .5 },
-  salmon: { fg: '#19191a', accent: '#19191a', k: '#efefef', kEdge: '#19191a', hot: '#efefef', lineOpacity: .55 },
+  black:  { fg: '#efefef', accent: '#ff9797', k: '#ff9797', kEdge: '#ffe4e4', hot: '#ff5a3c', lineOpacity: .45 },
+  bone:   { fg: '#161617', accent: '#ff7b7b', k: '#ff8a8a', kEdge: '#ffe6e6', hot: '#e8442a', lineOpacity: .5 },
+  salmon: { fg: '#19191a', accent: '#19191a', k: '#efefef', kEdge: '#ffffff', hot: '#efefef', lineOpacity: .55 },
 };
 // The 3D stage starts once the page itself has painted and the intro is done, so the
 // headline isn't left waiting behind WebGL setup. It fades in rather than popping.
 let stageStarted = false;
 function startStage() {
   if (stageStarted || !$('#stage')) return; stageStarted = true;
-  import('./scene.js').then(({ createScene }) => {
+  import('./scene.js?v=20261216d').then(({ createScene }) => {
     stage = createScene($('#stage'), state);
     stage.setTheme(THEMES[root.dataset.theme] || THEMES.black);
     requestAnimationFrame(() => root.classList.add('stage-on'));
@@ -148,18 +148,22 @@ const io = new IntersectionObserver((entries) => entries.forEach((en) => {
 }), { rootMargin: '0px 0px -8% 0px' });
 $$('[data-reveal]').forEach((el) => io.observe(el));
 
-/* ---------- Creed word reel ---------- */
-const reel = $('.swap__reel');
-if (reel && !reduce) {
-  let i = 0; const n = reel.children.length;
-  setInterval(() => { i = (i + 1) % n; reel.style.transform = `translateY(${-i * 0.95}em)`; }, 1700);
+/* ---------- Creed word reel (双语同步) ---------- */
+const reels = $$('.swap__reel');
+if (reels.length && !reduce) {
+  let i = 0; const n = reels[0].children.length;
+  const stepOf = (r) => r.children[0].getBoundingClientRect().height || parseFloat(getComputedStyle(r.children[0]).height) || 0;
+  setInterval(() => {
+    i = (i + 1) % n;
+    reels.forEach((r) => { r.style.transform = `translateY(${-((i % r.children.length) * stepOf(r))}px)`; });
+  }, 1700);
 }
 
 /* ---------- Scroll-scrubbed statement ---------- */
 const scrub = $('[data-scrub]');
 let words = [];
 if (scrub) {
-  const hl = /工具|业务|时间|重复|客户|困扰|软件|程序|问题|方法|经验|作品|提效|真实|销售|代码|文章|故事|交付|AI|agent|workflow|stories|visual/i;
+  const hl = /工具|业务|时间|重复|客户|困扰|软件|程序|问题|方法|经验|作品|提效|真实|销售|代码|文章|故事|交付|DeepSeek|CRM|小程序|微信|SOP|AI|agent|workflow|stories|visual/i;
   const seg = new Intl.Segmenter('zh', { granularity: 'word' });
   scrub.innerHTML = [...seg.segment(scrub.textContent.trim())].map((s) => {
     const t = s.segment.trim();

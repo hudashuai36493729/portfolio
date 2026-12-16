@@ -766,7 +766,7 @@ transition-delay:calc(var(--d, 0) * 70ms)}
 opacity:1;
 transform:none}
 .hero{
-  --damn: min(24vw, 38svh); /* 模板 DAMN 行宽≈62vw、高 78svh；国字方形：两侧留边 → 名宽 72vw，3 字一行取 24vw */
+  --damn: min(51vw, 66svh); /* 英文大标题 HU YUNQI（1.409em 宽）→ 行宽约 72vw，高度给中文小字与页脚留余量 */
 position:relative;
 height:100svh;
 min-height:560px;
@@ -777,14 +777,29 @@ overflow:hidden}
 position:relative;
 z-index:1;
 display:flex;
+flex-direction:column;
 justify-content:center;
-align-items:flex-end;
+align-items:center;
 font-size:var(--damn);
 line-height:.95;
 padding-top:.3em;
 margin-top:-.24em;
 user-select:none;
 white-space:nowrap}
+.hero__en{
+display:flex;
+justify-content:center;
+align-items:flex-end}
+.hero__title .hero__cn{
+display:block;
+font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+font-weight:700;
+font-size:clamp(14px,1.55vw,24px);
+letter-spacing:.55em;
+padding-left:.55em;
+line-height:1.2;
+margin-top:.5em;
+color:color-mix(in srgb,var(--fg) 62%,transparent)}
 @property --hole{
 syntax: "<number>";
  inherits: true;
@@ -816,6 +831,18 @@ transition-delay:.07s}
 transition-delay:.14s}
 .ch:nth-child(4) i{
 transition-delay:.21s}
+.ch:nth-child(5) i{
+transition-delay:.28s}
+.ch:nth-child(6) i{
+transition-delay:.35s}
+.ch:nth-child(7) i{
+transition-delay:.42s}
+.ch:nth-child(8) i{
+transition-delay:.49s}
+.ch--sp{
+width:.3em}
+.ch--sp i{
+visibility:hidden}
 .is-ready .ch i{
 transform:none}
 .hero__over{
@@ -830,7 +857,7 @@ pointer-events:none;
 padding-top:calc(var(--damn) * .09)}
 .hero__good{
 color:var(--pop);
-    font-size:calc(var(--damn) * .26); /* 模板 GOOD WEBSITES≈76vw 比 DAMN 宽；9 字行(含 .34em 间距)≈74vw */
+    font-size:calc(var(--damn) * .17); /* 英文 AI SOFTWARE DEVELOPER（3.548em + 字距）≈76vw，对齐模板 GOOD WEBSITES */
 letter-spacing:1.2em;
 margin-right:-1.2em;
 opacity:0;
@@ -840,6 +867,16 @@ transition:letter-spacing 1.6s var(--ease) .35s,margin 1.6s var(--ease) .35s,opa
 letter-spacing:.34em;
 margin-right:-.34em;
 opacity:1}
+.hero__good.bi{
+justify-items:center}
+.hero__good.bi .cn{
+justify-self:center;
+color:var(--pop);
+font-size:clamp(12px,1.35vw,23px);
+letter-spacing:.3em;
+padding-left:.3em;
+margin-top:.55em;
+line-height:1.2}
 /* 小写 ai：矮胖形——字号收小、横向拉伸；左右间距靠 margin 与汉字字距对齐 */
 .ai{
 display:inline-block;
@@ -967,6 +1004,9 @@ transition:transform .8s var(--ease-io)}
 font-style:normal;
 height:.95em;
 display:block}
+/* 中文轮换词：CJK 字形比拉丁高，窗口需 ≥1.2em 且步长与 em 高度一致（JS 按实际高度测量） */
+.cn .swap{height:1.2em;line-height:1.2em}
+.cn .swap__reel em{height:1.2em;line-height:1.2em}
 .cards{
 display:grid;
 grid-template-columns:repeat(5,1fr);
@@ -1043,12 +1083,13 @@ transition:transform .8s var(--ease)}
 h2:hover .flip{
 transform:rotate(180deg)}
 .lede{
-font-family:var(--display);
+font-family:"Noto Sans SC","Coign","Microsoft YaHei","PingFang SC",sans-serif;
 text-transform:uppercase;
 font-weight:700;
-font-size:clamp(34px,5.2vw,96px);
-line-height:1.12; /* 中文方块字形需比拉丁更松 */
-max-width:min(17em,64%)}
+font-size:clamp(22px,3.02vw,54px);
+line-height:1.14;
+letter-spacing:.02em;
+max-width:min(20em,72%)}
 .lede .w{
 opacity:.16;
 transition:opacity .25s linear,color .25s linear}
@@ -1350,7 +1391,7 @@ grid-template-columns:repeat(2,minmax(0,46ch));
 gap:clamp(20px,4vw,70px);
 margin-top:clamp(36px,6vh,70px);
 color:color-mix(in srgb,var(--fg) 80%,transparent);
-font-size:clamp(16px,1.2vw,19px)}
+font-size:clamp(14px,1.0vw,16px)}
 .cols em{
 font-style:normal;
 color:var(--pop)}
@@ -1626,7 +1667,7 @@ grid-template-columns:1fr 1fr}
 @media(max-height:560px)and (orientation:landscape){
 .hero{
 min-height:0;
-  --damn: min(24vw, 46svh)} /* 横屏折中 */
+  --damn: min(60vw, 52svh)} /* 横屏折中（英文大标题） */
 }
 @media(max-width:760px){
 .rail,.nav__cta,.hero__geo{
@@ -1638,7 +1679,9 @@ text-align:right;
 justify-self:end;
 max-width:100%}
 .hero__title{
-    font-size:min(28vw,22svh)}
+    font-size:min(58vw,25svh)}
+.hero__title .hero__cn{
+  font-size:clamp(11px,3.2vw,14px);letter-spacing:.4em;padding-left:.4em;margin-top:.55em}
 .hero{
 place-content:center;
 padding-bottom:6svh}
@@ -1646,22 +1689,25 @@ padding-bottom:6svh}
 position:relative;
 inset:auto;
 padding-top:0;
-margin-top:-11vw;
+margin-top:2vh;
 gap:2.4vh}
 .hero__good{
-font-size:min(9.5vw,8svh);
+font-size:min(15vw,9svh);
 line-height:.95;
 text-align:center;
 letter-spacing:.5em;
 margin-right:-.5em}
+.hero__good .cn{
+font-size:clamp(11px,3vw,14px);letter-spacing:.16em;margin-top:.6em}
 .hero__good span{
 display:block}
 .is-ready .hero__good{
 letter-spacing:.08em;
 margin-right:-.08em}
 .hero__too{
-font-size:14px;
-letter-spacing:.14em}
+font-size:12px;
+letter-spacing:.08em;
+white-space:nowrap}
 .origin,.contact__grid,.services__intro,.cols,.local__grid,.cards--3,.steps,.steps--3{
 grid-template-columns:1fr}
 .cards--3{
@@ -1678,8 +1724,8 @@ font-size:clamp(40px,10.3vw,66px)}
 font-size:clamp(36px,9.6vw,72px)}
 .lede{
 max-width:none;
-font-size:clamp(44px,13.5vw,72px);
-line-height:1.05}
+font-size:clamp(26px,8.8vw,40px);
+line-height:1.14}
 .menu__list b{
 font-size:clamp(56px,11vh,120px)}
 .marquee{
@@ -1984,3 +2030,80 @@ margin:30px 0 10px}
 .nav__links a{font-size:10px;letter-spacing:0;padding:6px 6px;white-space:nowrap}
 .nav__links a::after{left:6px;right:6px}
 }
+
+/* ===== 2026-12-14 作品页：双语标题（大标题英文最大、中文缩小；小标题中英双语，中文比英文小） ===== */
+.bi{display:grid;gap:.12em;justify-items:start;align-content:start;align-items:start}
+.bi .en{display:block;text-transform:uppercase}
+.bi .cn{display:block;font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  font-weight:700;line-height:1.25;letter-spacing:.06em;text-transform:none;
+  color:color-mix(in srgb,var(--fg) 62%,transparent)}
+.phero h1 .cn{font-size:clamp(18px,2.2vw,44px);margin-top:clamp(10px,1.5vw,22px)}
+.head h2 .cn{font-size:clamp(11px,1.1vw,16px);margin-top:.42em}
+.detail h3 .cn{font-size:clamp(12px,1.35vw,20px);margin-top:.5em}
+.steps h3 .cn{font-size:clamp(12px,1.05vw,15px);margin-top:.55em;letter-spacing:.1em}
+.faq summary .bi{flex:1;min-width:0}
+.faq summary .cn{font-size:clamp(12px,1.15vw,17px);margin-top:.5em;letter-spacing:.04em}
+.cta h2.bi{justify-items:center}
+.cta h2 .cn{font-size:clamp(12px,1.25vw,20px);margin-top:.5em}
+.card h3 .cn{font-size:clamp(10px,.9vw,14px);margin-top:.45em;letter-spacing:.1em}
+.svc__row h3 .cn{font-size:clamp(10px,.8vw,12px);margin-top:.55em;letter-spacing:.1em}
+.aboutcard>h2 .cn{font-size:clamp(13px,1.5vw,22px);margin-top:.42em}
+.abouttop__stamp .cn{-webkit-text-stroke:0;color:var(--muted);font-size:clamp(12px,1.05vw,17px);margin-top:.7em;letter-spacing:.16em;line-height:1.2}
+@media (max-width:760px){
+  .phero h1 .cn{font-size:clamp(15px,4.4vw,26px)}
+  .head h2 .cn{font-size:clamp(12px,3.3vw,16px)}
+  .detail h3 .cn{font-size:clamp(12px,3.2vw,15px)}
+  .steps h3 .cn{font-size:clamp(12px,3.1vw,14px)}
+  .faq summary .cn{font-size:clamp(12px,3.2vw,15px)}
+  .cta h2 .cn{font-size:clamp(13px,3.5vw,20px)}
+  .card h3 .cn{font-size:12px}
+  .svc__row h3 .cn{font-size:11px}
+  .aboutcard>h2 .cn{font-size:12px}
+  .abouttop__stamp .cn{font-size:11px}
+}
+
+/* ===== 2026-12-15 描边（线性）字改用标志标准字 Noto Sans SC 900 =====
+   Coign 粗体字形轮廓有重叠，-webkit-text-stroke 描边后出现杂乱重线；
+   标准字字体 Noto Sans SC Black (900) 轮廓干净，作为描边字字体。 */
+.out,
+.abouttop__stamp .display,
+.origin__stamp .display{
+  font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  font-weight:900;
+  letter-spacing:.02em}
+.abouttop__stamp .display{
+  font-size:clamp(48px,5.4vw,96px);
+  line-height:1.08}
+.out{color:var(--bg);-webkit-text-stroke:1.1px var(--fg);paint-order:stroke fill}
+.abouttop__stamp .display{color:var(--bg);-webkit-text-stroke:1.2px var(--pop);paint-order:stroke fill}
+
+
+/* ===== 2026-12-16 文章详情页 ===== */
+.article{padding:clamp(24px,5vh,60px) 0 clamp(30px,5vh,60px)}
+.article__body{max-width:840px;margin:0 auto;display:grid;gap:20px;font-size:clamp(15px,1.08vw,17.5px);line-height:1.9;color:color-mix(in srgb,var(--fg) 88%,transparent)}
+.article__body p{margin:0}
+.article__body h2{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-weight:900;font-size:clamp(26px,2.3vw,36px);line-height:1.3;letter-spacing:.02em;color:var(--fg);margin-top:26px}
+.article__body h3{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-weight:700;font-size:clamp(20px,1.6vw,25px);line-height:1.4;color:var(--fg);margin-top:10px}
+.article__body h4{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-weight:700;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:var(--fg);margin-top:8px}
+.article__body ul,.article__body ol{margin:0;padding-left:1.4em;display:grid;gap:9px}
+.article__body li::marker{color:var(--accent)}
+.article__body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.article__body strong{color:var(--fg)}
+.article__table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.article__table table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.55}
+.article__table th,.article__table td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.article__table th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.article__table tr:last-child td{border-bottom:0}
+.article__meta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;max-width:840px;margin:clamp(30px,5vh,60px) auto 0;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.14em}
+.article__meta .link{font-size:12px;letter-spacing:.08em}
+.article-nav{padding:clamp(16px,3vh,40px) 0 clamp(60px,10vh,110px)}
+.article-nav__grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.article-nav__item{display:grid;gap:10px;padding:clamp(18px,2.2vw,30px);border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 58%,transparent);backdrop-filter:blur(12px);transition:border-color .3s,transform .4s var(--ease)}
+.article-nav__item span{font-size:11px;letter-spacing:.14em;color:var(--accent)}
+.article-nav__item b{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;font-weight:700;font-size:clamp(15px,1.25vw,18px);line-height:1.55}
+.article-nav__item:hover{border-color:var(--pop);transform:translateY(-4px)}
+.article-nav__item--next{text-align:right;justify-items:end}
+.article-nav__item.is-empty{border:0;background:none;visibility:hidden}
+.detail__copy .btn{margin-top:4px;padding:12px 22px}
+.detail__btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+@media (max-width:760px){.article-nav__grid{grid-template-columns:1fr}.article-nav__item.is-empty{display:none}.article-nav__item--next{text-align:left;justify-items:start}.article{padding-top:18px}}

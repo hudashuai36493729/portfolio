@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261216f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"胡运奇的作品","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Easy CRM","description":"给销售团队用的轻量客户管理系统","url":"works.html#easy-crm"}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"B2B 获客雷达","description":"搜索、AI 筛选、自动触达的批量获客工具","url":"works.html#b2b-leadradar"}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Hooker","description":"抖音/小红书/快手自动获客","url":"works.html#hooker"}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"B站播放量预测","description":"发视频前让 AI 给稿件打分","url":"works.html#bilibili-predictor"}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"营销工作流优化","description":"表格自动流转，把成本从两小时砍到 20 分钟","url":"works.html#marketing-workflow"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"我的 Skill","description":"沉淀成可复用 AI 技能的方法","url":"works.html#my-skills"}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"我的文章","description":"5 篇用 AI 做业务的实战文章","url":"works.html#my-articles"}}]}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
@@ -101,7 +101,7 @@
   <section class="phero" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
     <div class="wrap">
       <span class="tag mono">( 02 — 我的作品 )</span>
-      <h1 class="display">五个项目，<br>两个专题</h1>
+      <h1 class="display bi"><span class="en">Five Projects<br>Two Series</span><span class="cn">五个项目，两个专题</span></h1>
       <p class="phero__sub">从 CRM 到预测工具，从获客脚本到自动化工作流——全部独立开发，全部来自真实业务里被浪费掉的时间。</p>
     </div>
   </section>
@@ -137,78 +137,84 @@
     <div class="wrap">
       <header class="head">
         <span class="tag mono" data-reveal>( 全部作品 )</span>
-        <h2 class="display" data-reveal>5 个项目 + 2 个专题<br><span class="accent">逐个看</span></h2>
+        <h2 class="display bi" data-reveal><span class="en">5 Projects + 2 Series<br><span class="accent">One by One</span></span><span class="cn">5 个项目 + 2 个专题 · 逐个看</span></h2>
       </header>
       <div class="details">
         <article class="detail" id="easy-crm" data-reveal>
           <span class="mono detail__n">01</span>
-          <h3 class="display">Easy CRM</h3>
+          <h3 class="display bi"><span class="en">Easy CRM</span><span class="cn">客户关系管理系统</span></h3>
           <div class="detail__copy">
             <p class="detail__line">给销售团队用的轻量客户管理系统，双击即用，不用部署。</p>
             <p>Python + Flask + SQLite 做的 Web 应用，桌面版双击即用。六大统计卡掌握全局，订单趋势与客户等级图表直观展示；销售数据按人隔离，越权访问直接 403；客户 30/90 天流失自动检测提醒；RBAC 五级角色、52 个权限点，137 条回归断言保证质量。</p>
             <ul class="chips"><li class="chip mono">Python</li><li class="chip mono">Flask</li><li class="chip mono">SQLite</li><li class="chip mono">RBAC 权限</li><li class="chip mono">数据可视化</li></ul>
             <a class="link mono" href="https://github.com/hudashuai36493729/easy-crm" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+            <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/easy-crm/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
         </article>
         <article class="detail" id="b2b-leadradar" data-reveal>
           <span class="mono detail__n">02</span>
-          <h3 class="display">B2B 获客雷达</h3>
+          <h3 class="display bi"><span class="en">B2B Lead Radar</span><span class="cn">B2B 获客雷达</span></h3>
           <div class="detail__copy">
             <p class="detail__line">搜索、AI 筛选、自动触达一条龙的批量获客工具。</p>
             <p>纯 Python 标准库开发，零第三方依赖。8 个搜索源（Serper、Bing、企查查、天眼查、LinkedIn、CNBizAPI、高德）按关键词批量搜企业；抓取官网自动回填电话邮箱；AI 自动筛出高意向客户、分组入库；一键生成开发信、微信话术、电话开场白。内置登录鉴权、多用户支持与 Excel 导出。</p>
             <ul class="chips"><li class="chip mono">Python 标准库</li><li class="chip mono">8 搜索源</li><li class="chip mono">AI 筛选</li><li class="chip mono">AI 触达</li><li class="chip mono">Excel 导出</li></ul>
             <a class="link mono" href="https://github.com/hudashuai36493729/b2b-leadradar" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+            <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/b2b-leadradar/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
         </article>
         <article class="detail" id="hooker" data-reveal>
           <span class="mono detail__n">03</span>
-          <h3 class="display">Hooker</h3>
+          <h3 class="display bi"><span class="en">Hooker</span><span class="cn">自动获客工具</span></h3>
           <div class="detail__copy">
             <p class="detail__line">抖音 / 小红书 / 快手 / 视频号自动获客：脚本采集 + AI 私信。</p>
             <p>Web 管理端 + Node.js 后端 + AutoX.js 手机端的三层架构。41 个任务、274 个参数全部配置驱动，不用改一行代码；抖音截流、自动私信、弹幕采集在真机上验证过；AI 话术支持 DeepSeek、豆包、智谱多家服务商；带激活码与模拟支付，可交付使用。</p>
             <ul class="chips"><li class="chip mono">Node.js</li><li class="chip mono">AutoX.js</li><li class="chip mono">配置驱动</li><li class="chip mono">AI 话术</li><li class="chip mono">真机验证</li></ul>
             <a class="link mono" href="https://github.com/hudashuai36493729/Hooker" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+            <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/Hooker/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
         </article>
         <article class="detail" id="bilibili-predictor" data-reveal>
           <span class="mono detail__n">04</span>
-          <h3 class="display">B站播放量预测</h3>
+          <h3 class="display bi"><span class="en">Bilibili View Predictor</span><span class="cn">B站播放量预测</span></h3>
           <div class="detail__copy">
             <p class="detail__line">发视频之前，先让 AI 给稿件打分。</p>
             <p>纯前端应用，输入稿件让 AI 锐评：0–100 热力值预估、按分区差异化判断、逐句定位掉点、给出 1–3 个优先动作、留存趋势预估。历史记录存本地，一键导出 Word（重点黄高亮 + 问题红批注）。自动识别 DeepSeek、OpenAI、Kimi、通义、智谱等 API，已部署在 Cloudflare Pages。</p>
             <ul class="chips"><li class="chip mono">纯前端</li><li class="chip mono">多模型 API</li><li class="chip mono">Word 导出</li><li class="chip mono">Cloudflare Pages</li></ul>
             <a class="link mono" href="https://github.com/hudashuai36493729/bilibili-hot-predictor" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+            <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/bilibili-hot-predictor/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
         </article>
         <article class="detail" id="marketing-workflow" data-reveal>
           <span class="mono detail__n">05</span>
-          <h3 class="display">营销工作流优化</h3>
+          <h3 class="display bi"><span class="en">Marketing Workflow</span><span class="cn">营销工作流优化</span></h3>
           <div class="detail__copy">
             <p class="detail__line">表格自动流转，把成本从两小时砍到 20 分钟。</p>
             <p>给公司设计的营销活动提效方案：原来 8 个环节各填各的表，现在只填一处，数据库表 + XLOOKUP 自动取数，缺失项标红提醒。交付 Excel 工作流、演示版网页，可对接飞书实现自动推送。</p>
             <ul class="chips"><li class="chip mono">Excel 工作流</li><li class="chip mono">XLOOKUP</li><li class="chip mono">流程设计</li><li class="chip mono">飞书对接</li></ul>
             <a class="link mono" href="https://github.com/hudashuai36493729/marketing-activity-workflow" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
+            <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/marketing-activity-workflow/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
         </article>
         <article class="detail" id="my-skills" data-reveal>
           <span class="mono detail__n">06</span>
-          <h3 class="display">我的 Skill</h3>
+          <h3 class="display bi"><span class="en">My Skills</span><span class="cn">我的 Skill</span></h3>
           <div class="detail__copy">
             <p class="detail__line">把方法沉淀成可复用的 AI 技能，让 AI 按你的套路干活。</p>
             <p>两个实战 Skill：skill-maker——教 AI 按标准流程从 0 到 1 产出新技能；teacher-explainer——让 AI 用费曼学习法把复杂概念讲透。都在真实协作中反复打磨过。</p>
             <ul class="chips"><li class="chip mono">Skill Maker</li><li class="chip mono">Teacher Explainer</li><li class="chip mono">提示词工程</li></ul>
-            <a class="link mono" href="skills.html" data-cursor="打开">了解我的 Skill <b>→</b></a>
-            <a class="link mono" href="https://github.com/hudashuai36493729/teacher-skill" target="_blank" rel="noopener" data-cursor="打开">teacher-explainer 仓库 <b>→</b></a>
+            <a class="link mono" href="skills.html#skill-maker" data-cursor="打开">skill-maker 详情 <b>→</b></a>
+            <a class="link mono" href="skills.html#teacher-explainer" data-cursor="打开">teacher-explainer 详情 <b>→</b></a>
+            <a class="btn btn--ghost" href="skills.html" data-cursor="打开">查看 Skill 详情 <b>→</b></a>
           </div>
         </article>
         <article class="detail" id="my-articles" data-reveal>
           <span class="mono detail__n">07</span>
-          <h3 class="display">我的文章</h3>
+          <h3 class="display bi"><span class="en">My Articles</span><span class="cn">我的文章</span></h3>
           <div class="detail__copy">
             <p class="detail__line">5 篇实战文章：用 AI 做业务的真实经验，不端不装。</p>
             <p>从 B2B 获客、内容创作到自动化工作流，把项目里踩过的坑和验证过的方法写成文章。不是教程搬运，是亲手做出来的复盘。</p>
             <ul class="chips"><li class="chip mono">AI 获客</li><li class="chip mono">自动化</li><li class="chip mono">内容创作</li></ul>
-            <a class="link mono" href="articles.html" data-cursor="打开">阅读全部文章 <b>→</b></a>
+            <a class="btn btn--ghost" href="articles.html" data-cursor="打开">查看全部文章 <b>→</b></a>
           </div>
         </article>
       </div>
@@ -219,13 +225,13 @@
     <div class="wrap">
       <header class="head">
         <span class="tag mono" data-reveal>( 我的打法 )</span>
-        <h2 class="display" data-reveal>从想法到能跑<br>四步走</h2>
+        <h2 class="display bi" data-reveal><span class="en">From Idea to Running<br>Four Steps</span><span class="cn">从想法到能跑 · 四步走</span></h2>
       </header>
       <ol class="steps">
-        <li data-reveal style="--d:0"><span class="mono">01</span><h3 class="display">找到真问题</h3><p>在业务一线观察哪里在浪费时间——重复填表、人肉翻客户、猜视频表现。值得做的问题，值得做成工具。</p></li>
-        <li data-reveal style="--d:1"><span class="mono">02</span><h3 class="display">最快跑通</h3><p>先做出一个能用的最小版本，丢进真实场景里跑。用户比我自己更会挑毛病。</p></li>
-        <li data-reveal style="--d:2"><span class="mono">03</span><h3 class="display">AI 加速</h3><p>把重复劳动交给 AI：话术生成、稿件分析、数据整理。人做判断，AI 做苦力。</p></li>
-        <li data-reveal style="--d:3"><span class="mono">04</span><h3 class="display">沉淀复用</h3><p>文档、Skill、文章——把方法留下来，下次做得更快。</p></li>
+        <li data-reveal style="--d:0"><span class="mono">01</span><h3 class="display bi"><span class="en">Find the Problem</span><span class="cn">找到真问题</span></h3><p>在业务一线观察哪里在浪费时间——重复填表、人肉翻客户、猜视频表现。值得做的问题，值得做成工具。</p></li>
+        <li data-reveal style="--d:1"><span class="mono">02</span><h3 class="display bi"><span class="en">Ship It Fast</span><span class="cn">最快跑通</span></h3><p>先做出一个能用的最小版本，丢进真实场景里跑。用户比我自己更会挑毛病。</p></li>
+        <li data-reveal style="--d:2"><span class="mono">03</span><h3 class="display bi"><span class="en">AI Speedup</span><span class="cn">AI 加速</span></h3><p>把重复劳动交给 AI：话术生成、稿件分析、数据整理。人做判断，AI 做苦力。</p></li>
+        <li data-reveal style="--d:3"><span class="mono">04</span><h3 class="display bi"><span class="en">Save &amp; Reuse</span><span class="cn">沉淀复用</span></h3><p>文档、Skill、文章——把方法留下来，下次做得更快。</p></li>
       </ol>
     </div>
   </section>
@@ -234,14 +240,14 @@
     <div class="wrap">
       <header class="head">
         <span class="tag mono" data-reveal>( 常被问到 )</span>
-        <h2 class="display" data-reveal>快问快答</h2>
+        <h2 class="display bi" data-reveal><span class="en">Quick Answers</span><span class="cn">快问快答</span></h2>
       </header>
       <div class="faq">
-        <details data-reveal open><summary class="display" data-cursor="Open">这些项目都是你独立完成的吗？<i></i></summary><p>是。从需求梳理、设计到开发、文档，全部一个人完成。营销背景让我天然知道业务痛点在哪，代码能力让我能把它们做成工具。</p></details>
-        <details data-reveal><summary class="display" data-cursor="Open">你的技术栈是什么？<i></i></summary><p>主力是 Python（Flask）+ 前端三件套 + Node.js；移动端自动化用过 AutoX.js；AI 应用经验包括提示词工程、多模型 API 接入和自动化工作流搭建。</p></details>
-        <details data-reveal><summary class="display" data-cursor="Open">没有科班背景，靠得住吗？<i></i></summary><p>AI 落地开发并无专门开设的专业，没有所谓的 AI 科班背景——现在的 AI 人才，都是自学前沿 AI 工程文章、在干中学出来的。我的 5 个项目都在真实场景里运行，有截图、有文档、有 GitHub 仓库。比背景更可靠的是成品——欢迎逐个验收。</p></details>
-        <details data-reveal><summary class="display" data-cursor="Open">你现在找什么样的机会？<i></i></summary><p>AI 应用开发方向（8–11K，苏州）。也接受定制小工具、自动化提效的项目合作。</p></details>
-        <details data-reveal><summary class="display" data-cursor="Open">可以远程工作吗？<i></i></summary><p>可以。营销出身最擅长的就是不受物理距离限制地交付结果。</p></details>
+        <details data-reveal open><summary class="display" data-cursor="Open"><span class="bi"><span class="en">All Solo?</span><span class="cn">这些项目都是你独立完成的吗？</span></span><i></i></summary><p>是。从需求梳理、设计到开发、文档，全部一个人完成。营销背景让我天然知道业务痛点在哪，代码能力让我能把它们做成工具。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open"><span class="bi"><span class="en">What's Your Stack?</span><span class="cn">你的技术栈是什么？</span></span><i></i></summary><p>主力是 Python（Flask）+ 前端三件套 + Node.js；移动端自动化用过 AutoX.js；AI 应用经验包括提示词工程、多模型 API 接入和自动化工作流搭建。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open"><span class="bi"><span class="en">No CS Degree — Reliable?</span><span class="cn">没有科班背景，靠得住吗？</span></span><i></i></summary><p>AI 落地开发并无专门开设的专业，没有所谓的 AI 科班背景——现在的 AI 人才，都是自学前沿 AI 工程文章、在干中学出来的。我的 5 个项目都在真实场景里运行，有截图、有文档、有 GitHub 仓库。比背景更可靠的是成品——欢迎逐个验收。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open"><span class="bi"><span class="en">What Are You Looking For?</span><span class="cn">你现在找什么样的机会？</span></span><i></i></summary><p>AI 应用开发方向（8–11K，苏州）。也接受定制小工具、自动化提效的项目合作。</p></details>
+        <details data-reveal><summary class="display" data-cursor="Open"><span class="bi"><span class="en">Remote OK?</span><span class="cn">可以远程工作吗？</span></span><i></i></summary><p>可以。营销出身最擅长的就是不受物理距离限制地交付结果。</p></details>
       </div>
     </div>
   </section>
@@ -249,7 +255,7 @@
   <section class="cta" id="connect" data-rail="Connect" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
     <div class="wrap">
       <span class="tag mono" data-reveal>( 看完作品 )</span>
-      <h2 class="display" data-reveal>想聊聊细节？<br>或者 <span class="accent">一起做下一个</span></h2>
+      <h2 class="display bi" data-reveal><span class="en">Want the Details?<br>Or <span class="accent">Build the Next One</span></span><span class="cn">想聊聊细节？或者一起做下一个</span></h2>
       <p data-reveal>每个作品背后都有取舍和踩坑，欢迎交流，也欢迎一起做下一个。</p>
       <a class="btn btn--solid btn--xl" href="contact.html" data-magnetic data-reveal><span>联系我</span><b>→</b></a>
     </div>
@@ -280,13 +286,13 @@
     <div class="footer__row mono">
       <span>© <span class="year">2026</span> 胡运奇</span>
       <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
-      <span>河南 · 新乡 — <time class="clock">--:--:--</time></span>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
       <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
     </div>
   </div>
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=20261216f"></script>
 </body>
 </html>

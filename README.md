@@ -205,3 +205,109 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 联动：works.html #my-skills 详情首链接改为「了解我的 Skill →」(skills.html)；index.html services 第 6 行 href 改为 skills.html；footer 四处看看加 Skill 链接。
 - CSS：.detail h3.display.skill-h{font-size:clamp(38px,4.2vw,68px)}（长英文名防换行）；.steps h3 由 clamp(50px,5.4vw,100px) 改为 clamp(34px,4vw,58px)（4-5 字中文标题不再折行，works 页同步受益）；≤760px 导航 6 项一行（10px、nowrap、padding 6px）。
 - 验证：skills.html 241 行、playwright 无 JS 错误、6 页导航 200、桌面/移动截图 skills_top/skills_details/skills_process3/skills_faq/nav_6items/m_nav_6items2.png。
+
+## 2026-12-14 部署上线（GitHub Pages）
+
+- 线上地址：https://hudashuai36493729.github.io/portfolio/ （仓库 hudashuai36493729/portfolio，main 分支，legacy 分支存旧站备份）
+- 为适配子路径，全部资源引用改为相对路径（css/style.css、vendor/…、importmap 必须用 ``./vendor/three.module.min.js`` —— 裸值会被 import map 视为非法裸说明符而失效，表现为 WebGL 场景消失）。
+- 本机 git push 到 github.com:443 被网络阻断（Connection reset），改用 GitHub API 部署：.notes/deploy_via_api.py（blobs→tree→commit→PATCH ref）；.notes/stage_deploy2.py 负责把 site 全量复制到 .deploy/portfolio 并保证 .nojekyll。
+- 一键脚本：项目根目录 部署到GitHub.bat（先暂存再 API 上传，约 30 秒后 GitHub Pages 自动重建）。
+- 部署后校验：15 个资源全部 200（含 CJK 文件名简历 PDF）；无头 Edge 渲染 6 页无 console 错误，WebGL 星座+挤出 K 正常。
+
+## 2026-12-14 网页组件库（components.html + css/components.css）
+
+- 新增 site/components.html（品牌规范 / 文字样式组件展示页，不挂全站导航，独立访问 /components.html）与 site/css/components.css（六组文字组件 + 等宽标签 + 标志尺寸辅助类）。
+- 内容：01 标志标准字（页头 SeeK·探索 / 页尾 See / 图形标 K，字体 Noto Sans SC 900、viewBox、最小尺寸 24px、安全留白、可以用法/禁用）；02 标准色（7 个基础色 + 三套主题 bone/black/salmon 预览 + 90/7/3 配色比例）；03 文字组件 .c-h1--cn / .c-h1--en / .c-h2--cn / .c-h2--en / .c-body--cn / .c-body--en（+ .c-mono），每张卡片含实时样例、规格表、可复制 HTML；04 使用方式与设计变量清单。
+- 组件类使用规则：.c-h1 基础类 + --cn/--en 字体修饰类；正文行宽 ≤ 62ch；强调词用 var(--pop)。
+- 页面自带主题圆点切换（复用 seek-theme 记忆）、代码一键复制；外层 svg 用 <use> 必须补 viewBox（否则宽高比失效，移动端顶栏会被撑宽）。
+- 验证：桌面 1440 / 移动 390 截图，无 JS 错误，无横向溢出。
+
+## 组件库字体规则（2026-12-14）
+
+- 大标题：英文最大（`.c-h1.c-h1--en`，clamp(44px,7.2vw,140px)），中文缩小（`.c-h1.c-h1--cn`，clamp(28px,3.6vw,72px)，约英文一半，行高 1.05）；组件库 hero 改为双语 `WEB COMPONENTS` + 小号「网页组件库」。
+- 小标题：中英双语（`.c-h2` 容器内 `.c-h2__en` 英文 clamp(26px,3vw,48px)、`.c-h2__cn` 中文 clamp(15px,1.5vw,24px)，中文比英文小）；站点节头（01–04）同步改为英文大字 + 中文小字；顶部目录 4 个胶囊改为英文大字 + 中文小字两行。
+- 正文：单语，不做中英双语（`.c-body--cn` / `.c-body--en` 保持独立单语；类型卡标注「单语」）。
+- 类型组件卡合并为 5 组：01 大标题·中文 / 02 大标题·英文 / 03 小标题·中英双语 / 04 正文·中文（单语）/ 05 正文·英文（单语）/＋等宽标签；规格表与复制代码同步更新；使用方式代码示例更新。
+- 涉及文件：site/components.html、site/css/components.css。截图 typo_top.png / typo_h2b.png / typo2_cn.png / typo2_use.png / typo2_m_top.png。
+
+## 作品页双语标题（2026-12-14）
+
+将组件库字体规则套用到 works.html：大标题英文最大、中文缩小；小标题中英双语（中文比英文小）；正文保持单语。
+
+- 新结构：`<h1 class="display bi"><span class="en">…</span><span class="cn">…</span></h1>`（phero 1 处、head h2 3 处、detail h3 7 处、steps h3 4 处、faq summary 5 处、cta h2 1 处）。
+- phero: Five Projects / Two Series + 五个项目，两个专题
+- services 节头: 5 Projects + 2 Series / One by One + 5 个项目 + 2 个专题 · 逐个看
+- 7 个作品标题: Easy CRM/客户关系管理系统、B2B Lead Radar/B2B 获客雷达、Hooker/自动获客工具、Bilibili View Predictor/B站播放量预测、Marketing Workflow/营销工作流优化、My Skills/我的 Skill、My Articles/我的文章
+- process: From Idea to Running / Four Steps + 四步走；四步: Find the Problem / Ship It Fast / AI Speedup / Save & Reuse（找到真问题/最快跑通/AI 加速/沉淀复用）
+- faqs: Quick Answers + 快问快答；5 条 FAQ: All Solo? / What's Your Stack? / No CS Degree — Reliable? / What Are You Looking For? / Remote OK? + 中文问题
+- cta: Want the Details? Or Build the Next One + 想聊聊细节？或者一起做下一个
+- CSS：style.css 末尾「作品页：双语标题」块。`.bi{display:grid;gap:.12em;justify-items:start;align-content:start;align-items:start}`；`.en` 全大写；`.cn` Noto Sans SC 700、62% fg、line-height 1.25、letter-spacing .06em、text-transform:none；各语境字号覆盖（phero/head/detail/steps/faq/cta + 760px 移动端）。
+- 注意：.bi 必须带 align-content:start / align-items:start（初版缺失时 detail h3 被行高拉伸，EN 与 CN 上下分离巨远）。
+- 截图：wbi_top.png、wbi_head.png、wbi2_detail1.png、wbi_process.png、wbi2_faq.png、wbi2_cta.png、wbi2_m_detail.png。验证：无 JS/console 报错、桌面/移动无横向溢出。
+
+## 2026-12-14 全站双语标题（所有页面套用作品页规则）
+
+规则（来自 components.html 字体规范）：大标题 = 英文最大 + 中文缩小；小标题（节标题）中英双语、中文小字；正文单语；目录/卡片/步骤/FAQ 问句同步双语。结构统一为 `.bi` 容器 + `.en` / `.cn` 两个 span。
+
+- index.html：hero h1 改为 `hero__en`（HU YUNQI，8 个 .ch 字母 + 空格 .ch--sp）+ `hero__cn`（胡运奇小字，sr-only 保留）；hero__good = `ai software developer` / `会业务的 AI 软件开发者`；intro h2、creed h2（英文/中文两个 .swap__reel 同步轮换 Pragmatism/Curiosity/Focus/Courage/Works ↔ 务实/好奇/专注/勇气/作品）、5 张卡片 h3、services h2（My Works: From Problems to Tools）、7 条服务行 h3、local h2（What I Know: Marketing × Code × AI）、cta h2（Got a Project? Or a Job Offer）全部 `.bi`。
+- about.html：phero（Get to Know Me）、两枚 stamp（Business Admin / 6 Roles 3 Years）、教育经历（Education）、工作经历（Work Experience）、why（Why Me）+ 3 卡（Business Sense / Ship It / Fast Learner）、cta 双语。
+- articles.html：phero（Turn Experience into Tools）、services h2（Five Articles, One by One）、5 篇 detail h3 英文标题 + 中文原名、process h2（Four Rules I Write By）+ 4 步（True Stories Only / Test Before Publish / Step by Step / Keep It Alive）、faqs h2（Quick Answers）+ 3 问句、cta 双语。
+- skills.html：phero（Two Skills, That Know Me）、services h2（Two Skills, One by One）、2 个 detail h3（skill-maker / teacher-explainer 英文 + 中文副标）、process h2（From Review to Skill）+ 4 步（Review the Task / Extract Steps / Write the File / Reuse It）、faqs h2 + 3 问句、cta（Want My Skills? Take Them）。
+- contact.html：phero（Got an Idea? Let's Talk）、process h2（What Happens Next / Three Steps）+ 3 步（You Say It / We Talk / You Get a Plan）、local h2（Based in Suzhou / Working Everywhere）。
+- style.css：`.hero{--damn: min(51vw, 66svh)}`（英文 HU YUNQI 行宽 ≈72vw）；`.hero__title` flex 纵向居中；`.hero__en` 行；`.hero__title .hero__cn` 小字；`.ch--sp` 空格；`.hero__good.bi .cn` salmon；`.hero__good` 字号因子 .17；移动端 `.hero__title` min(58vw,25svh)、`.hero__over` margin-top 2vh；文末 `.bi` 块补 .card h3 .cn / .svc__row h3 .cn / .aboutcard>h2 .cn / .abouttop__stamp .cn 尺寸与移动端版本。
+- main.js：swap 轮换支持多个 `.swap__reel` 同步（`const reels = $$('.swap__reel')`，按各自 children 取模）。
+- 自检：6 个页面 1440 / 390 宽度下 scrollWidth = 视口宽、无 JS 错误；`.bi` 数量 index 18 / about 10 / works 21 / articles 17 / skills 14 / contact 6。截图 预览截图\bi5_*.png、bi6_idx_top.png、bi6_m_idx.png。
+
+## 2026-12-14 首页英文首屏与中文副标字号（第二轮）
+
+- 首页首屏（hero）除底部 blurb「营销出身的 AI 软件开发者，把真实业务问题变成能跑的工具。」外全部英文：h1 HU YUNQI（去掉中文小字行）、hero__good = ai software developer（去掉中文行）、hero__too = Oh... & AI automation workflows too!、hero__scroll = Scroll；marquee 改 Business-minded / AI Software Developer 交替（全英文）。
+- intro 链接「所以... 我是谁？」→「So... who am I?」。
+- 中文副标统一缩小（约两级）：.head h2 .cn 22→16px、.cta h2 .cn 28→20px、.card h3 .cn 18→14px、.svc__row h3 .cn 17→12px（上限）；均保持在英文下方单独一行（.bi grid）。
+- intro 正文缩小：.lede 96→76px、.cols 19→16px。
+- 静态资源加版本号（?v=20261214b）防止浏览器缓存旧 CSS。
+- 验证：1440/390 六页无溢出、无 JS 错误；截图 en1_top / en1_intro / en1_creed / en1_svc / en1_local / en1_cta / en1_m_top.png。
+
+- 移动端 patch：.hero__too 改 12px / 字距 .08em / nowrap（避免「OH... & AI AUTOMATION WORKFLOWS TOO!」在 390 宽折行）；资源版本号升至 ?v=20261214c。截图 en2_m_top.png。
+
+## 2026-12-15 描边（线性）字改为标志标准字
+
+- 原描边字（跑马灯 `.out`、关于页印章 `.abouttop__stamp .display`）继承 `.display` → Coign 57 Bold；该字体轮廓重叠，`-webkit-text-stroke` 描边后内部出现杂乱重线（非标准字字体）。
+- 标志标准字（页头 SeeK·探索 / 页尾 See）只有 Noto Sans SC Black (900)，中英文统一；现已把描边字统一改为 Noto Sans SC 900，并加 `paint-order:stroke fill` + 用 `var(--bg)` 填充遮住内部重叠描边：
+  `.out{color:var(--bg);-webkit-text-stroke:1.1px var(--fg);paint-order:stroke fill}`
+  `.abouttop__stamp .display{color:var(--bg);-webkit-text-stroke:1.2px var(--pop);paint-order:stroke fill}`
+- 关于页印章字号 clamp(48px,5.4vw,96px)/行高 1.08（Noto 比 Coign 宽）。
+- 7 个 html 资源版本号升到 ?v=20261215b。
+- 验证：f15_about / f15_works_mq / f15_m_mq.png，无 JS 报错。
+
+## 2026-12-16 首页文案与地址更新
+
+- 地址：自我介绍 tag「( 自我介绍 · 河南 新乡 )」→「( 自我介绍 · 江苏 苏州 )」；hero 坐标 35.3030° N / 113.9268° E → 31.2989° N / 120.5853° E（苏州）；6 个页面 footer「河南 · 新乡」→「江苏 · 苏州」。
+- intro 中文副标：「从营销到开发者，一个懂业务的 AI 选手」→「从营销到代码，懂业务的开发者」。
+- intro lede 文案改为：2023年，我做业务时还困扰于自动化流程。2024年我开始用DeepSeek-V2.5做软件。后来，从微信小程序到CRM系统并根据需求定制功能，我越发得心应手。（main.js 高亮词表新增 DeepSeek|CRM|小程序|微信|SOP）
+- intro 两栏文案按用户口述重写（左栏：河南师范大学工商管理毕业…发现业务流程中可优化的环节——重复的数据、低效的SOP、人肉翻找的获客、混乱的流程；右栏：转型做AI开发后…独立完成0-1的全栈开发，积累了丰富的开发经验）。
+- .lede 字号缩小：桌面 clamp(28px,4.2vw,76px) → clamp(24px,3.5vw,62px)；移动 clamp(44px,13.5vw,72px) → clamp(34px,10.8vw,54px)。
+- 资源版本号 ?v=20261215b → ?v=20261216a。
+- 验证：截图 m16_hero / m16_hello / m16_intro / m16_footer.png，无 JS 报错；.lede 实测 50.4px@1440，高亮 业务/困扰/DeepSeek/软件/程序/CRM。
+
+## 2026-12-16（第二轮）轮换词窗口修复 + intro 正文排版收紧
+
+- 中文轮换词（个人信条标题 .cn 里的 .swap）：CJK 字形比拉丁高，原 .swap 窗口 0.95em 会切掉字顶、露出上一个词的尾巴。现对 .cn 内 .swap 单独设置 height/line-height 1.2em；main.js 的轮换步长改为按子元素实际高度测量（getBoundingClientRect().height），不再写死 0.95em，中英文两个 reel 仍同步轮换。实测步长 19px = 1.2em，静止态整词完整、无残留。
+- intro .lede 排版：字号 clamp(24px,3.5vw,62px) → clamp(22px,3.02vw,54px)（1440 下 43.5px）；字体栈改为 Noto Sans SC 优先（拉丁与中文同字体，不再出现 Coign 数字与中文混排的松散感）；line-height 1.12→1.14、letter-spacing .02em；max-width min(17em,64%)→min(20em,72%)（行更满更整）。移动端 clamp(34px,10.8vw,54px)→clamp(26px,8.8vw,40px)、line-height 1.14。
+- 版本号 ?v=20261216a → ?v=20261216b。
+- 验证截图：m16b_lede.png、m16e_settled_0/1.png（中文轮换静止态完整）、m16f_works/art/skl.png、m16g_m_lede.png。
+
+## 2026-12-16（三）首页 intro 链接悬停光标
+
+- index.html 的「So... who am I? →」链接加 data-cursor="关于我"：悬停时走 .cursor.is-label 大圆（108px 珊瑚色圆 + 文字），与作品列表的「看详情」同款效果，文字为「关于我」。截图 m16i_hover.png。
+
+## 2026-12-16（四）去掉 3D K 模型黑色描边
+
+- scene.js：删除 kEdges（EdgesGeometry + LineBasicMaterial，scale 1.012，原先加在 kSpin 里）及其在 setTheme（kEdges.material.color）与帧循环（kEdges.material.opacity）中的引用；kSpin 只加入 kMesh。main.js 的 import 改为 `./scene.js?v=20261216c` 以破缓存；7 个 html 资源版本号升至 ?v=20261216c。
+- 验证：无 JS 报错；截图 noedge_hero.png / noedge_mid.png / noedge_foot.png / noedge_zoom.png — K 模型只剩实体表面光影，无黑色轮廓线，页尾停靠 See+K 正常。
+
+## 2026-12-16（五）3D K 浅色半透明细描边
+
+- 恢复 kEdges 但改浅改细：scene.js `LineSegments(EdgesGeometry(kGeo,30), LineBasicMaterial{opacity:.32, depthWrite:false})`，`kEdges.scale.setScalar(1.004)`（原 1.012），与 kMesh 同层 1 加入 kSpin；setTheme 中 `kEdges.material.color.set(c.kEdge)`。
+- main.js THEMES kEdge：black `#ffe4e4`、bone `#ffe6e6`、salmon `#ffffff`。
+- 版本号 20261216c → 20261216d（7 html + main.js 的 scene.js import）。
+- 验证：无 JS 报错；截图 edge_zoom.png（骨白）、edge_black_zoom.png（黑）、edge_mid.png、edge_foot.png（页尾）。棱线为淡粉白细线，三主题均可见且克制。
