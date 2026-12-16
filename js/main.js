@@ -277,8 +277,32 @@ function placeHole() {
 }
 if (too) new ResizeObserver(measureHole).observe(too);
 
+/* ---------- Zigzag timeline (关于我 · 经历模块) ---------- */
+const zigs = $$('.zig');
+function drawZigs() {
+  zigs.forEach((z) => {
+    const line = $('.zig__line', z); if (!line) return;
+    const zr = z.getBoundingClientRect();
+    const pts = $$('.exp-item .zig__dot', z).map((d) => {
+      const r = d.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - zr.left, y: r.top + r.height / 2 - zr.top };
+    });
+    if (pts.length < 2) { line.innerHTML = ''; return; }
+    const w = z.offsetWidth, h = z.offsetHeight;
+    line.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    let dd = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], dy = b.y - a.y;
+      const s = (i % 2 ? 1 : -1) * Math.min(34, 18 + Math.abs(dy) * .06);
+      dd += ` C ${(a.x + s).toFixed(1)} ${(a.y + dy * .36).toFixed(1)}, ${(b.x + s).toFixed(1)} ${(b.y - dy * .36).toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    }
+    line.innerHTML = `<path d="${dd}"/>`;
+  });
+}
+
 function measure() {
   measureHole();
+  drawZigs();
   centers = letters.map((l) => { const b = l.getBoundingClientRect(); return b.left + b.width / 2; });
   sectionTops = rail.map(({ el }) => el.getBoundingClientRect().top + scrollY);
   half = track ? track.scrollWidth / 2 + innerWidth * .02 : 0;

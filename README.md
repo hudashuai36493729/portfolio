@@ -356,3 +356,10 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-16（十四）技术栈末尾标签
 
 - index.html L211 末尾 chip 改为「AI时代的快速学习能力」；部署 commit c78e7d9，线上已验证。
+
+## 2026-12-16（十五）关于我：我的优势
+
+- 删除 about.html #story 左栏两枚印章（Business Admin / 工商管理、6 Roles 3 Years / 6 段经历）及其 mono 说明（河南师范大学…、从校园到市场…）。
+- 替换为「我的优势」区块（内容取自桌面 简历材料.docx 个人优势模块）：h2 双语 My Strengths / 我的优势；lead mono 行（辅导班校长 · 20 万+营收 ｜ 五星社团主席 ｜ 校企合作能手 · 5 万+赞助 ｜ 培训赋能专家 · 业绩增长 500% ｜ 项目攻坚先锋 · 3 天 1.5 万）；6 条优势列表（.adv，左侧竖线，salmon 标签 + 正文）。
+- CSS 追加 .abouttop__adv / .adv__lead / .adv 样式；版本号 20261216g。
+- 部署 commit 07741e0；截图 adv_top.png / adv_m.png（桌面 1440 + 移动 390 正常，无 JS 报错）。

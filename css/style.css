@@ -2117,3 +2117,22 @@ margin:30px 0 10px}
 .adv li{font-size:clamp(14.5px,1.1vw,17.5px);line-height:1.75;color:color-mix(in srgb,var(--fg) 78%,transparent)}
 .adv li b{display:inline-block;margin-right:.55em;font-weight:600;color:var(--accent)}
 @media (max-width:760px){.abouttop__adv h2 .cn{font-size:12px}}
+
+/* ===== 2026-12-16 关于我：经历模块锯齿时间线 ===== */
+.zig{position:relative;display:flex;flex-direction:column;gap:clamp(26px,3.6vw,48px);--zg:clamp(72px,9vw,140px)}
+.zig .exp-item{position:relative;width:calc(50% - var(--zg) / 2);padding:clamp(16px,1.8vw,26px);border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 52%,transparent);backdrop-filter:blur(6px)}
+.zig .exp-item:nth-of-type(odd){align-self:flex-start}
+.zig .exp-item:nth-of-type(even){align-self:flex-end}
+.zig .exp-item .exp__role{margin-top:0;margin-bottom:8px}
+.zig .exp-item ul{margin:10px 0 0}
+.zig__dot{position:absolute;top:clamp(22px,2vw,34px);width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);z-index:1}
+.zig .exp-item:nth-of-type(odd) .zig__dot{right:calc(var(--zg) / -2);transform:translate(50%,0)}
+.zig .exp-item:nth-of-type(even) .zig__dot{left:calc(var(--zg) / -2);transform:translate(-50%,0)}
+.zig__line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.zig__line path{fill:none;stroke:color-mix(in srgb,var(--fg) 26%,transparent);stroke-width:1.6;stroke-linecap:round}
+@media (max-width:900px){
+.zig{display:flex;flex-direction:column;gap:22px}
+.zig .exp-item{width:100%}
+.zig .exp-item::before{display:none}
+.zig__dot,.zig__line{display:none}
+}
