@@ -320,3 +320,7 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - index.html：精选作品 07 My Articles 行链接从 works.html#my-articles 改为 articles.html。
 - make-subset-font.py 改为收集全部 *.html 字符（1308 字），子集 172KB。版本号统一 20261216f。
 - 部署：deploy_via_api.py 推送 commit c93db927，GitHub Pages 已更新；线上验证 article-1..5 / articles / works 文案与按钮、CSS 规则全部生效，无 JS 报错。截图 live_article1.png / live_works_btn.png / art1_top.png / art1_nav.png / art2_table.png。
+
+## 2026-12-16（七）标签文案
+
+- index.html L171 服务区 tag 文案「( 精选作品 )」→「( 我的作品 )」。重新同步并部署 commit a95df40，线上已验证生效。
