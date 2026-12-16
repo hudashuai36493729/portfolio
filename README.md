@@ -324,3 +324,7 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-16（七）标签文案
 
 - index.html L171 服务区 tag 文案「( 精选作品 )」→「( 我的作品 )」。重新同步并部署 commit a95df40，线上已验证生效。
+
+## 2026-12-16（八）标题文案微调
+
+- index.html L172 中文副标「我的作品：把业务问题变成工具」→「我的作品：把业务问题变成软件工具」；部署 commit 7cae18f，线上已验证。
