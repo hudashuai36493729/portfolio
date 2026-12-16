@@ -2107,3 +2107,13 @@ margin:30px 0 10px}
 .detail__copy .btn{margin-top:4px;padding:12px 22px}
 .detail__btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 @media (max-width:760px){.article-nav__grid{grid-template-columns:1fr}.article-nav__item.is-empty{display:none}.article-nav__item--next{text-align:left;justify-items:start}.article{padding-top:18px}}
+
+/* ===== 2026-12-16 关于我：我的优势（替换印章） ===== */
+.abouttop__adv{display:grid;gap:18px;align-content:start}
+.abouttop__adv h2{font-size:clamp(44px,4.6vw,86px)}
+.abouttop__adv h2 .cn{font-size:clamp(13px,1.5vw,22px);margin-top:.42em}
+.adv__lead{font-size:12.5px;letter-spacing:.05em;line-height:1.95;color:var(--muted)}
+.adv{list-style:none;margin:0;padding:0 0 0 16px;border-left:1px solid var(--line);display:grid;gap:8px}
+.adv li{font-size:clamp(14.5px,1.1vw,17.5px);line-height:1.75;color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.adv li b{display:inline-block;margin-right:.55em;font-weight:600;color:var(--accent)}
+@media (max-width:760px){.abouttop__adv h2 .cn{font-size:12px}}

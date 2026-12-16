@@ -352,3 +352,7 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-16（十三）hero 简介文案
 
 - index.html L112 hero__blurb 改为「我叫胡运奇，一个业务出身的 AI 开发者，把真实的业务问题变成效能工具。」；部署 commit f2a5341，线上已验证。
+
+## 2026-12-16（十四）技术栈末尾标签
+
+- index.html L211 末尾 chip 改为「AI时代的快速学习能力」；部署 commit c78e7d9，线上已验证。
