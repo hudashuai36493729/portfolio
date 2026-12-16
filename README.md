@@ -342,3 +342,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-16（十一）联系区文案
 
 - index.html + about.html #connect：英文「Got a Job Offer?」→「Need a Job Offer?」，中文「有一份工作机会」→「需要一份工作机会」；部署 commit 423a7fb。
+
+## 2026-12-16（十二）联系区文案与页脚联系方式
+
+- index/about #connect：英文去掉问号「Need a Job Offer」，中文「需要一份工作机会」→「我需要一份工作机会」。
+- 全站页脚「打个招呼」栏改为：电话 155 3740 9718 在上，邮箱 364993729@qq.com 在下（去掉 GitHub）。
+- 部署 commit 9daaa00，线上已验证。
