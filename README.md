@@ -311,3 +311,12 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - main.js THEMES kEdge：black `#ffe4e4`、bone `#ffe6e6`、salmon `#ffffff`。
 - 版本号 20261216c → 20261216d（7 html + main.js 的 scene.js import）。
 - 验证：无 JS 报错；截图 edge_zoom.png（骨白）、edge_black_zoom.png（黑）、edge_mid.png、edge_foot.png（页尾）。棱线为淡粉白细线，三主题均可见且克制。
+
+## 2026-12-16（六）文章上传＋模块可点击＋查看网页版
+
+- 5 篇文章详情页 article-1..5.html（来自桌面最新 docx 文本）补全样式：style.css 新增 .article/.article__body（h2/h3/h4、ul/ol、table）/ .article__meta / .article-nav 双栏上一篇下一篇；移动端单列。
+- articles.html：5 条「全文见上方」→「阅读全文」并指向 article-N.html；JSON-LD url 同步 article-N.html。
+- works.html：5 个作品详情各加「查看网页版 →」按钮（GitHub Pages：easy-crm / b2b-leadradar / Hooker / bilibili-hot-predictor / marketing-activity-workflow）；My Skills 加 skill-maker / teacher-explainer 详情锚点链接 +「查看 Skill 详情」按钮；My Articles 改「查看全部文章」按钮 → articles.html。
+- index.html：精选作品 07 My Articles 行链接从 works.html#my-articles 改为 articles.html。
+- make-subset-font.py 改为收集全部 *.html 字符（1308 字），子集 172KB。版本号统一 20261216f。
+- 部署：deploy_via_api.py 推送 commit c93db927，GitHub Pages 已更新；线上验证 article-1..5 / articles / works 文案与按钮、CSS 规则全部生效，无 JS 报错。截图 live_article1.png / live_works_btn.png / art1_top.png / art1_nav.png / art2_table.png。
