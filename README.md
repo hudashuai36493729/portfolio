@@ -348,3 +348,7 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - index/about #connect：英文去掉问号「Need a Job Offer」，中文「需要一份工作机会」→「我需要一份工作机会」。
 - 全站页脚「打个招呼」栏改为：电话 155 3740 9718 在上，邮箱 364993729@qq.com 在下（去掉 GitHub）。
 - 部署 commit 9daaa00，线上已验证。
+
+## 2026-12-16（十三）hero 简介文案
+
+- index.html L112 hero__blurb 改为「我叫胡运奇，一个业务出身的 AI 开发者，把真实的业务问题变成效能工具。」；部署 commit f2a5341，线上已验证。
