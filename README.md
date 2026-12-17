@@ -404,3 +404,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - about.html：好想来经历标题改为「好想来 · 南京万辰集团 营销储备组长+流程优化专员」，新增一条 b 流程优化：为新部门标准 SOP 流程进行诊断，在直接的业务作业中发现存在的卡点以及低效环节，改进自动化工作流，定制业务部门作业软件工具。
 - build_resume.py：role 改「营销储备组长 + 流程优化专员」，新增同名 bullet；第二页间距参数 p2_bullet_pad 1.6→0.4、p2_entry_pad 5→2、p2_sec_pad 8→3 以保持 2 页。
 - 重新生成 output/胡运奇_AI开发工程师_FDE_简历.docx + 用 office_convert 转 PDF（2 页），复制到 site/assets/胡运奇-简历.pdf 与 .docx。截图 hx1_item.png。
+
+## 2026-12-17（七）「我的优势」区改版
+
+- about.html #why：data-rail「My Strengths」；tag（ 我的优势 ）；h2 改 My Strengths / 我的优势（accent：Strengths / 优势）；删除 .cols 两段自述。
+- 三卡文案：A 懂业务→「从校园市场到渠道管理，在多个业务场景中泡过，具有实战的商务感，理解业务的真实需求。」；B 能交付→「从小程序开发到CRM系统设计，从获客功能定制到工作流优化，独立完成0-1开发，积累丰富的AI开发经验。」；C 学得快→「3 年的工作经历，从营销到开发，我坚信终身学习的信念，坚持锻炼和阅读习惯，AI 时代里学习能力就是生产力。」
+- 截图：预览截图/wh1_why.png。
