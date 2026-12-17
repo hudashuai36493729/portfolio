@@ -375,3 +375,10 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 教育经历 / 工作经历 合并为单个大卡片 section#experience（title "Education & Experience / 教育与工作经历"），内含：教育信息、获奖与证书、校园经历（4 条）、工作经历（2 条），data-rail="Experience"。
 - 锯齿时间线交叠：main.js 新增 layoutZigs()（在 measure() 中先于 drawZigs 调用），桌面端（>900px）给每个 exp-item 设置 margin-top = -(前一项高度/2)，让下一块顶部对齐上一块一半高度；.zig 桌面 gap 改 0；移动端 ≤900px 恢复单列（margin-top 清空、圆点/连线隐藏）。
 - 版本 20261216h → 20261216i（13 个 html）；截图 merge2_0..3.png（桌面）、merge2_m0/m1.png（移动）。无 JS 报错，无横向溢出。
+
+## 2026-12-17（二）恢复双标题 + 取消交叠
+
+- about.html 经历卡内恢复两个独立标题：「Education / 教育经历」与「Work Experience / 工作经历」（第二个 h2 加 .exp2，margin-top clamp(48px,7vh,90px) 与上方内容拉开距离）。
+- 取消半高交叠：main.js 删除 layoutZigs() 及 measure() 中调用；.zig gap 恢复为 clamp(24px,3vw,44px)；实测相邻卡片间距 43px、无重叠（块 top = 前块 bottom + gap）。
+- 版本 20261216i → 20261216j（12 个 html）。
+- 验证：无 JS 报错；截图 fixj_0..3.png。

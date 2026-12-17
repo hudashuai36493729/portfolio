@@ -279,18 +279,6 @@ if (too) new ResizeObserver(measureHole).observe(too);
 
 /* ---------- Zigzag timeline (关于我 · 经历模块) ---------- */
 const zigs = $$('.zig');
-function layoutZigs() {
-  const wide = innerWidth > 900;
-  zigs.forEach((z) => {
-    const items = $$('.exp-item', z);
-    items.forEach((it, i) => {
-      if (!wide || i === 0) { it.style.marginTop = ''; return; }
-      const h = items[i - 1].offsetHeight;
-      const m = (-h / 2).toFixed(1) + 'px';
-      if (it.style.marginTop !== m) it.style.marginTop = m;
-    });
-  });
-}
 function drawZigs() {
   zigs.forEach((z) => {
     const line = $('.zig__line', z); if (!line) return;
@@ -314,7 +302,6 @@ function drawZigs() {
 
 function measure() {
   measureHole();
-  layoutZigs();
   drawZigs();
   centers = letters.map((l) => { const b = l.getBoundingClientRect(); return b.left + b.width / 2; });
   sectionTops = rail.map(({ el }) => el.getBoundingClientRect().top + scrollY);
