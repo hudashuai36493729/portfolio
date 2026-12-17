@@ -393,3 +393,8 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - style.css 末尾新块：`.zig{flex-direction:row;gap:var(--zg);align-items:flex-start}`；`.zig__col` 纵向 flex，`gap:clamp(14px,1.6vw,24px)`（原 43px→23px）；圆点按列定位（左列 right / 右列 left）；`.aboutcard>.zig__line` 绝对覆盖整卡；≤900px 单列 + `display:contents` + `order:var(--o)`。
 - main.js：`layoutZigs()` 桌面（>900）给右列设 `paddingTop = 左列首块高度 / 2`；`drawZigs()` 遍历 `.aboutcard > .zig__line`，按 `--o` 排序全部 6 个 `.zig__dot` 中心画一条连续贝塞尔曲线（viewBox 用 `lr.width/lr.height`）。
 - 版本号 j→k（12 html）。验证：1440 实测左列首块 top 1446 h 427 → 右列首块 top 1660（半高 214px）；相邻块间距 23px；6 个点连线单调递增无折返；移动端顺序 1,2,3,4,1,2 正确、无线条；截图 st2_a/st2_b/st2_m/st3_cross/st3_mid.png。
+
+## 2026-12-17（五）曲线拆回两组各自独立
+
+- 按用户要求去掉教育→工作之间的跨组连线：about.html 删除 .aboutcard 顶部共用 svg，改为每个 `.exp.zig` 内自带 `<svg class="zig__line">`；style.css `.aboutcard > .zig__line` → `.zig{position:relative}` + `.zig > .zig__line`；main.js drawZigs() 改为每个 .zig 各自按 --o 排序画线（两段曲线）。
+- 版本 20261216k → 20261216l；验证：两个 zig 各 1 条 path（viewBox 1230.7×1070.2 / 1230.7×542.4），无 JS 报错；截图 sp1_b/sp1_c.png。双栏交错与 23px 间距保持不变。

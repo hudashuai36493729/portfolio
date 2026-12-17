@@ -290,18 +290,16 @@ function layoutZigs() {
   });
 }
 function drawZigs() {
-  $$('.aboutcard').forEach((card) => {
-    const line = $(':scope > .zig__line', card);
+  zigs.forEach((z) => {
+    const line = $(':scope > .zig__line', z);
     if (!line) return;
     const lr = line.getBoundingClientRect();
+    const items = [...z.querySelectorAll('.exp-item')].sort((a, b) => (parseFloat(getComputedStyle(a).getPropertyValue('--o')) || 0) - (parseFloat(getComputedStyle(b).getPropertyValue('--o')) || 0));
     const pts = [];
-    $$('.zig', card).forEach((z) => {
-      const items = [...z.querySelectorAll('.exp-item')].sort((a, b) => (parseFloat(getComputedStyle(a).getPropertyValue('--o')) || 0) - (parseFloat(getComputedStyle(b).getPropertyValue('--o')) || 0));
-      items.forEach((it) => {
-        const d = $('.zig__dot', it); if (!d) return;
-        const r = d.getBoundingClientRect();
-        pts.push({ x: r.left + r.width / 2 - lr.left, y: r.top + r.height / 2 - lr.top });
-      });
+    items.forEach((it) => {
+      const d = $('.zig__dot', it); if (!d) return;
+      const r = d.getBoundingClientRect();
+      pts.push({ x: r.left + r.width / 2 - lr.left, y: r.top + r.height / 2 - lr.top });
     });
     if (pts.length < 2) { line.innerHTML = ''; return; }
     const w = lr.width, h = lr.height;
