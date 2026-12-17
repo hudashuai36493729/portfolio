@@ -410,3 +410,11 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - about.html #why：data-rail「My Strengths」；tag（ 我的优势 ）；h2 改 My Strengths / 我的优势（accent：Strengths / 优势）；删除 .cols 两段自述。
 - 三卡文案：A 懂业务→「从校园市场到渠道管理，在多个业务场景中泡过，具有实战的商务感，理解业务的真实需求。」；B 能交付→「从小程序开发到CRM系统设计，从获客功能定制到工作流优化，独立完成0-1开发，积累丰富的AI开发经验。」；C 学得快→「3 年的工作经历，从营销到开发，我坚信终身学习的信念，坚持锻炼和阅读习惯，AI 时代里学习能力就是生产力。」
 - 截图：预览截图/wh1_why.png。
+
+## 2026-12-17（八）六项调整（m08192）
+
+- about.html：#phero 删中文副标题「多了解一点」，只留 Get to Know Me。
+- works.html：删 phero（FIVE PROJECTS / TWO SERIES）与 pitch（先说结论）；main 加 works-main + id="top"（锚点移到 main）；新增 .works-main{padding-top:clamp(120px,15vh,156px)}；services 标题改 Five Works / 五个作品；删除 my-skills、my-articles 两篇 detail；meta/og/twitter 与 JSON-LD 同步改为 5 项；process 段 tag 改 ( 开发逻辑 )、en 改 From Idea to Running、cn 改 从想法到落地、data-rail 改 开发逻辑。
+- marquee（works.html、contact.html）：ai → 「AI 软件开发者」纯文本；删 .ai 内联块后两段行盒同为 123.11px，canvas 墨迹 ascent/descent 一致（112/13），对齐修复。
+- main.js：closeMenu 提到 if (burger && menu) 之外（修锚点点击 ReferenceError，回到顶部/rail 可用）。
+- 所有 html 资源版本号 20261216l → 20261217a；截图 预览截图/chk_*.png；部署待执行。

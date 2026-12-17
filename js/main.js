@@ -78,8 +78,8 @@ else {
 
 /* ---------- Menu ---------- */
 const burger = $('.burger'), menu = $('#menu');
+function closeMenu() { root.classList.remove('menu-open'); if (burger) burger.setAttribute('aria-expanded', 'false'); lenis?.start(); }
 if (burger && menu) {
-function closeMenu() { root.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); lenis?.start(); }
 burger.addEventListener('click', () => {
   const open = root.classList.toggle('menu-open');
   burger.setAttribute('aria-expanded', String(open));

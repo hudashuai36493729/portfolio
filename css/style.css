@@ -2152,3 +2152,6 @@ margin:30px 0 10px}
 .zig__col{display:contents}
 .zig .zig__col .exp-item{width:100%;order:var(--o)}
 }
+
+/* 作品页：去掉 phero 后，让出固定导航高度 */
+.works-main{padding-top:clamp(120px, 15vh, 156px)}
