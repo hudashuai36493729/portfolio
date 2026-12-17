@@ -418,3 +418,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - marquee（works.html、contact.html）：ai → 「AI 软件开发者」纯文本；删 .ai 内联块后两段行盒同为 123.11px，canvas 墨迹 ascent/descent 一致（112/13），对齐修复。
 - main.js：closeMenu 提到 if (burger && menu) 之外（修锚点点击 ReferenceError，回到顶部/rail 可用）。
 - 所有 html 资源版本号 20261216l → 20261217a；截图 预览截图/chk_*.png；部署待执行。
+
+## 2026-12-17（九）五个作品描述更新（m08452）
+
+- works.html：5 个 detail 的 detail__line 与正文段落全部替换为新文案；JSON-LD 5 项 description 同步更新。
+- index.html：作品行简短描述同步为新版一句话（Easy CRM / B2B / Hooker / B站预测 / 营销工作流）。
+- 校验：JSON-LD 合法；旧文案（双击即用 / 一条龙 / 按分区差异化 / 表格自动流转）在 works/index 中均已清零；截图 预览截图/desc_1217b.png；无 JS 报错。
