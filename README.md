@@ -430,3 +430,7 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - works.html process 四步：01 Find the Real Problem / 找到真实问题（需求调研+业务观察+需求收集+功能结构+项目计划书）；02 Minimum Loop / 最小闭环（基本框架+最小版本+真实场景检测+收集反馈）；03 Optimize & Test / 功能优化与测试（丰富功能+版本管理+AI 模拟测试+反馈优化）；04 Save & Reuse / 沉淀复用（版本管理+开发更新日志+检查代码库+GitHub 归档）。
 - FAQ：works.html 5 / articles.html 3 / skills.html 3 个 <details> 全部加 open 默认展开。
 - 截图 steps_1217c.png / steps_1217c_m.png / faq_open_works.png；无 JS 报错。
+
+## 2026-12-17（十一）作品页 CTA 文案（m08520）
+
+- works.html #connect：en 改 Need a <span class="accent">Job Offer</span>、cn 改「我需要一份工作机会」；说明文字改「交付只是开始，优化和负责没有终点。」；截图 预览截图/cta_works_1217d.png。
