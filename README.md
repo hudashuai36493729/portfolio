@@ -363,3 +363,15 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 替换为「我的优势」区块（内容取自桌面 简历材料.docx 个人优势模块）：h2 双语 My Strengths / 我的优势；lead mono 行（辅导班校长 · 20 万+营收 ｜ 五星社团主席 ｜ 校企合作能手 · 5 万+赞助 ｜ 培训赋能专家 · 业绩增长 500% ｜ 项目攻坚先锋 · 3 天 1.5 万）；6 条优势列表（.adv，左侧竖线，salmon 标签 + 正文）。
 - CSS 追加 .abouttop__adv / .adv__lead / .adv 样式；版本号 20261216g。
 - 部署 commit 07741e0；截图 adv_top.png / adv_m.png（桌面 1440 + 移动 390 正常，无 JS 报错）。
+
+## 2026-12-16（七）关于我：经历锯齿时间线 + 印象标签
+
+- 经历模块 UI 重做：`.exp--grid` → `.exp.zig`（锯齿时间线）——桌面端两条经历左右错位（奇左偶右），中间一条弯曲 SVG 曲线（main.js drawZigs() 按点绘制三次贝塞尔），每个经历块内侧有珊瑚色圆点（.zig__dot）；移动端（≤900px）自动回退单列、隐藏线与圆点。教育经历卡的「校园经历」4 条与工作经历卡 2 条都套用。曲线在 load/resize/fonts/body ResizeObserver 时重绘。
+- 我的优势 → 印象标签：h2 EN「Impression Tags」/ 中文「印象标签」；adv__lead 改为「辅导班校长 ｜ 五星社团主席 ｜ 校企合作能手 ｜ 活动策划达人 ｜ 业务赋能先锋 ｜ AI 开发达人」；列表内「校园活动策划达人」→「活动策划达人」、「AI 软件开发达人」→「AI 开发达人」；头像 caption 改为「胡运奇」。
+- 版本号 20261216g → 20261216h；部署 commit 9b1e5d77；线上已更新验证（zig_live_edu.png / zig1_edu1.png / zig2_work.png / zig1_m_edu.png）。
+
+## 2026-12-17 经历板块合并 + 半高交叠时间线
+
+- 教育经历 / 工作经历 合并为单个大卡片 section#experience（title "Education & Experience / 教育与工作经历"），内含：教育信息、获奖与证书、校园经历（4 条）、工作经历（2 条），data-rail="Experience"。
+- 锯齿时间线交叠：main.js 新增 layoutZigs()（在 measure() 中先于 drawZigs 调用），桌面端（>900px）给每个 exp-item 设置 margin-top = -(前一项高度/2)，让下一块顶部对齐上一块一半高度；.zig 桌面 gap 改 0；移动端 ≤900px 恢复单列（margin-top 清空、圆点/连线隐藏）。
+- 版本 20261216h → 20261216i（13 个 html）；截图 merge2_0..3.png（桌面）、merge2_m0/m1.png（移动）。无 JS 报错，无横向溢出。

@@ -2119,7 +2119,7 @@ margin:30px 0 10px}
 @media (max-width:760px){.abouttop__adv h2 .cn{font-size:12px}}
 
 /* ===== 2026-12-16 关于我：经历模块锯齿时间线 ===== */
-.zig{position:relative;display:flex;flex-direction:column;gap:clamp(26px,3.6vw,48px);--zg:clamp(72px,9vw,140px)}
+.zig{position:relative;display:flex;flex-direction:column;gap:0;--zg:clamp(72px,9vw,140px)}
 .zig .exp-item{position:relative;width:calc(50% - var(--zg) / 2);padding:clamp(16px,1.8vw,26px);border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 52%,transparent);backdrop-filter:blur(6px)}
 .zig .exp-item:nth-of-type(odd){align-self:flex-start}
 .zig .exp-item:nth-of-type(even){align-self:flex-end}
