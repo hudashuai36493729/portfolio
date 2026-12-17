@@ -424,3 +424,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - works.html：5 个 detail 的 detail__line 与正文段落全部替换为新文案；JSON-LD 5 项 description 同步更新。
 - index.html：作品行简短描述同步为新版一句话（Easy CRM / B2B / Hooker / B站预测 / 营销工作流）。
 - 校验：JSON-LD 合法；旧文案（双击即用 / 一条龙 / 按分区差异化 / 表格自动流转）在 works/index 中均已清零；截图 预览截图/desc_1217b.png；无 JS 报错。
+
+## 2026-12-17（十）开发逻辑四步改版 + FAQ 默认展开（m08489）
+
+- works.html process 四步：01 Find the Real Problem / 找到真实问题（需求调研+业务观察+需求收集+功能结构+项目计划书）；02 Minimum Loop / 最小闭环（基本框架+最小版本+真实场景检测+收集反馈）；03 Optimize & Test / 功能优化与测试（丰富功能+版本管理+AI 模拟测试+反馈优化）；04 Save & Reuse / 沉淀复用（版本管理+开发更新日志+检查代码库+GitHub 归档）。
+- FAQ：works.html 5 / articles.html 3 / skills.html 3 个 <details> 全部加 open 默认展开。
+- 截图 steps_1217c.png / steps_1217c_m.png / faq_open_works.png；无 JS 报错。
