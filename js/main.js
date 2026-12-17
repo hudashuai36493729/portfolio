@@ -279,17 +279,33 @@ if (too) new ResizeObserver(measureHole).observe(too);
 
 /* ---------- Zigzag timeline (关于我 · 经历模块) ---------- */
 const zigs = $$('.zig');
-function drawZigs() {
+function layoutZigs() {
+  const wide = innerWidth > 900;
   zigs.forEach((z) => {
-    const line = $('.zig__line', z); if (!line) return;
-    const zr = z.getBoundingClientRect();
-    const pts = $$('.exp-item .zig__dot', z).map((d) => {
-      const r = d.getBoundingClientRect();
-      return { x: r.left + r.width / 2 - zr.left, y: r.top + r.height / 2 - zr.top };
+    const right = $('.zig__col--r', z);
+    const firstL = $('.zig__col--l .exp-item', z);
+    if (!right || !firstL) return;
+    const off = wide ? Math.round(firstL.offsetHeight / 2) + 'px' : '';
+    if (right.style.paddingTop !== off) right.style.paddingTop = off;
+  });
+}
+function drawZigs() {
+  $$('.aboutcard').forEach((card) => {
+    const line = $(':scope > .zig__line', card);
+    if (!line) return;
+    const lr = line.getBoundingClientRect();
+    const pts = [];
+    $$('.zig', card).forEach((z) => {
+      const items = [...z.querySelectorAll('.exp-item')].sort((a, b) => (parseFloat(getComputedStyle(a).getPropertyValue('--o')) || 0) - (parseFloat(getComputedStyle(b).getPropertyValue('--o')) || 0));
+      items.forEach((it) => {
+        const d = $('.zig__dot', it); if (!d) return;
+        const r = d.getBoundingClientRect();
+        pts.push({ x: r.left + r.width / 2 - lr.left, y: r.top + r.height / 2 - lr.top });
+      });
     });
     if (pts.length < 2) { line.innerHTML = ''; return; }
-    const w = z.offsetWidth, h = z.offsetHeight;
-    line.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const w = lr.width, h = lr.height;
+    line.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
     let dd = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], dy = b.y - a.y;
@@ -302,6 +318,7 @@ function drawZigs() {
 
 function measure() {
   measureHole();
+  layoutZigs();
   drawZigs();
   centers = letters.map((l) => { const b = l.getBoundingClientRect(); return b.left + b.width / 2; });
   sectionTops = rail.map(({ el }) => el.getBoundingClientRect().top + scrollY);

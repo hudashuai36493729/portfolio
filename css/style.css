@@ -2137,3 +2137,17 @@ margin:30px 0 10px}
 .zig__dot,.zig__line{display:none}
 }
 .aboutcard>h2.exp2{margin-top:clamp(48px,7vh,90px)}
+
+/* ===== 2026-12-17 经历：双栏交错 + 跨组连线 ===== */
+.aboutcard{position:relative}
+.zig{flex-direction:row;gap:var(--zg);align-items:flex-start}
+.zig__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,24px)}
+.zig .zig__col .exp-item{width:100%;align-self:stretch;z-index:1}
+.zig .zig__col--l > .exp-item > .zig__dot{right:calc(var(--zg) / -2);left:auto;transform:translate(50%,0)}
+.zig .zig__col--r > .exp-item > .zig__dot{left:calc(var(--zg) / -2);right:auto;transform:translate(-50%,0)}
+.aboutcard > .zig__line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+@media (max-width:900px){
+.zig{flex-direction:column;gap:22px}
+.zig__col{display:contents}
+.zig .zig__col .exp-item{width:100%;order:var(--o)}
+}
