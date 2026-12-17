@@ -398,3 +398,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 
 - 按用户要求去掉教育→工作之间的跨组连线：about.html 删除 .aboutcard 顶部共用 svg，改为每个 `.exp.zig` 内自带 `<svg class="zig__line">`；style.css `.aboutcard > .zig__line` → `.zig{position:relative}` + `.zig > .zig__line`；main.js drawZigs() 改为每个 .zig 各自按 --o 排序画线（两段曲线）。
 - 版本 20261216k → 20261216l；验证：两个 zig 各 1 条 path（viewBox 1230.7×1070.2 / 1230.7×542.4），无 JS 报错；截图 sp1_b/sp1_c.png。双栏交错与 23px 间距保持不变。
+
+## 2026-12-17（六）好想来经历更新 + 简历同步
+
+- about.html：好想来经历标题改为「好想来 · 南京万辰集团 营销储备组长+流程优化专员」，新增一条 b 流程优化：为新部门标准 SOP 流程进行诊断，在直接的业务作业中发现存在的卡点以及低效环节，改进自动化工作流，定制业务部门作业软件工具。
+- build_resume.py：role 改「营销储备组长 + 流程优化专员」，新增同名 bullet；第二页间距参数 p2_bullet_pad 1.6→0.4、p2_entry_pad 5→2、p2_sec_pad 8→3 以保持 2 页。
+- 重新生成 output/胡运奇_AI开发工程师_FDE_简历.docx + 用 office_convert 转 PDF（2 页），复制到 site/assets/胡运奇-简历.pdf 与 .docx。截图 hx1_item.png。
