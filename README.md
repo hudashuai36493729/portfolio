@@ -382,3 +382,7 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 取消半高交叠：main.js 删除 layoutZigs() 及 measure() 中调用；.zig gap 恢复为 clamp(24px,3vw,44px)；实测相邻卡片间距 43px、无重叠（块 top = 前块 bottom + gap）。
 - 版本 20261216i → 20261216j（12 个 html）。
 - 验证：无 JS 报错；截图 fixj_0..3.png。
+
+## 2026-12-17（三）关于我副标微调
+
+- about.html .phero__sub 改为「胡运奇，懂业务的 AI 开发者，已有 3 年工作经验。」（原「胡运奇，懂业务的 AI 软件开发者。已交付 5 个真实运行的工具。」）。
