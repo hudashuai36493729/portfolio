@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218a">
+<link rel="stylesheet" href="css/style.css?v=20261218b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"胡运奇的 Skill","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"skill-maker","description":"把一次真实工作复盘做成可复用的 SKILL.md 的元技能","url":"skills.html#skill-maker"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"teacher-explainer","description":"开发结束后自动总结开发结构并生成讲解文档","url":"skills.html#teacher-explainer"}}]}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
@@ -149,7 +149,7 @@
           <h3 class="display skill-h bi"><span class="en">teacher-explainer</span><span class="cn">开发后理清结构可检查</span></h3>
           <div class="detail__copy">
             <p class="detail__line">开发结束，顺手总结开发结构</p>
-            <p>每次开发后自动附一段结构讲解:把开发过程总结一遍，拆步骤，生成讲解文档.做项目，理清开发结构</p>
+            <p>每次开发后自动附一段结构讲解:把开发过程总结一遍，拆步骤，生成讲解文档.做项目，理清开发结构。</p>
             <ul class="chips"><li class="chip mono">费曼讲解</li><li class="chip mono">大白话</li><li class="chip mono">自动开启</li><li class="chip mono">文档输出</li></ul>
             <a class="link mono" href="https://github.com/hudashuai36493729/teacher-skill" target="_blank" rel="noopener" data-cursor="打开">teacher-explainer 仓库 <b>→</b></a>
           </div>
@@ -158,20 +158,6 @@
     </div>
   </section>
 
-  <section class="process" id="process" data-rail="怎么做" data-pose="0.8,0.5,0.6,0.3,-0.4,-0.2">
-    <div class="wrap">
-      <header class="head">
-        <span class="tag mono" data-reveal>( 制作流程 )</span>
-        <h2 class="display bi" data-reveal><span class="en">From Review<br>to Skill</span><span class="cn">从复盘到技能，四步走</span></h2>
-      </header>
-      <ol class="steps">
-        <li data-reveal style="--d:0"><span class="mono">01</span><h3 class="display bi"><span class="en">Review the Task</span><span class="cn">复盘任务</span></h3><p>做了什么、卡在哪、哪句提示词最好用——把过程完整还原出来，这是素材。</p></li>
-        <li data-reveal style="--d:1"><span class="mono">02</span><h3 class="display bi"><span class="en">Extract Steps</span><span class="cn">提炼步骤</span></h3><p>把「只有我知道」的经验，写成任何人都能照着执行的步骤。</p></li>
-        <li data-reveal style="--d:2"><span class="mono">03</span><h3 class="display bi"><span class="en">Write the File</span><span class="cn">写成文件</span></h3><p>一份标准作业程序：触发方式、步骤、命令、坑、验证标准，全部写清楚。</p></li>
-        <li data-reveal style="--d:3"><span class="mono">04</span><h3 class="display bi"><span class="en">Reuse It</span><span class="cn">直接调用</span></h3><p>同类任务一句话触发，AI 按老规矩走，结果稳定、可复现。</p></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="faqs" id="faq" data-rail="FAQ" data-pose="0.8,0.35,0.7,0.2,0.9,0.1">
     <div class="wrap">
@@ -180,18 +166,17 @@
         <h2 class="display bi" data-reveal><span class="en">Quick Answers</span><span class="cn">快问快答</span></h2>
       </header>
       <div class="faq">
-        <details data-reveal open><summary class="display" data-cursor="Open"><span class="bi"><span class="en">What Is a Skill?</span><span class="cn">Skill 是什么？怎么用？</span></span><i></i></summary><p>本质是一份写给 AI 的标准作业程序（SKILL.md）。放进 agent 的 skills 目录，或用「/技能名」直接触发；我的两个 Skill 都开源在 GitHub，拿走就能用。</p></details>
-        <details data-reveal open><summary class="display" data-cursor="Open"><span class="bi"><span class="en">Why Skill?</span><span class="cn">为什么做 Skill？</span></span><i></i></summary><p>因为解释同一件事太浪费时间。把复盘写成 Skill，同样的活只讲一遍——AI 记性好，比备忘录靠谱。</p></details>
-        <details data-reveal open><summary class="display" data-cursor="Open"><span class="bi"><span class="en">Will It Go Stale?</span><span class="cn">会不会过时？</span></span><i></i></summary><p>每个 Skill 都在真实任务里跑过、改过，踩坑记录跟着一起更新。哪天不适用了，我会改掉再写回去。</p></details>
+        <details data-reveal open><summary class="display" data-cursor="Open"><span class="bi"><span class="en">Why Skill?</span><span class="cn">为什么坚持沉淀 Skill？</span></span><i></i></summary><p>在开发过程中把复盘写成 skill，同样的话只讲一遍,方便看到开发逻辑和结构，给控制AI开发逻辑和后期代码库的优化打好基础。</p></details>
+        <details data-reveal open><summary class="display" data-cursor="Open"><span class="bi"><span class="en">Will It Go Stale?</span><span class="cn">会不会过时？</span></span><i></i></summary><p>Skill是在开发任务里运行、优化并总结下来的，是需要跟着开发一起不断更新的。</p></details>
       </div>
     </div>
   </section>
 
   <section class="cta" id="connect" data-rail="Connect" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
     <div class="wrap">
-      <span class="tag mono" data-reveal>( 想用？ )</span>
-      <h2 class="display bi" data-reveal><span class="en">Want My Skills?<br><span class="accent">Take Them</span></span><span class="cn">想直接用我的 Skill？拿走不谢</span></h2>
-      <p data-reveal>两个 Skill 都开源在 GitHub，欢迎直接取用、提 issue，也欢迎聊聊你怎么做 Skill。</p>
+      <span class="tag mono" data-reveal>( 看完 Skill )</span>
+      <h2 class="display bi" data-reveal><span class="en">Need a <span class="accent">Job Offer</span></span><span class="cn">我需要一份工作机会</span></h2>
+      <p data-reveal>经验和Skill在AI时代都变成可沉淀的资产</p>
       <a class="btn btn--solid btn--xl" href="contact.html" data-magnetic data-reveal><span>联系我</span><b>→</b></a>
     </div>
   </section>
@@ -229,6 +214,6 @@
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=20261218a"></script>
+<script type="module" src="js/main.js?v=20261218b"></script>
 </body>
 </html>
