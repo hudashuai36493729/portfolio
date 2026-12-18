@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何克服 AI 幻觉 · 胡运奇</title>
+<meta name="description" content="用 AI 做工具开发时怎么克制 AI 幻觉：不臆造事实、先读后改、先跑后说、证据可追溯，把硬约束写成 Skill。">
+<meta name="keywords" content="胡运奇,文章,如何克服 AI 幻觉,AI幻觉,幻觉克制,工具开发">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="如何克服 AI 幻觉 · 胡运奇">
+<meta property="og:description" content="用 AI 做工具开发时怎么克制 AI 幻觉：不臆造事实、先读后改、先跑后说、证据可追溯，把硬约束写成 Skill。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何克服 AI 幻觉 · 胡运奇">
+<meta name="twitter:description" content="用 AI 做工具开发时怎么克制 AI 幻觉：不臆造事实、先读后改、先跑后说、证据可追溯，把硬约束写成 Skill。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261218g">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何克服 AI 幻觉","description":"用 AI 做工具开发时怎么克制 AI 幻觉：不臆造事实、先读后改、先跑后说、证据可追溯，把硬约束写成 Skill。","url":"article-6.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 文章 · 06 / 06 )</span>
+      <h1 class="display bi"><span class="en">Taming AI Hallucination</span><span class="cn">如何克服 AI 幻觉</span></h1>
+      <p class="phero__sub">AI 会一本正经地胡说八道，但工具开发的整套流程可以不让它蒙混过关。</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<p>说实话，我被 AI 坑得最惨的一次，不是它写不出来，而是它写得特别顺。</p>
+<p>那天让它给一个脚本接第三方接口。依赖装好，代码一跑，报错。回去问它，它给了新的参数名，还是错。折腾几个小时后我才反应过来：它给我的那两个参数名，那个接口根本就没这两个东西，全是它“顺手”编的。最气人的是，它每次回复都特别笃定，连示例和注释都配齐了。</p>
+<p>后来跟做开发的朋友聊，发现这种事没人能躲过去，大家管它叫「AI 幻觉」。用 AI 做工具开发这一年多，我算是把这个坑摸出了点门道。</p>
+<h2>一、它不是在骗你，它是在“接话”</h2>
+<p>先把话说清楚：AI 不是在骗你，它也没有“真实”和“谎言”的概念。它做的就是根据前面的文字，往下接最像那么回事的话。</p>
+<p>所以当它不知道某个函数的参数是什么时，它不太会说「我不知道」，而是顺着代码的格式，给你编一个看起来特别合理的参数名。格式对、语气对、像真的，但一查官方文档，根本没这东西。</p>
+<p>聊天时这问题不大，你发现不对大不了重说一遍。但工具开发不一样：代码要的是精确，参数名差一个字母就是报错，库名写错一个词就是装不上，路径写错一层就是找不到文件。自然语言容错高，代码容错是零。</p>
+<h2>二、工具开发里，幻觉专挑这几个地方下手</h2>
+<p>我踩过和见过的，其实都集中在那几个地方：API 的参数和返回值、包名和版本号、文件路径、配置项、报错原因，还有那句最坑人的「我已经修好了」。</p>
+<p>尤其是最后一句。它压根没在你的电脑上跑过，凭什么说修好了？但它就是敢说，而且语气跟真跑过一样。你要是信了，把代码一交，问题就留给了自己。</p>
+<h2>三、我现在的做法：不给它猜的机会</h2>
+<p>吃了亏之后，我给自己的 AI 开发流程加了几条死规矩。</p>
+<p>第一，能查的绝不靠它记。要用的接口、参数、版本，必须有出处：要么是刚读过的官方文档，要么是本地源码里的那几行，要么是刚跑出来的命令输出。找不到出处，宁可停下来说「这个我不确定」，也不让它硬填。</p>
+<p>第二，改文件之前先读文件。以前我爱直接说「把这个功能加上」，AI 就凭印象写路径、猜原来的代码，结果经常改错地方。现在要求它先定位、先读，再动手。路径也是，必须从目录里搜出来，不许它编。</p>
+<p>第三，没跑过的，不许说「完成」。这条最朴素也最管用。改了代码就必须跑：跑测试、跑构建、跑类型检查、真的启动看一眼。输出什么样就是什么样，报错了就把报错原样贴出来再修。嘴上说「应该可以」，不算结果。</p>
+<p>第四，把检查做成确定性的。之前写土豆姐那篇访谈时聊过：与其在提示词里写一百遍「别犯错」，不如把每条教训变成一条自动检查。lint、类型检查、测试脚本，跑不过就是不行，不用跟 AI 讲道理。</p>
+<p>第五，把查到的和猜的分开写。现在我会让它标清楚：哪句是查证过的，出自哪个文件哪一行；哪句是推测，还没验证。一开始嫌麻烦，后来发现这反而省时间——需要确认的东西一眼就能看出来，不用整篇重新怀疑一遍。</p>
+<h2>四、把这些规矩写进 Skill，别靠每次临时提醒</h2>
+<p>上面几条，靠每次聊天前复制粘贴一遍是不现实的。人一急就忘，忘一条就够 AI 钻空子。</p>
+<p>所以我干脆把它们做成了一个 Skill，叫「AI 幻觉克制」。里面写死了几条硬约束：不臆造、先读后改、先跑后说、证据可追溯、不确定就标出来；给了一套固定的输出模板（改了什么 / 依据 / 验证 / 未验证）；再附一段可以直接粘进任何 AI 对话的提示词。触发范围也很宽：只要涉及写代码、改项目、调接口、查配置、引用文件或版本，它就自动生效。</p>
+<p>代码放在 GitHub 上了：<a href="https://github.com/hudashuai36493729/ai-hallucination-guard" target="_blank" rel="noopener">ai-hallucination-guard</a>。</p>
+<p>说白了，这东西不是让 AI 变聪明，是让它「不确定的时候别装确定」。</p>
+<h2>五、幻觉拦不住，但可以被接住</h2>
+<p>最后说句实在的：这些办法没有一条能让 AI 从此不再产生幻觉。只要它还在用概率接话，幻觉就会一直在。</p>
+<p>但工具开发这件事，本来就不是要求「一次写对」，而是要求「交付前能发现错」。流程硬一点、检查多一点，错误在到你手里之前就被拦下来，那就够了。</p>
+<p>AI 更像一个知识面很广、但偶尔会一本正经胡说八道的同事。你没法换掉这个同事，但可以给他配一套必须核对证据的流程。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-5.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>高手如何用 AI：对于土豆姐访谈的思考</b></a>
+        <span class="article-nav__item is-empty"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="tel:15537409718">155 3740 9718</a><br><a href="mailto:364993729@qq.com">364993729@qq.com</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261218g"></script>
+</body>
+</html>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文章 · 胡运奇</title>
-<meta name="description" content="胡运奇的 5 篇实战文章：AI 工作流 vs Agent 的边界、零代码指挥 AI 做小程序、三年 AI 使用习惯、高手如何用 AI——每篇都来自真实项目。">
-<meta name="keywords" content="胡运奇,文章,AI工作流,Agent,零代码,小程序,DSH,AI使用习惯,实战经验">
+<meta name="description" content="胡运奇的 6 篇实战文章：AI 工作流 vs Agent 的边界、零代码指挥 AI 做小程序、三年 AI 使用习惯、高手如何用 AI、如何克服 AI 幻觉——每篇都来自真实项目。">
+<meta name="keywords" content="胡运奇,文章,AI工作流,Agent,零代码,小程序,DSH,AI使用习惯,AI幻觉,幻觉克制,实战经验">
 <meta name="author" content="胡运奇">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="胡运奇 · 作品集">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="文章 · 胡运奇">
-<meta property="og:description" content="5 篇实战文章：AI 工作流 vs Agent、零代码做小程序、三年 AI 使用习惯、高手如何用 AI。每篇都来自真实项目。">
+<meta property="og:description" content="6 篇实战文章：AI 工作流 vs Agent、零代码做小程序、三年 AI 使用习惯、高手如何用 AI、如何克服 AI 幻觉。每篇都来自真实项目。">
 <meta property="og:image" content="assets/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="文章 · 胡运奇">
-<meta name="twitter:description" content="5 篇实战文章：AI 工作流 vs Agent、零代码做小程序、三年 AI 使用习惯、高手如何用 AI。">
+<meta name="twitter:description" content="6 篇实战文章：AI 工作流 vs Agent、零代码做小程序、三年 AI 使用习惯、高手如何用 AI、如何克服 AI 幻觉。">
 <meta name="twitter:image" content="assets/avatar.jpg">
 <meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218f">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"胡运奇的文章","description":"用 AI 做业务的实战文章","author":{"@type":"Person","name":"胡运奇"},"blogPost":[{"@type":"BlogPosting","headline":"工作流设计：成本从2h砍到20min","url":"article-1.html"},{"@type":"BlogPosting","headline":"利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？","url":"article-2.html"},{"@type":"BlogPosting","headline":"如何指挥AI开发程序经验分享","url":"article-3.html"},{"@type":"BlogPosting","headline":"用了三年 AI，我总结的 7 个方法","url":"article-4.html"},{"@type":"BlogPosting","headline":"高手如何用 AI：对于土豆姐访谈的思考","url":"article-5.html"}]}</script>
+<link rel="stylesheet" href="css/style.css?v=20261218g">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"胡运奇的文章","description":"用 AI 做业务的实战文章","author":{"@type":"Person","name":"胡运奇"},"blogPost":[{"@type":"BlogPosting","headline":"工作流设计：成本从2h砍到20min","url":"article-1.html"},{"@type":"BlogPosting","headline":"利用 AI 制作工作流，与让 AI 自主生成工作，到底有什么区别？","url":"article-2.html"},{"@type":"BlogPosting","headline":"如何指挥AI开发程序经验分享","url":"article-3.html"},{"@type":"BlogPosting","headline":"用了三年 AI，我总结的 7 个方法","url":"article-4.html"},{"@type":"BlogPosting","headline":"高手如何用 AI：对于土豆姐访谈的思考","url":"article-5.html"},{"@type":"BlogPosting","headline":"如何克服 AI 幻觉","url":"article-6.html"}]}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
   try {
@@ -180,6 +180,17 @@
             <a class="link mono" href="article-5.html" data-cursor="读完">阅读全文 <b>→</b></a>
           </div>
         </article>
+        <article class="detail" id="article-6" data-reveal>
+          <span class="mono detail__n">06</span>
+          <h3 class="display bi"><span class="en">Taming AI Hallucination</span><span class="cn">如何克服 AI 幻觉</span></h3>
+          <div class="detail__copy">
+            <p class="detail__line">不给 AI 猜的机会，把幻觉拦在交付之前。</p>
+            <p>被 AI 坑得最惨的一次，不是它写不出来，而是它写得特别顺：接口参数名是编的，示例和注释配齐，语气还特别笃定。用 AI 做工具开发一年多，我踩明白了：自然语言容错高，代码容错是零。</p>
+            <p>能查的绝不靠它记，改文件前先读文件，没跑过的别说完成，把查到的和猜的分开写——最后把这些规矩写成 Skill「AI 幻觉克制」。幻觉不会消失，但可以被流程接住。</p>
+            <ul class="chips"><li class="chip mono">AI 幻觉</li><li class="chip mono">工具开发</li><li class="chip mono">硬约束</li><li class="chip mono">验证</li><li class="chip mono">Skill</li></ul>
+            <a class="link mono" href="article-6.html" data-cursor="读完">阅读全文 <b>→</b></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -240,6 +251,6 @@
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=20261218f"></script>
+<script type="module" src="js/main.js?v=20261218g"></script>
 </body>
 </html>

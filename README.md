@@ -473,3 +473,12 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 
 - article-3.html：meta/og/twitter/JSON-LD 描述去掉「零基础」；phero__sub 改为「「智汇集」社区水机小程序复盘：如何靠「指挥 AI」从需求走到上线，附 DSH Harness 实操方法。」；正文两处「零基础」改为自然表述（「对当时的我来说…」「而且这几件事，确实很难靠自己糊弄过去」）。
 - articles.html CTA 描述改为「书写是思考讲清的过程」；版本 20261218f。
+
+## 2026-12-18（五）新增文章《如何克服 AI 幻觉》与 Skill「AI 幻觉克制」
+
+- 新增 article-6.html：文章《如何克服 AI 幻觉》（英文标题 Taming AI Hallucination），第一人称实战风格，五节：接话机制 / 高发场景 / 五条做法 / 写成 Skill / 幻觉拦不住但能被接住。上一篇指向 article-5。
+- articles.html：新增 id="article-6" 卡片（06），meta/og/twitter 改为 6 篇，JSON-LD blogPost 增加第 6 条；index.html My Articles 文案改 6 篇。
+- skills.html：新增 id="ai-hallucination-guard" 卡片（03，AI 幻觉克制），标题 Two Skills → Three Skills，meta/JSON-LD 增加第 3 项，仓库链接 https://github.com/hudashuai36493729/ai-hallucination-guard。
+- 文章页标签 0N / 05 全部改 0N / 06，article-5 补 NEXT → article-6。
+- 全站资源版本号 20261218f → 20261218g；字体子集按新页面字符重跑（1328 unique chars，175512 bytes）。
+- GitHub 新仓库 hudashuai36493729/ai-hallucination-guard（公开）：README.md + ai-hallucination-guard/SKILL.md（name: ai-hallucination-guard，六条硬约束 H1–H6 + 五步流程 + 输出模板 + 中英文提示词 + 高发场景表 + 正反例）。
