@@ -482,3 +482,10 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 文章页标签 0N / 05 全部改 0N / 06，article-5 补 NEXT → article-6。
 - 全站资源版本号 20261218f → 20261218g；字体子集按新页面字符重跑（1328 unique chars，175512 bytes）。
 - GitHub 新仓库 hudashuai36493729/ai-hallucination-guard（公开）：README.md + ai-hallucination-guard/SKILL.md（name: ai-hallucination-guard，六条硬约束 H1–H6 + 五步流程 + 输出模板 + 中英文提示词 + 高发场景表 + 正反例）。
+
+## 2026-12-18 手机端适配（390 为主，360–430 兼容）
+
+- 全站 13 页在 360/390/430 宽下审计：无页面级横向滚动（scrollWidth == innerWidth），无 JS 报错；截图存 .notes/mobile_full / mobile_crops。
+- 修复：contact 表单「发送」按钮窄屏被挤成竖排（.btn 加 white-space:nowrap；≤760px .form__foot 换行排版）；导航链接点按高度 22→30px（.nav__links a padding:10px 6px）；详情链接 / 查看网页版 点按区加大；.phero 移动端 padding-top 130px 防两行导航遮挡；components.html 顶部栏 / 页脚链接点按区加大 + 移动端小标题字号收敛。
+- 保留模板设计：首页个人信条 5 卡在 ≤1100px 为横向滑动（scroll-snap）。
+- 版本号 20261218g → 20261218h。
