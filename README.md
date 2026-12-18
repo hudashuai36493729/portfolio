@@ -505,3 +505,10 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 新增公开仓库 project-constraint-skill（展示名「项目约束skill」）：在项目开工前为 AI 建立约束规则、创建可验证的成功条件；含完整流程、模板与中英文提示词。
 - skills.html 新增第 4 张卡片（04 / `#project-constraint-skill`），链接到新仓库；标题 Three Skills → Four Skills；meta/og/twitter/JSON-LD 同步 4 个 Skill；全站资源版本号 20261218j → 20261218k。
 - 字体子集按新页面字符重跑（1355 unique chars，179256 bytes）。
+
+## 2026-12-18（十六）新增 Skill：需求追问 skill
+
+- 新增公开仓库 requirements-grill-skill（展示名「需求追问 skill」）：开工前逐个追问真正影响方案的决策，收敛成《需求确认卡》，只有用户明确确认才开始动手；含硬约束 G1–G8、8 步流程、跳过/中止分支。
+- skills.html 新增第 5 张卡片（05 / `#requirements-grill-skill`，链接到新仓库）；标题 Four Skills → Five Skills；meta/og/twitter/JSON-LD 同步 5 个 Skill；全站资源版本号 20261218k → 20261218l。
+- 字体子集按新页面字符重跑（1359 unique chars，179872 bytes）。
+- 本地验证：1440/1024/390/360/430 五视口均 5 卡、无横向溢出、第 5 张无文字裁切、0 页面/控制台/HTTP 错误；字体覆盖无缺字（12 个源字体本身没有的符号依赖 fallback，属历史既有）。
