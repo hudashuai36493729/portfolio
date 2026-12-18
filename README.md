@@ -21,7 +21,7 @@ npx serve .
 | index.html | 首页：hero 姓名 + 信条 + 5 个项目入口 + 坐标 + CTA |
 | about.html | 关于我：经历 + 个人信条 + 为什么是我 |
 | works.html | 作品：5 个项目 + 我的 Skill + 我的文章（详情卡 + FAQ） |
-| articles.html | 文章：5 篇实战文章摘要 |
+| articles.html | 文章：8 篇实战文章摘要 |
 | contact.html | 联系：电话 / GitHub 大链接 + 表单占位 + 三步流程 |
 
 ## 目录结构
@@ -489,3 +489,8 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 修复：contact 表单「发送」按钮窄屏被挤成竖排（.btn 加 white-space:nowrap；≤760px .form__foot 换行排版）；导航链接点按高度 22→30px（.nav__links a padding:10px 6px）；详情链接 / 查看网页版 点按区加大；.phero 移动端 padding-top 130px 防两行导航遮挡；components.html 顶部栏 / 页脚链接点按区加大 + 移动端小标题字号收敛。
 - 保留模板设计：首页个人信条 5 卡在 ≤1100px 为横向滑动（scroll-snap）。
 - 版本号 20261218g → 20261218h。
+
+## 2026-12-18（十四）新增文章《多Agent协同与工具接入》
+
+- article-7.html《AI长期开发中如何避免混乱累积》与 article-8.html《多Agent协同与工具接入》并存（第 7、8 篇）；article-7 NEXT 指向 article-8，article-8 为末篇。
+- articles.html 新增第 8 张卡片（08），meta/og/twitter 改为 8 篇，JSON-LD 增加第 8 条；index.html My Articles 文案改 8 篇；全站文章标签 /08；版本 20261218j；字体子集重跑。

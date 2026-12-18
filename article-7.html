@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>多Agent协同与工具接入 · 胡运奇</title>
-<meta name="description" content="多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。">
-<meta name="keywords" content="胡运奇,文章,多Agent协同与工具接入,多Agent协同,工具接入,MCP,Skill,插件,预设,DSH">
+<title>AI长期开发中如何避免混乱累积 · 胡运奇</title>
+<meta name="description" content="用 AI 长期做开发，代码为什么越攒越乱：补丁叠补丁、坏写法被当成范例、没人认长期账。写了我自己的做法：先想清边界再动手、改得对不止是能跑、定期回头收拾。">
+<meta name="keywords" content="胡运奇,文章,AI长期开发,代码质量,混乱累积,长期维护,工程习惯">
 <meta name="author" content="胡运奇">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="胡运奇 · 作品集">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="多Agent协同与工具接入 · 胡运奇">
-<meta property="og:description" content="多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。">
+<meta property="og:title" content="AI长期开发中如何避免混乱累积 · 胡运奇">
+<meta property="og:description" content="用 AI 长期做开发，代码为什么越攒越乱：补丁叠补丁、坏写法被当成范例、没人认长期账。写了我自己的做法：先想清边界再动手、改得对不止是能跑、定期回头收拾。">
 <meta property="og:image" content="assets/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="多Agent协同与工具接入 · 胡运奇">
-<meta name="twitter:description" content="多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。">
+<meta name="twitter:title" content="AI长期开发中如何避免混乱累积 · 胡运奇">
+<meta name="twitter:description" content="用 AI 长期做开发，代码为什么越攒越乱：补丁叠补丁、坏写法被当成范例、没人认长期账。写了我自己的做法：先想清边界再动手、改得对不止是能跑、定期回头收拾。">
 <meta name="twitter:image" content="assets/avatar.jpg">
 <meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218i">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多Agent协同与工具接入","description":"多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。","url":"article-7.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261218j">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI长期开发中如何避免混乱累积","description":"用 AI 长期做开发，代码为什么越攒越乱：补丁叠补丁、坏写法被当成范例、没人认长期账。写了我自己的做法：先想清边界再动手、改得对不止是能跑、定期回头收拾。","url":"article-7.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
   try {
@@ -99,42 +99,39 @@
 <main>
   <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
     <div class="wrap">
-      <span class="tag mono">( 文章 · 07 / 07 )</span>
-      <h1 class="display bi"><span class="en">Multi-Agent &amp; Tooling</span><span class="cn">多Agent协同与工具接入</span></h1>
-      <p class="phero__sub">多叫几个 AI 不叫协同；把工具、规矩和角色配到位，才算。</p>
+      <span class="tag mono">( 文章 · 07 / 08 )</span>
+      <h1 class="display bi"><span class="en">Stopping the Mess from Piling Up</span><span class="cn">AI长期开发中如何避免混乱累积</span></h1>
+      <p class="phero__sub">用 AI 写得快不难，难的是半年后它还能改。</p>
     </div>
   </section>
 
   <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
     <div class="wrap">
       <article class="article__body">
-<p>前段时间接了个又长又杂的活：翻文档、改两个模块、写总结、再发上线。我照旧全丢给一个对话，结果聊到后半程，它把前面定好的两个细节忘了，改了 A 又碰坏 B，我只能从头把要求再说一遍。</p>
-<p>后来我换了个做法：自己当调度，把活拆开交给几个子 Agent。一个去翻文档，一个去改代码，一个去写总结，各自跑完回来汇报。第一次跑通的时候我挺得意，以为多 Agent 就是“多叫几个 AI 一起干”。用了些日子才发现，事情没这么简单。</p>
-<h2>一、多 Agent 不是多开几个窗口</h2>
-<p>我一开始的理解很朴素：多开几个窗口，不就是多 Agent 了？真用起来才知道不是。多开窗口，每个窗口还是得你自己盯着、自己传话、自己汇总；而子 Agent 是主 Agent 直接把一块活分出去，子 Agent 在自己的上下文里干完，只把结果和依据交回来。</p>
-<p>区别有三点。一是省上下文：翻文档翻出来的几十页废话不会灌进主对话，回来就一句结论。二是能并行：几个不相关的检查同时跑，不用排队。三是能分角色：同一个系统里，一个子 Agent 只负责查资料，另一个只负责审查代码，各干各的，不容易串味。</p>
-<p>代价也有。拆任务、写清背景、汇总结果，全都要花心思；子 Agent 看不到主对话的全部历史，你不把前因后果交代清楚，它就会按自己的理解跑偏；还有，任务本身不大时，拆来拆去的开销比活本身还大。我现在只在两种情况下用：任务能清楚地切成几块，或者确实需要并行跑。</p>
-<h2>二、几种协作方式，我按什么挑</h2>
-<p>用得最多的是子代理委派。主 Agent 判断哪块活适合交出去，就把任务、输入、边界写清楚，交给一个子 Agent，做完回报。它还能再往下委派，不过默认只让套一层，我也觉得没必要套太深——每多一层，信息就多丢一层。</p>
-<p>活一多，单靠聊天里的“口头汇报”就容易乱：哪块谁在干、干到哪了、还要等谁，全靠记。这时候我会开 Team 的共享任务板，把任务挂在板上，标好负责人、依赖和状态，子 Agent 认领、更新、完成，主 Agent 负责改派和收尾。它的好处是把分工写成了看得见的状态。但要说清楚：开了这个模式，只是多了任务板和协作规则，并不会自动帮你把活派出去——派不派、怎么派，还是人或者 Lead 决定。</p>
-<p>还有一种是用 workflow 写脚本编排。流程固定、一次要拉起很多个同类子任务的时候，比如批量审一批文件，把并发、阶段、汇总写进脚本，比一轮轮对话稳得多。只干一票的小事，我懒得写脚本。</p>
-<p>说白了，方式本身没有高下，就看这活能不能拆、子结果能不能合。不能拆的活，硬上多 Agent 只会更慢。</p>
-<h2>三、多 Agent 翻车，基本翻在这几个地方</h2>
-<p>我踩过的坑集中在这几处。第一，分工没写清，两个子 Agent 干重了，或者都以为对方会干。第二，几个子 Agent 同时改同一片文件，彼此覆盖——它们共用同一个工作目录，没有谁给谁自动隔离，写范围只能靠事先约好。第三，回报太含糊，“做完了”三个字一交，也不说跑了什么、结果如何。第四，主 Agent 不等子 Agent 回来就先给答复，或者拿半截结果就下结论。</p>
-<p>后来我给自己定了几条：派活时写清输入、输出、边界和验收方式；子 Agent 交结果必须带证据，跑了什么命令、看了哪个文件、结果是什么；主 Agent 必须等该等的队友完成后才能收尾。这些规矩不复杂，但不写，队越大越乱。</p>
-<h2>四、工具接入，不只是“接一个已经写好的软件”</h2>
-<p>说到“给 Agent 接工具”，很多人第一反应是接一个现成的程序或者接口。其实能影响 Agent 干活的，至少有这么几类，而且它们不是一回事。</p>
-<p>一类是真正的工具：已经写好的命令行程序、脚本、API，以及注册给模型调用的工具插件和 MCP 服务。对模型来说，它们有名字、有参数、有说明，能直接调用。现在很多服务都提供 MCP 接口，接进来以后在模型眼里就是一个个带名字和参数的工具，跟内置工具用起来没差别，好处是不用给每个服务重新写插件。我平时最常用的还是命令行——有它，几乎所有写好的程序都能被 Agent 用起来。</p>
-<p>另一类是规则文件和 Skill。AGENTS.md、CLAUDE.md 这类放在项目里的规则文件，写的是代码规范、目录约定、哪些文件不能碰、交付前必须跑哪些检查。它不是工具，不增加能力，但决定 Agent 会不会用错方式干活。不过规则文件我一直不敢写太多，之前聊土豆姐那篇的时候提过一句：别老往 AGENTS.md 里塞规则，能写成检查的就写成检查。规则多了模型记不住，还会和执行结果打架。我现在的规则文件只留三类：目录怎么分、哪些文件别动、做完必须跑什么。Skill 也一样，是一份写给 Agent 看的操作手册：这类任务按什么步骤做、容易错在哪、怎么自检。它按需加载进上下文，也不是能调用的函数。</p>
-<p>还有插件。一个插件包可以把工具、Skill、预设、界面打包成一个整体，安装之后成套生效。它解决的是“装什么”，不是“能干什么”。</p>
-<p>我的体会是：工具决定 Agent 能做什么，规则和 Skill 决定它该怎么做、别做什么。只接工具不配规则，它会用得很野，什么都敢改；只写规则不给工具，它寸步难行。三样配齐，才算真正接好了。</p>
-<h2>五、子 Agent 怎么拿到它需要的工具</h2>
-<p>每个 Agent 能用哪些工具，不是聊天里说了算，而是它创建时用的预设决定的。没给子 Agent 单独配预设时，它沿用的就是主 Agent 那一套工具——主 Agent 有文件读写、能执行命令，子 Agent 也一样。</p>
-<p>要精确控制，就给角色建专用预设，只挂它要用的工具，再把委托工具指到这个预设上。比如我有个专门做审查的预设，只给只读文件工具和一个跑测试的命令行，不给写文件的权限，它想改也改不了，只能告诉我哪里不对；查资料的只用搜索和网页工具；写文档的只给文件读写。工具边界就是职责边界：给的越少，越不容易误操作，它的上下文也没那么容易被一堆无关的工具说明占满。</p>
-<p>有两个细节要留意。独立预设不会自动继承主 Agent 的工具，基础能力得显式列进去，否则子 Agent 连文件都读不了；另外改预设只对之后新建的 Agent 生效，已经在跑的 Agent 留的还是它创建时的版本。</p>
-<h2>六、最后</h2>
-<p>多 Agent 协同和工具接入，说到底是同一件事的两面：把大活拆成几块能各管各的小活，再给每块活配好它能用的东西和必须守的规矩。</p>
-<p>我现在判断一套协作有没有用，就看两条：子 Agent 手里的工具，够不够它把这块活干完；它交回来的结果，我能不能验证。两条都占，多 Agent 才是帮手；占不上，只是多开了几个会说话的窗口。</p>
+<p>前阵子改自己一个用 AI 写了很久的小工具，打开代码那一刻，我有点不想碰它。一小段功能外面裹了好几层判断，同一个数据在两个地方各存了一份，还有一个叫 utils 的文件，里面什么都有。每处都还能跑，合在一起像一间塞满东西的屋子，想找个插座得先搬开三样东西。</p>
+<p>但这些不是它一开始就有的。头几天写出来的时候，结构其实挺干净。乱，是一点点攒起来的，而且每一次攒的时候，你都有很充分的理由。</p>
+<h2>一、乱不是一下子烂掉的，是每次「先跑起来」攒出来的</h2>
+<p>AI 写代码有个很实在的特点：它只对你给它的那一段负责。你让它修个 bug，它就找最短的路让那个 bug 消失，在原来那行外面多加一个判断，或者干脆把那个函数复制一份改两行。它不会停下来问你：这个判断以后还会不会用到别的地方？现在这个类是不是已经太胖了？它只盯着眼前这一关。</p>
+<p>而这很符合我们的期待。你想快点看到东西动起来，谁会为多出来的一个条件分支喊停。测试过了，页面能点，那就发。问题在于，它每次都会选这条路，因为这是当下阻力最小的路。几天以后新需求来了，它还是走这条路。每个补丁单独看都合理，叠在一起就成了一本谁也读不下去的账。</p>
+<p>更麻烦的是，它不会心疼这个仓库。你让它在一块已经很乱的地方加功能，它照样能加得又快又像模像样。能跑，不等于还能改。</p>
+<h2>二、真正把它放大的，是它照着仓库写</h2>
+<p>我后来想明白一件事：AI 不是在真空里写代码，它读的是你项目里已有的东西。你仓库里怎么写的，它就觉得这个项目就该这么写。有一次我图省事，让它在一个旧页面里塞了一段临时代码，当时想着回头再挪。后来另一个功能要用类似的逻辑，它直接把那段抄了过去，连带那个临时绕过的写法一起。等我发现时，同样的东西已经在三个地方生根了。</p>
+<p>坏做法一旦留在代码里，就不再是一个 bug，而变成了一个范例。AI 最擅长的是模仿，它看到哪段代码多，哪段就是它心里的标准答案。错误就这样从一个地方扩散到十处，这大概才是混乱累积最要紧的一步。</p>
+<h2>三、得有人先想清楚，再让它动手</h2>
+<p>所以我现在的顺序反过来了。以前是边做边想，先让 AI 搭起来，结构回头再说。现在动手之前，我会先花一会儿想清楚：这个功能归哪一块管？数据长什么样？谁能调谁？不用画多漂亮的图，把几个文件之间的关系写下来就行。AI 拿到这个再写，写出来的东西至少不会各自为政。</p>
+<p>有些判断我不太交给它。一个功能该放在哪个文件里，数据要不要拆成两张表，错误该在哪儿处理，这些看着琐碎，但它们定了后面整个东西往哪儿长。这些我自己拍板，拍完再让它去填。</p>
+<p>这些想清楚的东西，我会写进仓库里的一份说明，让它每次开始干活能先看到。不是为了管它，是省得每次重新说一遍，也省得它靠猜。</p>
+<h2>四、让它改得对，别只让它改得能跑</h2>
+<p>现在看它交回来的东西，我不只看结果对不对，还看它写在了哪儿。一个 bug 修好了，如果是在三层外面又加了一层判断，我宁愿让它回去找根因。以前的我觉得能跑就行，后来发现不对：它在偷懒的地方，下次还会偷懒。当下省的那点时间，都变成了后面那个人要还的债。</p>
+<p>还有两个习惯是后来逼出来的。一是改之前先读，先看现有的代码里有没有能干这事的东西，不许一上来就新建文件。二是每次完事我会扫一眼它碰过的地方：有没有跟旁边越来越不像，有没有把一个东西又写了一遍。这些看一眼花不了多少时间，但能拦住很多沉淀。</p>
+<h2>五、收拾这件事，不能等它自己变好</h2>
+<p>AI 不会主动收拾屋子。它只会按你给的任务干活，没人让它整理，那些长得像的函数、死掉的分支、临时绕过的地方，就不会自己消失。</p>
+<p>所以我给自己定了个规矩，隔一阵回头收一次。不一定要大动，功能做完顺手把附近理一理也行：两个长一样的合并掉，不再用的路径删掉，当时绕过的地方改回去。这个动作很不起眼，但它是唯一能把账还上的一步。</p>
+<p>另外我开始留一句「为什么」。有的地方当时为什么这么定，我当时是怎么想的，写下来。不然三个月后连我自己都分不清那是一个设计，还是一个 bug，AI 更分不清。它会老老实实照着那个 bug 继续写。</p>
+<h2>六、账总得有人认</h2>
+<p>写着写着我想，这其实不是 AI 的毛病。AI 很忠实地把你要求它做的每一件事完成了，只是它不看三年以后。混乱是谁弄出来的？是每一个说「先这样」的时刻，和没有人认的那笔账。</p>
+<p>谁决定用 AI 写，谁就得认它的长期账。它把速度提上去了，这快出来的时间拿去干什么，是自己的事。可以拿去堆一个没人敢动的仓库，也可以拿去换一个还能接着改的东西。</p>
+<p>我现在还是会经常说「先这样」。区别是说完之后会补一句：这个是临时的，记下来，回头处理；还是从今天起就这样，那得一起想好它该怎么长。AI 会把每一个「先这样」都变成「以后就这样」。不想让它越攒越乱，总得有人在那一刻多问自己一遍。</p>
       </article>
       <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
     </div>
@@ -144,7 +141,7 @@
     <div class="wrap">
       <div class="article-nav__grid">
         <a class="article-nav__item" href="article-6.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>如何克服 AI 幻觉</b></a>
-        <a class="article-nav__item article-nav__item--next" href="article-7.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>AI长期开发中如何避免混乱累积</b></a>
+        <a class="article-nav__item article-nav__item--next" href="article-8.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>多Agent协同与工具接入</b></a>
       </div>
     </div>
   </section>
@@ -181,6 +178,6 @@
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=20261218i"></script>
+<script type="module" src="js/main.js?v=20261218j"></script>
 </body>
 </html>
