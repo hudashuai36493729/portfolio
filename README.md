@@ -518,3 +518,9 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - skills.html 的 phero 英文大标题由「Five Skills, That Know Me」改为「Review & Asset & Skill」（复盘→Review、资产→Asset，skill 保留；显示时 CSS 自动大写）。中文副标「把复盘变为资产沉淀」不变。
 - 全站资源版本号 20261218l → 20261218m（15 个 HTML、30 处）；字体子集重跑（1359 unique chars，179872 bytes）。
 - 本地验证：1440/1920/2560/1024/768/430/390/360 八视口标题均为单行、英文标题不折行不溢出、5 张卡片正常、0 页面/控制台/HTTP 错误；截图 预览截图/title_desk_top.png、title_mob_top.png 等。
+
+## 2026-12-18（十八）skills 英文标题改为 Review & Skill
+
+- skills.html 的 phero 英文大标题由「Review & Asset & Skill」改为「Review & Skill」（复盘→Review、skill 保留，去掉 Asset；显示时 CSS 自动大写）。中文副标「把复盘变为资产沉淀」不变。
+- 全站资源版本号 20261218m → 20261218n（15 个 HTML、30 处）；字体子集重跑（1359 unique chars，179872 bytes）。
+- 本地验证：1440/1920/2560/1024/768/430/390/360 八视口标题均为单行、英文标题不折行不溢出、5 张卡片正常、0 页面/控制台/HTTP 错误；截图 预览截图/title_n_desk_top.png、title_n_mob_top.png 等。
