@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多Agent协同与工具接入 · 胡运奇</title>
+<meta name="description" content="多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。">
+<meta name="keywords" content="胡运奇,文章,多Agent协同与工具接入,多Agent协同,工具接入,MCP,Skill,插件,预设,DSH">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="多Agent协同与工具接入 · 胡运奇">
+<meta property="og:description" content="多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="多Agent协同与工具接入 · 胡运奇">
+<meta name="twitter:description" content="多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261218i">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多Agent协同与工具接入","description":"多 Agent 协同怎么分工、什么时候值得用，以及工具接入不只是接软件：规则文件、Skill、插件、预设，各管什么。","url":"article-7.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">我的作品</a>
+    <a href="skills.html">我的 Skill</a>
+    <a href="articles.html" aria-current="page">我的文章</a>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <span class="tag mono">( 文章 · 07 / 07 )</span>
+      <h1 class="display bi"><span class="en">Multi-Agent &amp; Tooling</span><span class="cn">多Agent协同与工具接入</span></h1>
+      <p class="phero__sub">多叫几个 AI 不叫协同；把工具、规矩和角色配到位，才算。</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<p>前段时间接了个又长又杂的活：翻文档、改两个模块、写总结、再发上线。我照旧全丢给一个对话，结果聊到后半程，它把前面定好的两个细节忘了，改了 A 又碰坏 B，我只能从头把要求再说一遍。</p>
+<p>后来我换了个做法：自己当调度，把活拆开交给几个子 Agent。一个去翻文档，一个去改代码，一个去写总结，各自跑完回来汇报。第一次跑通的时候我挺得意，以为多 Agent 就是“多叫几个 AI 一起干”。用了些日子才发现，事情没这么简单。</p>
+<h2>一、多 Agent 不是多开几个窗口</h2>
+<p>我一开始的理解很朴素：多开几个窗口，不就是多 Agent 了？真用起来才知道不是。多开窗口，每个窗口还是得你自己盯着、自己传话、自己汇总；而子 Agent 是主 Agent 直接把一块活分出去，子 Agent 在自己的上下文里干完，只把结果和依据交回来。</p>
+<p>区别有三点。一是省上下文：翻文档翻出来的几十页废话不会灌进主对话，回来就一句结论。二是能并行：几个不相关的检查同时跑，不用排队。三是能分角色：同一个系统里，一个子 Agent 只负责查资料，另一个只负责审查代码，各干各的，不容易串味。</p>
+<p>代价也有。拆任务、写清背景、汇总结果，全都要花心思；子 Agent 看不到主对话的全部历史，你不把前因后果交代清楚，它就会按自己的理解跑偏；还有，任务本身不大时，拆来拆去的开销比活本身还大。我现在只在两种情况下用：任务能清楚地切成几块，或者确实需要并行跑。</p>
+<h2>二、几种协作方式，我按什么挑</h2>
+<p>用得最多的是子代理委派。主 Agent 判断哪块活适合交出去，就把任务、输入、边界写清楚，交给一个子 Agent，做完回报。它还能再往下委派，不过默认只让套一层，我也觉得没必要套太深——每多一层，信息就多丢一层。</p>
+<p>活一多，单靠聊天里的“口头汇报”就容易乱：哪块谁在干、干到哪了、还要等谁，全靠记。这时候我会开 Team 的共享任务板，把任务挂在板上，标好负责人、依赖和状态，子 Agent 认领、更新、完成，主 Agent 负责改派和收尾。它的好处是把分工写成了看得见的状态。但要说清楚：开了这个模式，只是多了任务板和协作规则，并不会自动帮你把活派出去——派不派、怎么派，还是人或者 Lead 决定。</p>
+<p>还有一种是用 workflow 写脚本编排。流程固定、一次要拉起很多个同类子任务的时候，比如批量审一批文件，把并发、阶段、汇总写进脚本，比一轮轮对话稳得多。只干一票的小事，我懒得写脚本。</p>
+<p>说白了，方式本身没有高下，就看这活能不能拆、子结果能不能合。不能拆的活，硬上多 Agent 只会更慢。</p>
+<h2>三、多 Agent 翻车，基本翻在这几个地方</h2>
+<p>我踩过的坑集中在这几处。第一，分工没写清，两个子 Agent 干重了，或者都以为对方会干。第二，几个子 Agent 同时改同一片文件，彼此覆盖——它们共用同一个工作目录，没有谁给谁自动隔离，写范围只能靠事先约好。第三，回报太含糊，“做完了”三个字一交，也不说跑了什么、结果如何。第四，主 Agent 不等子 Agent 回来就先给答复，或者拿半截结果就下结论。</p>
+<p>后来我给自己定了几条：派活时写清输入、输出、边界和验收方式；子 Agent 交结果必须带证据，跑了什么命令、看了哪个文件、结果是什么；主 Agent 必须等该等的队友完成后才能收尾。这些规矩不复杂，但不写，队越大越乱。</p>
+<h2>四、工具接入，不只是“接一个已经写好的软件”</h2>
+<p>说到“给 Agent 接工具”，很多人第一反应是接一个现成的程序或者接口。其实能影响 Agent 干活的，至少有这么几类，而且它们不是一回事。</p>
+<p>一类是真正的工具：已经写好的命令行程序、脚本、API，以及注册给模型调用的工具插件和 MCP 服务。对模型来说，它们有名字、有参数、有说明，能直接调用。现在很多服务都提供 MCP 接口，接进来以后在模型眼里就是一个个带名字和参数的工具，跟内置工具用起来没差别，好处是不用给每个服务重新写插件。我平时最常用的还是命令行——有它，几乎所有写好的程序都能被 Agent 用起来。</p>
+<p>另一类是规则文件和 Skill。AGENTS.md、CLAUDE.md 这类放在项目里的规则文件，写的是代码规范、目录约定、哪些文件不能碰、交付前必须跑哪些检查。它不是工具，不增加能力，但决定 Agent 会不会用错方式干活。不过规则文件我一直不敢写太多，之前聊土豆姐那篇的时候提过一句：别老往 AGENTS.md 里塞规则，能写成检查的就写成检查。规则多了模型记不住，还会和执行结果打架。我现在的规则文件只留三类：目录怎么分、哪些文件别动、做完必须跑什么。Skill 也一样，是一份写给 Agent 看的操作手册：这类任务按什么步骤做、容易错在哪、怎么自检。它按需加载进上下文，也不是能调用的函数。</p>
+<p>还有插件。一个插件包可以把工具、Skill、预设、界面打包成一个整体，安装之后成套生效。它解决的是“装什么”，不是“能干什么”。</p>
+<p>我的体会是：工具决定 Agent 能做什么，规则和 Skill 决定它该怎么做、别做什么。只接工具不配规则，它会用得很野，什么都敢改；只写规则不给工具，它寸步难行。三样配齐，才算真正接好了。</p>
+<h2>五、子 Agent 怎么拿到它需要的工具</h2>
+<p>每个 Agent 能用哪些工具，不是聊天里说了算，而是它创建时用的预设决定的。没给子 Agent 单独配预设时，它沿用的就是主 Agent 那一套工具——主 Agent 有文件读写、能执行命令，子 Agent 也一样。</p>
+<p>要精确控制，就给角色建专用预设，只挂它要用的工具，再把委托工具指到这个预设上。比如我有个专门做审查的预设，只给只读文件工具和一个跑测试的命令行，不给写文件的权限，它想改也改不了，只能告诉我哪里不对；查资料的只用搜索和网页工具；写文档的只给文件读写。工具边界就是职责边界：给的越少，越不容易误操作，它的上下文也没那么容易被一堆无关的工具说明占满。</p>
+<p>有两个细节要留意。独立预设不会自动继承主 Agent 的工具，基础能力得显式列进去，否则子 Agent 连文件都读不了；另外改预设只对之后新建的 Agent 生效，已经在跑的 Agent 留的还是它创建时的版本。</p>
+<h2>六、最后</h2>
+<p>多 Agent 协同和工具接入，说到底是同一件事的两面：把大活拆成几块能各管各的小活，再给每块活配好它能用的东西和必须守的规矩。</p>
+<p>我现在判断一套协作有没有用，就看两条：子 Agent 手里的工具，够不够它把这块活干完；它交回来的结果，我能不能验证。两条都占，多 Agent 才是帮手；占不上，只是多开了几个会说话的窗口。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-6.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>如何克服 AI 幻觉</b></a>
+        <a class="article-nav__item article-nav__item--next" href="article-7.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>AI长期开发中如何避免混乱累积</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="tel:15537409718">155 3740 9718</a><br><a href="mailto:364993729@qq.com">364993729@qq.com</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">关于我</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261218i"></script>
+</body>
+</html>
