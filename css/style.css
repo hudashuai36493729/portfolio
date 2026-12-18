@@ -2155,3 +2155,7 @@ margin:30px 0 10px}
 
 /* 作品页：去掉 phero 后，让出固定导航高度 */
 .works-main{padding-top:clamp(120px, 15vh, 156px)}
+
+/* ---------- 2026-12-18 跑马灯中英混排：基线对齐 ---------- */
+.marquee__track{align-items:baseline}
+.marquee__track svg{align-self:center}

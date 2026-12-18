@@ -434,3 +434,14 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-17（十一）作品页 CTA 文案（m08520）
 
 - works.html #connect：en 改 Need a <span class="accent">Job Offer</span>、cn 改「我需要一份工作机会」；说明文字改「交付只是开始，优化和负责没有终点。」；截图 预览截图/cta_works_1217d.png。
+
+## 2026-12-18（九）skills 页九项修改（m08570）
+
+- phero：cn 标题改「把复盘变为资产沉淀」；sub 改「把复盘沉淀成资产，所有开发代码归档可回溯、可优化。」（英文大标题保持 Two Skills, That Know Me）。
+- marquee：中文 span 6 处「好方法，沉淀成」→「技能变资产」；style.css 追加 `.marquee__track{align-items:baseline}` + `.marquee__track svg{align-self:center}`，修复中英墨迹垂直错位（全站各页跑马灯生效；实测 skills/works/contact/articles 墨迹中心对齐到 1–2px）。
+- pitch：删 lede；cols 两段 → 只保留一段「每一次的开发过程中，坚持复盘 skill 和归档代码库，保证skill转化为下一次的开发资产，确保后期代码库干净整洁且易优化.」
+- services：删 header.head（原 Two Skills, One by One / 两个 Skill · 逐个看）。
+- skill-maker：detail__line →「每次复盘沉淀成可复用的skill」。
+- teacher-explainer：cn →「开发后理清结构可检查」；line →「开发结束，顺手总结开发结构」；正文 →「每次开发后自动附一段结构讲解:把开发过程总结一遍，拆步骤，生成讲解文档.做项目，理清开发结构」。
+- meta/og/twitter/JSON-LD 描述同步；全部 html 版本号 20261217a → 20261218a。
+- 截图 预览截图/sk1_phero.png、sk1_marquee.png、sk1_pitch.png、sk1_details1.png、sk1_teacher.png。
