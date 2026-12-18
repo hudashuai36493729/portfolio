@@ -494,3 +494,8 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 
 - article-7.html《AI长期开发中如何避免混乱累积》与 article-8.html《多Agent协同与工具接入》并存（第 7、8 篇）；article-7 NEXT 指向 article-8，article-8 为末篇。
 - articles.html 新增第 8 张卡片（08），meta/og/twitter 改为 8 篇，JSON-LD 增加第 8 条；index.html My Articles 文案改 8 篇；全站文章标签 /08；版本 20261218j；字体子集重跑。
+
+## 2026-12-18（二）文章 08 文案修订
+
+- articles.html 卡片：detail__line 改为「多Agent协同中的工具、规则和角色作用」；首段改为「又长又杂的活丢给一个对话时，聊到后半程AI把前面定好的细节忘了。我学着把活拆给几个子 Agent：一个翻文档，一个改代码，一个写总结，各自跑完回来汇报。」；第二段去掉开头「用下来才明白，」。
+- article-8.html 页头 phero__sub 同步为「多Agent协同中的工具、规则和角色作用」。
