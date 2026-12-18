@@ -451,3 +451,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 - 删除 process 整段（From Review to Skill / 四步走）与 FAQ 第 1 条（What Is a Skill?）；FAQ 第 2 条中文标题改「为什么坚持沉淀 Skill？」、描述改为「在开发过程中把复盘写成 skill，同样的话只讲一遍,方便看到开发逻辑和结构，给控制AI开发逻辑和后期代码库的优化打好基础。」；FAQ 第 3 条描述改为「Skill是在开发任务里运行、优化并总结下来的，是需要跟着开发一起不断更新的。」
 - CTA：tag 改「( 看完 Skill )」，英文大标题改 Need a Job Offer，中文改「我需要一份工作机会」，描述改「经验和Skill在AI时代都变成可沉淀的资产」。
 - teacher-explainer 正文末尾加句号。全站资源版本号 20261218a → 20261218b。
+
+## 2026-12-18（五）文章页与 skills 页第二轮删改
+
+- articles.html：phero 中文改「在学习和开发中总结经验和文章」；pitch lede 改为「在开发和学习的过程中，我深刻认识到好记性不如烂笔头。通过把作业过程中的经验和学习中的知识总结成文章，我希望保持大脑思考，也能给其他开发者帮助。」；删除 pitch 的 .cols 两段；删除 services 的 header.head（全部文章 / Five Articles, One by One）。
+- skills.html：删除整个 pitch 段（每段开头「每一次的开发过程中，坚持复盘 skill…」那段）；右侧章节圆点自动少一项。
+- 全站资源版本号 20261218b → 20261218c。
