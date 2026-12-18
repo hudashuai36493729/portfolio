@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>如何指挥AI开发程序经验分享 · 胡运奇</title>
-<meta name="description" content="零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
+<meta name="description" content="用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
 <meta name="keywords" content="胡运奇,文章,如何指挥AI开发程序经验分享">
 <meta name="author" content="胡运奇">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -12,11 +12,11 @@
 <meta property="og:site_name" content="胡运奇 · 作品集">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="如何指挥AI开发程序经验分享 · 胡运奇">
-<meta property="og:description" content="零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
+<meta property="og:description" content="用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
 <meta property="og:image" content="assets/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="如何指挥AI开发程序经验分享 · 胡运奇">
-<meta name="twitter:description" content="零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
+<meta name="twitter:description" content="用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。">
 <meta name="twitter:image" content="assets/avatar.jpg">
 <meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何指挥AI开发程序经验分享","description":"零基础用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。","url":"article-3.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261218f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"如何指挥AI开发程序经验分享","description":"用 AI 做微信小程序「智汇集」的全过程复盘：需求拆解、AI 生成、真实测试、支付对接、上线维护，以及 DSH Harness 实操方法。","url":"article-3.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
   try {
@@ -101,7 +101,7 @@
     <div class="wrap">
       <span class="tag mono">( 文章 · 03 / 05 )</span>
       <h1 class="display bi"><span class="en">Zero-Code: Directing AI</span><span class="cn">如何指挥AI开发程序经验分享</span></h1>
-      <p class="phero__sub">「智汇集」社区水机小程序复盘：一个零基础的人，如何靠「指挥 AI」从需求走到上线，附 DSH Harness 实操方法。</p>
+      <p class="phero__sub">「智汇集」社区水机小程序复盘：如何靠「指挥 AI」从需求走到上线，附 DSH Harness 实操方法。</p>
     </div>
   </section>
 
@@ -119,7 +119,7 @@
 <p>• 一个便宜的 AI 对话+Coder助手——DeepSeek V2.5（当时还是V2.5已经能写代码，虽然能力不是最强的，但当时它的 API 价格几乎是 Claude/GPT 的几十分之一，被称为"价格屠夫"。而且作为国产模型，也更容易理解我输出的自然语言。）；</p>
 <p>• 一个官方免费的微信开发者工具（预览、调试、上线都要靠它）；</p>
 <p>• 微信自带的「云开发」（点几下就能建好存数据的地方，不用自己搭服务器）。</p>
-<p>对一个零基础的人来说，这已经是能想到的最友好的起点了。</p>
+<p>对当时的我来说，这已经是能想到的最友好的起点了。</p>
 <p>当然，先坦白一句：我并不是全程一个人硬扛下来的。有几个纯技术门槛，是那位学长帮我过的——这个我会在后面专门讲清楚。</p>
 <h2>二、最关键的一步，其实是心态转变</h2>
 <p>很多人卡在「不会写代码」，但后来我发现，用 AI 做软件，真正需要的能力不是写代码，而是另外两件人人都能做的事：把需求说清楚，和判断结果对不对。</p>
@@ -152,7 +152,7 @@
 <p>2. 拿真钱做最小测试——我自己先充 1 块钱，看钱能不能正常到账、记录对不对。</p>
 <p>Google 在 《A dev's guide to production-ready AI agents》 里说，AI 写的代码更要重视测试、对账和安全。我一个新手，靠「自己充钱当小白鼠」这个笨办法，歪打正着地做到了它说的「测试」。</p>
 <h3>阶段 6：有几道「技术坎」，是学长扶我过去的</h3>
-<p>说了这么多「零代码」，我得诚实交代：全程不是我一个人搞定的。有几个纯技术门槛，是那位软件学院的学长帮我过的——而且这几件事，零基础的人确实很难靠自己糊弄过去：</p>
+<p>说了这么多「零代码」，我得诚实交代：全程不是我一个人搞定的。有几个纯技术门槛，是那位软件学院的学长帮我过的——而且这几件事，确实很难靠自己糊弄过去：</p>
 <p>1. 微信支付的商户号开通和密钥配置。 申请商户号、填密钥、配回调，还涉及「签名」「证书」这种看不见摸不着的东西。我自己照着 AI 的指引操作过，但错了好几次，最后是学长带着我一步步配对的。这是整个项目里最「技术」的一关。</p>
 <p>2. 读懂厂家机器管理的接口文档、把对接调通。 「把厂家的功能接进来」听着轻松，真要动手，得有人能看懂厂家给的接口文档——哪些字段是干什么的、返回的数据怎么用。这个我确实看不懂，是学长先帮我把对接理顺，再教我怎么「照着抄」。</p>
 <p>3. 上线前的那些「坑」。 域名备案、HTTPS、小程序类目和审核要求，这些零碎但必须过的东西，也是学长提醒我、帮我看的。</p>
@@ -226,6 +226,6 @@
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=20261218e"></script>
+<script type="module" src="js/main.js?v=20261218f"></script>
 </body>
 </html>

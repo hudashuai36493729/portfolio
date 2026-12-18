@@ -468,3 +468,8 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 ## 2026-12-18（五）文章 03 简介删「零基础」
 
 - articles.html：#article-3 的 detail__line 由「「智汇集」复盘：零基础从需求到上线的全过程。」改为「「智汇集」复盘：从需求到上线的全过程。」；版本 20261218e。
+
+## 2026-12-18（五）清除 article-3 全部「零基础」+ CTA 文案
+
+- article-3.html：meta/og/twitter/JSON-LD 描述去掉「零基础」；phero__sub 改为「「智汇集」社区水机小程序复盘：如何靠「指挥 AI」从需求走到上线，附 DSH Harness 实操方法。」；正文两处「零基础」改为自然表述（「对当时的我来说…」「而且这几件事，确实很难靠自己糊弄过去」）。
+- articles.html CTA 描述改为「书写是思考讲清的过程」；版本 20261218f。
