@@ -47,7 +47,7 @@ site/
 `noto-sans-sc-900-subset.woff2` 是只含站点用字的子集（约 110KB）。文案改动后重新生成：
 
 ```sh
-python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
+python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyftsubset
 ```
 
 ## 换文案要点
@@ -499,3 +499,9 @@ python ..\.notes\make-subset-font.py   # 收集 5 个页面字符并 pyftsubset
 
 - articles.html 卡片：detail__line 改为「多Agent协同中的工具、规则和角色作用」；首段改为「又长又杂的活丢给一个对话时，聊到后半程AI把前面定好的细节忘了。我学着把活拆给几个子 Agent：一个翻文档，一个改代码，一个写总结，各自跑完回来汇报。」；第二段去掉开头「用下来才明白，」。
 - article-8.html 页头 phero__sub 同步为「多Agent协同中的工具、规则和角色作用」。
+
+## 2026-12-18（十五）新增 Skill：项目约束skill
+
+- 新增公开仓库 project-constraint-skill（展示名「项目约束skill」）：在项目开工前为 AI 建立约束规则、创建可验证的成功条件；含完整流程、模板与中英文提示词。
+- skills.html 新增第 4 张卡片（04 / `#project-constraint-skill`），链接到新仓库；标题 Three Skills → Four Skills；meta/og/twitter/JSON-LD 同步 4 个 Skill；全站资源版本号 20261218j → 20261218k。
+- 字体子集按新页面字符重跑（1355 unique chars，179256 bytes）。
