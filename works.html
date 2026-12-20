@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261220c">
+<link rel="stylesheet" href="css/style.css?v=20261221d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"胡运奇的作品","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Easy CRM","description":"销售团队专用的轻量客户管理系统","url":"works.html#easy-crm"}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"B2B 获客雷达","description":"搜索、筛选、触达自动化的批量获客工具","url":"works.html#b2b-leadradar"}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Hooker","description":"抖音/小红书/快手/视频号自动获客：脚本采集 + AI 私信","url":"works.html#hooker"}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"B站播放量预测","description":"发视频前，先让 AI 给稿件打分","url":"works.html#bilibili-predictor"}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"营销工作流优化","description":"数据自动匹配流转，把成本从两小时砍到 20 分钟","url":"works.html#marketing-workflow"}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"直播弹幕智能采集回复系统","description":"看弹幕、识意图、匹配话术，接入 AI 生成可播报的回复","url":"works.html#live-danmu-ai"}}]}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
@@ -96,45 +96,25 @@
 
 <main class="works-main">
 
-  <!-- 首屏英雄页：页面标题 + 目录（作品 / Skill / 文章）+ 跑马灯（跑马灯贴首屏底部） -->
-  <section class="phero phero--works" id="top" data-rail="Top" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
-    <div class="wrap">
-      <div class="whero">
-        <div class="whero__head">
-          <span class="tag mono">( 02 — 我的作品 )</span>
-          <h1 class="display">All My Works</h1>
-          <p class="phero__sub">六个作品、五个 Skill、八篇文章，全部来自真实业务问题。</p>
-        </div>
-        <nav class="toc" aria-label="本页目录">
-          <div class="toc__col toc__col--works">
-            <a class="toc__head" href="#services" data-cursor="点击查看"><span class="tag mono">( 我的作品 )</span><span class="toc__n mono">06</span></a>
-            <ol class="toc__list">
-              <li><a href="#easy-crm" data-cursor="点击查看"><span class="toc__i mono">01</span><span class="toc__name"><span class="toc__en">Easy CRM</span><span class="toc__cn">客户关系管理系统</span></span><span class="toc__go-s mono" aria-hidden="true">↗</span></a></li>
-              <li><a href="#b2b-leadradar" data-cursor="点击查看"><span class="toc__i mono">02</span><span class="toc__name"><span class="toc__en">B2B Lead Radar</span><span class="toc__cn">B2B 获客雷达</span></span><span class="toc__go-s mono" aria-hidden="true">↗</span></a></li>
-              <li><a href="#hooker" data-cursor="点击查看"><span class="toc__i mono">03</span><span class="toc__name"><span class="toc__en">Hooker</span><span class="toc__cn">自动获客工具</span></span><span class="toc__go-s mono" aria-hidden="true">↗</span></a></li>
-              <li><a href="#bilibili-predictor" data-cursor="点击查看"><span class="toc__i mono">04</span><span class="toc__name"><span class="toc__en">Bilibili View Predictor</span><span class="toc__cn">B站播放量预测</span></span><span class="toc__go-s mono" aria-hidden="true">↗</span></a></li>
-              <li><a href="#marketing-workflow" data-cursor="点击查看"><span class="toc__i mono">05</span><span class="toc__name"><span class="toc__en">Marketing Workflow</span><span class="toc__cn">营销工作流优化</span></span><span class="toc__go-s mono" aria-hidden="true">↗</span></a></li>
-              <li><a href="#live-danmu-ai" data-cursor="点击查看"><span class="toc__i mono">06</span><span class="toc__name"><span class="toc__en">Live Danmu AI</span><span class="toc__cn">直播弹幕智能采集回复系统</span></span><span class="toc__go-s mono" aria-hidden="true">↗</span></a></li>
-            </ol>
-          </div>
-          <div class="toc__col toc__col--link">
-            <a class="toc__card" href="#skills" data-cursor="点击查看">
-              <span class="toc__card-top"><span class="tag mono">( 我的 Skill )</span><span class="toc__n mono">05</span></span>
-              <span class="toc__big display">Five Skills</span>
-              <span class="toc__desc">把复盘沉淀成可复用的方法</span>
-              <span class="toc__go mono">点击查看 <b>→</b></span>
-            </a>
-          </div>
-          <div class="toc__col toc__col--link">
-            <a class="toc__card" href="#articles" data-cursor="点击查看">
-              <span class="toc__card-top"><span class="tag mono">( 我的文章 )</span><span class="toc__n mono">08</span></span>
-              <span class="toc__big display">Eight Articles</span>
-              <span class="toc__desc">八篇实战文章，来自亲手做过的项目</span>
-              <span class="toc__go mono">点击查看 <b>→</b></span>
-            </a>
-          </div>
-        </nav>
+  <!-- 首屏英雄页：大标题 + 标语 + 数据条 -->
+  <section class="wh" id="top" data-rail="Top" data-pose="0.9,0.42,0.95,0.2,0.6,-0.12">
+    <div class="wrap wh__wrap">
+      <div class="wh__main">
+        <h1 class="wh__title display">
+          <span class="wh__line">Selected</span>
+          <span class="wh__line"><span class="wh__out">Works</span><span class="wh__mark" aria-hidden="true"><svg><use href="#mark"/></svg></span></span>
+        </h1>
+        <p class="wh__strip">From Business Problems to AI Tools</p>
+        <p class="wh__lede">六个作品、五个 Skill、八篇文章，全部来自真实的业务问题，也都在真实场景里跑了起来。</p>
       </div>
+    </div>
+    <div class="wrap wh__foot">
+      <span class="mono wh__scroll">Scroll<i></i></span>
+      <dl class="wh__stats">
+        <div><dt class="display">06</dt><dd class="mono">Works</dd></div>
+        <div><dt class="display">05</dt><dd class="mono">Skills</dd></div>
+        <div><dt class="display">08</dt><dd class="mono">Articles</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -156,10 +136,46 @@
     </div>
   </div>
 
+  <!-- 目录：跑马灯下方，点击跳转到对应条目 -->
+  <section class="windex" id="index" data-rail="目录" data-pose="0.78,0.42,0.9,0.2,0.6,-0.12">
+    <div class="wrap">
+      <header class="head">
+        <h2 class="display bi" data-reveal><span class="en">The Index</span><span class="cn">目录</span></h2>
+      </header>
+      <div class="windex__grid">
+        <div class="windex__col windex__col--works" data-reveal>
+          <ol class="wi-list">
+            <li><a href="#easy-crm" data-cursor="点击查看"><span class="wi-list__i mono">01</span><span class="wi-list__name"><span class="wi-list__en">Easy CRM</span><span class="wi-list__cn">客户关系管理系统</span></span><span class="wi-list__go mono" aria-hidden="true">↗</span></a></li>
+            <li><a href="#b2b-leadradar" data-cursor="点击查看"><span class="wi-list__i mono">02</span><span class="wi-list__name"><span class="wi-list__en">B2B Lead Radar</span><span class="wi-list__cn">B2B 获客雷达</span></span><span class="wi-list__go mono" aria-hidden="true">↗</span></a></li>
+            <li><a href="#hooker" data-cursor="点击查看"><span class="wi-list__i mono">03</span><span class="wi-list__name"><span class="wi-list__en">Hooker</span><span class="wi-list__cn">自动获客工具</span></span><span class="wi-list__go mono" aria-hidden="true">↗</span></a></li>
+            <li><a href="#bilibili-predictor" data-cursor="点击查看"><span class="wi-list__i mono">04</span><span class="wi-list__name"><span class="wi-list__en">Bilibili View Predictor</span><span class="wi-list__cn">B站播放量预测</span></span><span class="wi-list__go mono" aria-hidden="true">↗</span></a></li>
+            <li><a href="#marketing-workflow" data-cursor="点击查看"><span class="wi-list__i mono">05</span><span class="wi-list__name"><span class="wi-list__en">Marketing Workflow</span><span class="wi-list__cn">营销工作流优化</span></span><span class="wi-list__go mono" aria-hidden="true">↗</span></a></li>
+            <li><a href="#live-danmu-ai" data-cursor="点击查看"><span class="wi-list__i mono">06</span><span class="wi-list__name"><span class="wi-list__en">Live Danmu AI</span><span class="wi-list__cn">直播弹幕智能采集回复系统</span></span><span class="wi-list__go mono" aria-hidden="true">↗</span></a></li>
+          </ol>
+        </div>
+        <div class="windex__col windex__col--card" data-reveal>
+          <a class="wi-card" href="#skills" data-cursor="点击查看">
+            <span class="wi-card__top"><span class="wi-card__n mono">05</span><span class="wi-card__k mono">Skills</span></span>
+            <span class="wi-card__big display">Five Skills</span>
+            <span class="wi-card__desc">把复盘沉淀成可复用的方法</span>
+            <span class="wi-card__go mono">点击查看 <b>→</b></span>
+          </a>
+        </div>
+        <div class="windex__col windex__col--card" data-reveal>
+          <a class="wi-card" href="#articles" data-cursor="点击查看">
+            <span class="wi-card__top"><span class="wi-card__n mono">08</span><span class="wi-card__k mono">Articles</span></span>
+            <span class="wi-card__big display">Eight Articles</span>
+            <span class="wi-card__desc">八篇实战文章，来自亲手做过的项目</span>
+            <span class="wi-card__go mono">点击查看 <b>→</b></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="services" id="services" data-rail="作品" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
     <div class="wrap">
       <header class="head">
-        <span class="tag mono" data-reveal>( 全部作品 )</span>
         <h2 class="display bi" data-reveal><span class="en">Six Works</span><span class="cn">六个作品</span></h2>
       </header>
       <div class="details">
@@ -173,6 +189,15 @@
             <a class="link mono" href="https://github.com/hudashuai36493729/easy-crm" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
             <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/easy-crm/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
+          <button class="dgal" type="button" data-gallery="easy-crm" data-cursor="查看图册" aria-haspopup="dialog" aria-label="打开 Easy CRM 界面图册">
+            <span class="dgal__cover">
+              <img src="assets/gallery/easy-crm/01-dashboard.jpg" alt="Easy CRM 仪表盘界面" width="1600" height="1000" loading="lazy">
+            </span>
+            <span class="dgal__row">
+              <span class="dgal__t">界面图册</span>
+              <span class="dgal__go mono">点击查看 <b>→</b></span>
+            </span>
+          </button>
         </article>
         <article class="detail" id="b2b-leadradar" data-reveal>
           <span class="mono detail__n">02</span>
@@ -184,6 +209,15 @@
             <a class="link mono" href="https://github.com/hudashuai36493729/b2b-leadradar" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
             <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/b2b-leadradar/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
+          <button class="dgal" type="button" data-gallery="b2b-leadradar" data-cursor="查看图册" aria-haspopup="dialog" aria-label="打开 B2B 获客雷达界面图册">
+            <span class="dgal__cover">
+              <img src="assets/gallery/b2b-leadradar/01-list.jpg" alt="B2B 获客雷达线索库界面" width="1440" height="900" loading="lazy">
+            </span>
+            <span class="dgal__row">
+              <span class="dgal__t">界面图册</span>
+              <span class="dgal__go mono">点击查看 <b>→</b></span>
+            </span>
+          </button>
         </article>
         <article class="detail" id="hooker" data-reveal>
           <span class="mono detail__n">03</span>
@@ -195,6 +229,15 @@
             <a class="link mono" href="https://github.com/hudashuai36493729/Hooker" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
             <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/Hooker/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
+          <button class="dgal" type="button" data-gallery="hooker" data-cursor="查看图册" aria-haspopup="dialog" aria-label="打开 Hooker 界面图册">
+            <span class="dgal__cover">
+              <img src="assets/gallery/hooker/01-home.jpg" alt="Hooker 首页功能矩阵界面" width="1440" height="900" loading="lazy">
+            </span>
+            <span class="dgal__row">
+              <span class="dgal__t">界面图册</span>
+              <span class="dgal__go mono">点击查看 <b>→</b></span>
+            </span>
+          </button>
         </article>
         <article class="detail" id="bilibili-predictor" data-reveal>
           <span class="mono detail__n">04</span>
@@ -206,6 +249,15 @@
             <a class="link mono" href="https://github.com/hudashuai36493729/bilibili-hot-predictor" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
             <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/bilibili-hot-predictor/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
+          <button class="dgal" type="button" data-gallery="bilibili-predictor" data-cursor="查看图册" aria-haspopup="dialog" aria-label="打开 B站播放量预测界面图册">
+            <span class="dgal__cover">
+              <img src="assets/gallery/bilibili-predictor/01-gate.jpg" alt="B站播放量预测入口界面" width="1440" height="900" loading="lazy">
+            </span>
+            <span class="dgal__row">
+              <span class="dgal__t">界面图册</span>
+              <span class="dgal__go mono">点击查看 <b>→</b></span>
+            </span>
+          </button>
         </article>
         <article class="detail" id="marketing-workflow" data-reveal>
           <span class="mono detail__n">05</span>
@@ -217,6 +269,15 @@
             <a class="link mono" href="https://github.com/hudashuai36493729/marketing-activity-workflow" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
             <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/marketing-activity-workflow/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
+          <button class="dgal" type="button" data-gallery="marketing-workflow" data-cursor="查看图册" aria-haspopup="dialog" aria-label="打开 营销工作流优化 界面图册">
+            <span class="dgal__cover">
+              <img src="assets/gallery/marketing-workflow/01-form01.jpg" alt="营销工作流表单自动提取界面" width="1440" height="900" loading="lazy">
+            </span>
+            <span class="dgal__row">
+              <span class="dgal__t">界面图册</span>
+              <span class="dgal__go mono">点击查看 <b>→</b></span>
+            </span>
+          </button>
         </article>
         <article class="detail" id="live-danmu-ai" data-reveal>
           <span class="mono detail__n">06</span>
@@ -228,6 +289,15 @@
             <a class="link mono" href="https://github.com/hudashuai36493729/live-danmu-ai" target="_blank" rel="noopener" data-cursor="打开">GitHub 仓库 <b>→</b></a>
             <a class="btn btn--ghost" href="https://hudashuai36493729.github.io/live-danmu-ai/" target="_blank" rel="noopener" data-cursor="打开">查看网页版 <b>→</b></a>
           </div>
+          <button class="dgal" type="button" data-gallery="live-danmu-ai" data-cursor="查看图册" aria-haspopup="dialog" aria-label="打开 直播弹幕智能采集回复系统 界面图册">
+            <span class="dgal__cover">
+              <img src="assets/gallery/live-danmu-ai/01-console.jpg" alt="直播弹幕系统控制台界面" width="1600" height="1055" loading="lazy">
+            </span>
+            <span class="dgal__row">
+              <span class="dgal__t">界面图册</span>
+              <span class="dgal__go mono">点击查看 <b>→</b></span>
+            </span>
+          </button>
         </article>
       </div>
     </div>
@@ -236,7 +306,6 @@
   <section class="services" id="skills" data-rail="Skill" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
     <div class="wrap">
       <header class="head">
-        <span class="tag mono" data-reveal>( 我的 Skill )</span>
         <h2 class="display bi" data-reveal><span class="en">Five Skills</span><span class="cn">五个 Skill</span></h2>
       </header>
       <div class="details">
@@ -300,7 +369,6 @@
   <section class="services" id="articles" data-rail="文章" data-pose="0.86,0.6,0.42,0.2,0.4,0.2">
     <div class="wrap">
       <header class="head">
-        <span class="tag mono" data-reveal>( 我的文章 )</span>
         <h2 class="display bi" data-reveal><span class="en">Eight Articles</span><span class="cn">八篇文章</span></h2>
       </header>
       <div class="details">
@@ -468,6 +536,7 @@
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=20261220c"></script>
+<script src="js/gallery.js?v=20261221d"></script>
+<script type="module" src="js/main.js?v=20261221d"></script>
 </body>
 </html>
