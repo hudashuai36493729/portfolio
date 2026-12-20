@@ -636,3 +636,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
   - 叠放位置保持 v6：6 张截图绝对居中、z 6→1 错位旋转，全部落在框内。
 - 版本号 20261221j → 20261221k（15 页 33 处，`.notes/bump_version_20261221k.py`）。
 - 本地验证（`.notes/shot_pack_v7.py`、`.notes/shot_pack_v8.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 pack 360×290（top 与内容对齐）、1866/1024 同尺寸、390 为 334×269、375 为 319×257；所有 .dgal__shot 均在外框内；black / salmon 主题外框可见；`verify_all_20261220.py` 15 页全 OK。截图 预览截图/pk7_*.png、pk8_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`e381a89 feat(works): 展示图册 v7——相册包外框 + 版本号 20261221k`、`64aacb7 docs: README 展示图册 v7 记录`；Pages built（64aacb7）；线上抽检 works.html 版本 20261221k、css/style.css 含 works-v7 块（`.dgal__pack::before` 虚线、`var(--fg) 34%` 描边）、js/gallery.js 未变。
