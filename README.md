@@ -627,3 +627,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
   - `js/gallery.js`：图册注入不再生成 `+N` 遮罩（最多 6 层全部显示；总数由「展示图册 N 张」胶囊说明），DOM 仍为每包 N 个 `.dgal__shot`（内 img.dgal__pk）；点击整块仍打开 `.glb` 灯箱。
 - 版本号 20261221i → 20261221j（15 页 33 处，`.notes/bump_version_20261221j.py`）。
 - 本地验证（`.notes/shot_pack_v6.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；6 包层数 [6,6,4,3,5,6] 且 z-index 6→1；图册区 320×240（比 v4 的 620×413 高度降约 42%、比 v5 网格宽 520 更窄）；灯箱打开（b2b 01 / 07）→ Esc 关闭正常；`verify_all_20261220.py` 15 页全 OK；截图 预览截图/pk6_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`564b25f feat(works): 展示图册 v6——几张图紧凑叠放`、`1c391e9 docs: README 展示图册 v6 记录`；线上 works.html / css/style.css / js/gallery.js 已包含 v6 内容（works-v6 叠放块、`dgal__shot:nth-child(1)`、320px 容器）与版本号 20261221j。
