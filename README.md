@@ -599,3 +599,12 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 已部署至 GitHub Pages（2026-12-21）：`69a634a feat(works): 作品页 v3——展示图册叠放 + 目录链接块 + 按钮统一 + Skill 卡片齐平`、`f288962 docs: README 作品页 v3 记录`；线上抽检 works.html / css/style.css / js/gallery.js 均包含新内容与版本号 20261221f。
 - 展示图册叠放方向修正（用户反馈）：第一张改为左下角、最前（front left:0; bottom:0; z-index:3），第二、三张依次向右上、往后排（mid left:15%/top:15%/z2，back left:30%/top:0/z1）；hover 时 front 向左下轻移、back 向右上轻移；版本号 20261221f → 20261221g（15 页 33 处）。实测 1440：front(658,441) / mid(745,387) / back(832,333)，390：front(28,625) / mid(78,594) / back(128,563)，无横向溢出、图片顺序与 z-index 正确；截图 预览截图/pk_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`3489d3f fix(works): 展示图册叠放方向——第一张左下最前，二、三张向右上后排`、`4cf06af docs: README 图册叠放方向修正记录`；线上 css/style.css 含新叠放规则、works.html 版本号 20261221g。
+
+## 2026-12-21（五）展示图册 v4：相册拍立得叠放
+
+- 用户对「三张截图叠放」仍不满意，重做作品条目右侧「展示图册」为相册拍立得风格（突破原约束自由设计）：
+  - `js/gallery.js` 生成三张 `.dgal__print`（白色相纸边框 `#fbfaf7` + 底部留白放图注 + 圆角 5px + 纸感阴影），第一张额外带 `.dgal__cap` 图注（如「仪表盘 · 经营数据总览」，mono 10px 灰）；右上角 `.dgal__badge` 改成圆形珊瑚色贴纸（数字用 display 字体 + 「张」，rotate 9°）；第一张打印纸顶沿加一条珊瑚色半透明胶带（`::before` + clip-path 锯齿边）。
+  - 布局：`.dgal__pack{width:min(100%,620px);aspect-ratio:3/2}`；front 左下最前（left:0; bottom:5%; width:62%; rotate -4°；z3）；mid（left:25%; top:12%; width:56%; rotate 2.5°；z2）；back（right:0; top:5%; width:54%; rotate 7°；z1）；hover 时 front 向左下、back 向右上散开（translate + 角度变化、front 阴影加深）；仍为整块 button 点击打开 `.glb` 灯箱。
+  - CSS 末尾追加「2026-12-21 展示图册 v4：相册拍立得叠放」块（覆盖旧 `.dgal__pk` 与相册包样式；`.dgal__row` 宽 620）；旧类 `.dgal__pk--front/mid/back` 不再使用。
+- 版本号 20261221g → 20261221h（15 页 33 处）。
+- 本地验证（`.notes/shot_pack_v4.py`、`.notes/test_album_v4.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；6 个作品图册包各 3 张相纸 + 1 个圆贴 + 1 条图注；灯箱打开（01 / 06，src=assets/gallery/easy-crm/01-dashboard.jpg）→ Esc 关闭；black 与 salmon 主题抽查配色正常；`verify_all_20261220.py` 15 页全 OK。截图 预览截图/pk4_*.png（含 hover、black/salmon）。
