@@ -609,3 +609,12 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221g → 20261221h（15 页 33 处）。
 - 本地验证（`.notes/shot_pack_v4.py`、`.notes/test_album_v4.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；6 个作品图册包各 3 张相纸 + 1 个圆贴 + 1 条图注；灯箱打开（01 / 06，src=assets/gallery/easy-crm/01-dashboard.jpg）→ Esc 关闭；black 与 salmon 主题抽查配色正常；`verify_all_20261220.py` 15 页全 OK。截图 预览截图/pk4_*.png（含 hover、black/salmon）。
 - 已部署至 GitHub Pages（2026-12-21）：`1d1c99e feat(works): 展示图册 v4——相册拍立得叠放 + 胶带 + 数量圆贴 + 图注`、`cadd661 docs: README 展示图册 v4 记录`；线上 css/style.css 含 v4 相册规则、js/gallery.js 含 dgal__print/dgal__cap/dgal__badge、works.html 版本号 20261221h。
+
+## 2026-12-21（六）展示图册 v5：紧凑缩略图合集
+
+- 用户反馈「相册拍立得样式占位置太多，要更紧凑、一眼看上去就是图册集合」，据此重做展示图册：
+  - `js/gallery.js`：图册包不再生成拍立得相纸，改为紧凑缩略图合集——每包最多 6 张 `.dgal__shot`（内含 16:10 截图缩略图 `img.dgal__pk`），超过 6 张时第 6 格叠加 `.dgal__more`（+N）遮罩；行内「展示图册」右侧加 `.dgal__cnt` 珊瑚胶囊（N 张）；点击仍打开 `.glb` 灯箱。
+  - CSS 末尾追加「2026-12-21 展示图册 v5：紧凑缩略图合集」块：`.dgal__pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.9vw,13px);width:min(100%,520px)}`，`.dgal__shot` 白相纸小框（padding clamp(3px,.3vw,4px)、圆角 6px、阴影），`.dgal__pk` 16:10 cover，hover 上移 3px + 图片 scale 1.03；`.dgal__row{width:min(100%,520px)}`；旧 v4 相纸样式保留未用。
+  - 图册顶部与条目内容 top 对齐（copy top = pack top），整个图册区高度由 ~450px 降到 ~260px（1440：pack 520×225，dgal 828×262）。
+- 版本号 20261221h → 20261221i（15 页 33 处，`.notes/bump_version_20261221i.py`）。
+- 本地验证（`.notes/shot_pack_v5.py`、`.notes/shot_pack_v5b.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 无横向溢出、0 pageerror；6 个作品图册包缩略图数 [6,6,4,3,5,6]，b2b-leadradar 7 张时第 6 格显示「+1」；灯箱打开/关闭正常；截图 预览截图/pk5_*.png。
