@@ -573,3 +573,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 图册素材全部取自各作品线上站点截图（`.notes/work_gallery_raw` 抓取 → `.notes/build_gallery_assets.py` 转成 1440×900 q82 jpg 存 `site/assets/gallery/<id>/`）：easy-crm 6 张、b2b-leadradar 7 张、hooker 4 张、bilibili-predictor 3 张、marketing-workflow 5 张、live-danmu-ai 6 张，共 26 张、约 2.6MB；≤1100px 图册落到条目内容下方全宽。
 - 版本号 20261220c → 20261221d（15 页 32 处，另有 gallery.js 自身的 `?v=20261221d`）。
 - 本地验证（`.notes/shot_works_redo.py` + `.notes/debug_anchor4.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 下 hero 高 = innerHeight、marquee 顶 = innerHeight、无横向溢出、0 pageerror；图册灯箱打开（01 / 06）→ 下一张（02 / 06）→ Esc 关闭、标题 / 图注 / 计数正确；锚点点击（用户在目录可见时点击）#hooker / #skills 落点 top≈90px。截图 预览截图/wr_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`b56f68a feat(works): 作品页重做——新英雄页 + 目录区 + 界面图册 + 去模块小标题`、`7b57333 docs: README 作品页重做记录`；线上抽检 works.html / css/style.css / js/gallery.js / about.html / index.html 与图册图片均 200 且包含新改内容，版本号 20261221d。
