@@ -619,3 +619,11 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221h → 20261221i（15 页 33 处，`.notes/bump_version_20261221i.py`）。
 - 本地验证（`.notes/shot_pack_v5.py`、`.notes/shot_pack_v5b.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 无横向溢出、0 pageerror；6 个作品图册包缩略图数 [6,6,4,3,5,6]，b2b-leadradar 7 张时第 6 格显示「+1」；灯箱打开/关闭正常；截图 预览截图/pk5_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`5de5abe feat(works): 展示图册 v5——紧凑缩略图合集`、`d49a7b1 docs: README 展示图册 v5 记录`；线上 works.html / css/style.css / js/gallery.js 已包含 v5 内容（缩略图合集、展示图册胶囊、works-v5 块）与版本号 20261221i。
+
+## 2026-12-21（七）展示图册 v6：紧凑叠放
+
+- 用户反馈「图册应该是把几张图叠在一起，而不是散开」，在 v5 紧凑尺寸的基础上改为叠放效果：
+  - `css/style.css` 末尾追加「2026-12-21 展示图册 v6：紧凑叠放」块：`.dgal__pack` 改为 320×240 的 `position:relative` 容器（`width:min(100%,320px);aspect-ratio:4/3`）；`.dgal__shot` 全部绝对定位居中（`left:50%;top:50%;width:72%`），第一张在最上层（z6，rotate -1.4°），其余 2–6 层依次在后方左右错位（±13/20/26px、±7/11/15px）并轻微旋转（+2.8°/−4°/+5.2°/−6.2°/+7°），形成一叠照片；hover 时各层小幅散开（错位 +7px、旋转 ≈2°）并给第一张轻放大与加深阴影，作为可点击提示；`.dgal__row{width:min(100%,320px)}`。
+  - `js/gallery.js`：图册注入不再生成 `+N` 遮罩（最多 6 层全部显示；总数由「展示图册 N 张」胶囊说明），DOM 仍为每包 N 个 `.dgal__shot`（内 img.dgal__pk）；点击整块仍打开 `.glb` 灯箱。
+- 版本号 20261221i → 20261221j（15 页 33 处，`.notes/bump_version_20261221j.py`）。
+- 本地验证（`.notes/shot_pack_v6.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；6 包层数 [6,6,4,3,5,6] 且 z-index 6→1；图册区 320×240（比 v4 的 620×413 高度降约 42%、比 v5 网格宽 520 更窄）；灯箱打开（b2b 01 / 07）→ Esc 关闭正常；`verify_all_20261220.py` 15 页全 OK；截图 预览截图/pk6_*.png。
