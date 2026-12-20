@@ -2575,12 +2575,13 @@ html.glb-lock{overflow:hidden}
 }
 .dgal__pack{margin-top:0}
 .dgal__pk{width:70%;height:auto;aspect-ratio:16/10;border-radius:12px;box-shadow:0 16px 38px -26px color-mix(in srgb,var(--fg) 55%,transparent)}
-.dgal__pk--front{left:auto;right:0;top:0;z-index:3;transform:none}
+/* 第一张在最前、左下角；第二、三张依次往右上、往后排 */
+.dgal__pk--front{left:0;right:auto;top:auto;bottom:0;z-index:3;transform:none}
 .dgal__pk--mid{left:15%;top:15%;z-index:2;opacity:.94;filter:saturate(.96) brightness(.99);transform:none}
-.dgal__pk--back{left:0;top:30%;z-index:1;opacity:.86;filter:saturate(.9) brightness(.97);transform:none}
-.dgal:hover .dgal__pk--front{transform:translate(1.2%,-1.2%)}
-.dgal:hover .dgal__pk--mid{transform:translate(.4%,-.4%)}
-.dgal:hover .dgal__pk--back{transform:translate(-.8%,.8%)}
+.dgal__pk--back{left:30%;top:0;z-index:1;opacity:.86;filter:saturate(.9) brightness(.97);transform:none}
+.dgal:hover .dgal__pk--front{transform:translate(-1.2%,1.2%)}
+.dgal:hover .dgal__pk--mid{transform:translate(0,0)}
+.dgal:hover .dgal__pk--back{transform:translate(1.4%,-1.2%)}
 .dgal__badge{right:10px;top:10px}
 
 /* Skill 卡片：统一颜色，控制高度 */
