@@ -608,3 +608,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
   - CSS 末尾追加「2026-12-21 展示图册 v4：相册拍立得叠放」块（覆盖旧 `.dgal__pk` 与相册包样式；`.dgal__row` 宽 620）；旧类 `.dgal__pk--front/mid/back` 不再使用。
 - 版本号 20261221g → 20261221h（15 页 33 处）。
 - 本地验证（`.notes/shot_pack_v4.py`、`.notes/test_album_v4.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；6 个作品图册包各 3 张相纸 + 1 个圆贴 + 1 条图注；灯箱打开（01 / 06，src=assets/gallery/easy-crm/01-dashboard.jpg）→ Esc 关闭；black 与 salmon 主题抽查配色正常；`verify_all_20261220.py` 15 页全 OK。截图 预览截图/pk4_*.png（含 hover、black/salmon）。
+- 已部署至 GitHub Pages（2026-12-21）：`1d1c99e feat(works): 展示图册 v4——相册拍立得叠放 + 胶带 + 数量圆贴 + 图注`、`cadd661 docs: README 展示图册 v4 记录`；线上 css/style.css 含 v4 相册规则、js/gallery.js 含 dgal__print/dgal__cap/dgal__badge、works.html 版本号 20261221h。
