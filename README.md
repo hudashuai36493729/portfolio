@@ -585,3 +585,14 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221d → 20261221e（15 页 33 处，components 代码块示例同步）。
 - 本地验证（`.notes/shot_works_v2.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror、hero 高 = innerHeight；灯箱开/关正常；截图 预览截图/wv2_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`147dc96 feat(works): 作品页 v2——英雄页再设计 + Skill 卡片 + 文章横栏 + 相册包`、`24ca68c docs: README 作品页 v2 记录`；线上抽检 works.html / css/style.css / js/gallery.js 均包含新内容和版本号 20261221e。
+
+## 2026-12-21（四）作品页 v3：目录链接块 / 展示图册叠放 / 按钮统一 / Skill 卡片齐平
+
+- 全部「界面图册」改为「展示图册」：works.html 12 处（aria-label、`dgal__t` 文案）+ `js/gallery.js` 3 处（注释、aria-label、灯箱副标「XX系统 · 展示图册 · N 张」）。
+- 相册包改成「展示图从左下到右上层层叠在一起」：`.dgal__pk` 三张等大 16:10（宽 70%、高自适应）——back（左下，top 30%、left 0、opacity .86）、mid（居中，left 15%、top 15%、opacity .94）、front（右上，right 0、top 0）；取消旋转，hover 时三张轻微位移展开；角标移到 right/top 10px。图册顶部改与条目「内容」对齐：`.detail > .dgal{grid-row:3}`（仅 ≥1101px）+ `.detail > .detail__copy{align-self:start}` + `.dgal__pack{margin-top:0}`。
+- 目录区 Skill / 文章两张不透明卡片重做为无底链接块：`.wi-link`（top/bottom 线框、数字 + 小标签 / 大标题 / 描述 / 底部带下划线「点击查看 →」），与左侧作品列表同一语言；`.windex__grid` 在 ≤1100px 即切 2 列（作品列跨两列）。
+- 作品条目按钮统一为下划线箭头链接：`.detail__actions`（flex 两端对齐）左侧「GitHub 仓库 →」、右侧「网页展示版 →」（原 btn--ghost 样式按钮「查看网页版」删除）。
+- Skill 5 张卡片统一颜色：去掉 `.scard--accent`（AI 幻觉克制卡不再珊瑚色，全部同款半透明卡）；5 张卡片正文各精简为 1 段，5 卡等高（1440 下 469px，v2 时 602px）。
+- CTA 文案「交付只是开始，优化和责任没有终点。」→「交付只是开始，责任没有终点。」。
+- 版本号 20261221e → 20261221f（15 页 33 处）。
+- 本地验证（`.notes/shot_works_v3.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；图册顶（y=2289）与内容 top 对齐；三张展示图位置 front(x832,y2289) / mid(745,2343) / back(658,2397) 呈左下→右上；5 张 Skill 卡片同为 469px 且背景色一致；灯箱副标「客户关系管理系统 · 展示图册 · 6 张」，Esc 关闭正常；`verify_all` 15 页全 OK。截图 预览截图/wv3_*.png、wv4_d1024_index.png。
