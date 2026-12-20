@@ -49,31 +49,25 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个图册入口补上封面计数与缩略图条
+  // 给每个相册包注入叠放的三张封面图 + 数量角标
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
-    const cover = btn.querySelector('.dgal__cover');
-    if (cover && !cover.querySelector('.dgal__badge')) {
-      const badge = document.createElement('span');
-      badge.className = 'dgal__badge mono';
-      badge.textContent = shots.length + ' 张';
-      cover.appendChild(badge);
-    }
-    if (!btn.querySelector('.dgal__thumbs')) {
-      const strip = document.createElement('span');
-      strip.className = 'dgal__thumbs';
-      strip.setAttribute('aria-hidden', 'true');
-      shots.slice(0, 6).forEach((s) => {
-        const img = document.createElement('img');
-        img.src = SRC + gid + '/' + s.f;
-        img.alt = '';
-        img.loading = 'lazy';
-        strip.appendChild(img);
-      });
-      const row = btn.querySelector('.dgal__row');
-      btn.insertBefore(strip, row || null);
-    }
+    const pack = btn.querySelector('.dgal__pack');
+    if (!pack || pack.querySelector('img')) return;
+    const cls = ['front', 'mid', 'back'];
+    shots.slice(0, 3).forEach((s, i) => {
+      const img = document.createElement('img');
+      img.src = SRC + gid + '/' + s.f;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.className = 'dgal__pk dgal__pk--' + cls[i];
+      pack.appendChild(img);
+    });
+    const badge = document.createElement('span');
+    badge.className = 'dgal__badge mono';
+    badge.textContent = shots.length + ' 张';
+    pack.appendChild(badge);
   });
 
   // 灯箱 DOM（全局唯一）
