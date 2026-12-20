@@ -20,7 +20,7 @@ npx serve .
 | --- | --- |
 | index.html | 首页：hero 姓名 + 信条 + 8 个入口（6 作品 + Skill + 文章）+ 坐标 + CTA |
 | about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像，严格一屏 100svh）+ 跑马灯「终身学习 K 越努力越幸运」+ 教育与工作经历 + 我的优势 |
-| works.html | 我的作品：首屏英雄页（标题 + 目录：作品 6 条带中文名 / Skill·文章大入口，严格一屏 100svh）+ 跑马灯（英雄页正下方）+ 6 个作品 + 我的 Skill（#skills，5 个）+ 我的文章（#articles，8 篇），条目内容在左 1/3、右 2/3 留白；含开发逻辑 + FAQ |
+| works.html | 我的作品：首屏英雄页（SELECTED WORKS 巨幅字排版 + 三行说明 + SCROLL / 06 WORKS · 05 SKILLS · 08 ARTICLES，严格一屏 100svh）+ 跑马灯（英雄页正下方）+ 目录区「THE INDEX / 目录」（作品 6 条带中英文名 + Skill·文章两张入口卡，点击锚点跳转）+ 6 个作品 + 我的 Skill（#skills，5 个）+ 我的文章（#articles，8 篇），条目内容在左 1/3、右 2/3 放界面图册（点击打开灯箱）；含开发逻辑 + FAQ |
 | skills.html | （旧页保留可访问，不再进导航）5 个 Skill 摘要 |
 | articles.html | （旧页保留可访问，不再进导航）8 篇实战文章摘要 |
 | article-1..8.html | 文章详情页 |
@@ -36,6 +36,8 @@ site/
                       Noto Sans SC 900 大标题回退、hero 字号按汉字宽度调整）
   js/main.js          交互（滚动/指针/磁吸/倾斜/揭示/时钟）；scrub 用 Intl.Segmenter
                       中文分词逐词点亮；时钟 Asia/Shanghai
+  js/gallery.js       作品页界面图册（数据 + 灯箱：打开 / 切换 / 缩略图 / 键盘 / 锁定滚动）
+  assets/gallery/     6 个作品的界面截图（jpg，每个 3–7 张）
   js/scene.js         WebGL 舞台（星座 K + 实体 K，滚动跟随 + 页脚停靠）
   vendor/             lenis.min.js / three.module.min.js / RoomEnvironment.js
   fonts/              coign-57-bold-pro.woff2 + noto-sans-sc-900-subset.woff2（页面用字子集）
@@ -562,3 +564,12 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 我的作品（works.html）：跑马灯从英雄页内移出，放到 hero 之后、`#services` 之前（`.phero--works{height:100svh}` 严格一屏，跑马灯顶部 = innerHeight）；英雄页内容（标题 + 目录）垂直居中。目录重做：作品列保留 6 条并加中文名（Easy CRM 客户关系管理系统 / B2B Lead Radar B2B 获客雷达 / Hooker 自动获客工具 / Bilibili View Predictor B站播放量预测 / Marketing Workflow 营销工作流优化 / Live Danmu AI 直播弹幕智能采集回复系统）；Skill / 文章两列不再列明细，各做一个大入口卡片（Five Skills / 把复盘沉淀成可复用的方法 / 点击查看 → → #skills；Eight Articles / 八篇实战文章，来自亲手做过的项目 / 点击查看 → → #articles）；所有目录链接（列头、作品行、大卡片）加 `data-cursor="点击查看"`（悬停显示「点击查看」光标标签），hover 时作品行位移 + ↗ 出现、卡片标题变强调色 + 箭头右移。≤900 / ≤760 目录两列（作品列跨两列）。
 - 全站资源版本号 20261220b → 20261220c（15 页 32 处）。
 - 本地验证（`.notes/measure_heros.py`、`.notes/measure_heros_short.py`、`.notes/shot_heroes2.py`、`.notes/shot_h2_checks.py`、`.notes/verify_all_20261220.py`）：1920×1080 / 1866×841 / 1792×1024 / 2560×1440 / 1536×864 / 1440×900 / 1366×768 / 1366×690 / 1280×720 / 1280×600 / 1024×768 / 430×932 / 390×844 / 375×667 / 360×640 / 360×800 全部：hero 高 = innerHeight、marquee 顶 = innerHeight、内容底边 < hero 底边、无横向溢出、0 报错；目录锚点点击落点 top≈90px；15 页桌面/手机导航均为 首页/我的经历/我的作品 + 简历下载在联系我左侧。截图 预览截图/h2_*.png、h3_*.png、h4_*.png。已部署至 GitHub Pages（2026-12-21）。
+
+## 2026-12-21（二）作品页重做：新英雄页 + 目录区 + 图册 + 去掉模块小标题
+
+- 删除模块前的小标题（`0N — 我的XX` 及同族）：about `( 01 — 我的经历 )`、works 旧英雄页 `( 02 — 我的作品 )`、skills `( 03 — 我的 Skill )`、articles `( 04 — 我的文章 )`、contact `( 05 — 联系我 )`、8 个 article 详情页 `( 文章 · 0N / 08 )`、works 区块头 `( 全部作品 ) / ( 我的 Skill ) / ( 我的文章 )`、index `( 我的作品 )`；说明性标签（`( 我的优势 )`、`( 开发逻辑 )`、`( 常被问到 )`、`( 看完作品 )`、`( 联系我 )` 等）保留。
+- 我的作品英雄页重做（`.phero--works` + `.wh*`）：两行巨幅 display「SELECTED」+ 描边字「WORKS」（`-webkit-text-stroke`）+ 红色 `#mark` + 等宽红条「FROM BUSINESS PROBLEMS TO AI TOOLS」+ 说明文字 + SCROLL + 统计「06 WORKS / 05 SKILLS / 08 ARTICLES」；`height:100svh` 严格一屏、内容垂直居中；旧目录移出首屏，放到跑马灯之下成为独立 `.windex` 区块（「THE INDEX / 目录」：作品 6 行列表——序号 + 英文名 + 中文名 + hover 出现 ↗；Skill / 文章两张入口大卡 Five Skills / Eight Articles，均 `data-cursor="点击查看"`，锚点跳转 #services / #skills / #articles / 各作品 id）。
+- 每个作品条目右 2/3 增加「界面图册」：`.dgal` 按钮（16:10 封面 + 右上角标「N 张」+ 6 张缩略图 + 「界面图册 / 点击查看 →」，`data-gallery` 绑定）；`js/gallery.js` 生成唯一 `.glb` 灯箱（标题 +「界面图册 · N 张」、大图、←/→ 圆形箭头、图注、计数 0N / 0N、缩略图条、Esc / ← / → 键、Tab 焦点陷阱、背景点击关闭、滚动锁定、预加载下一张）；`js/gallery.js?v=20261221d` 在 works.html 引入。
+- 图册素材全部取自各作品线上站点截图（`.notes/work_gallery_raw` 抓取 → `.notes/build_gallery_assets.py` 转成 1440×900 q82 jpg 存 `site/assets/gallery/<id>/`）：easy-crm 6 张、b2b-leadradar 7 张、hooker 4 张、bilibili-predictor 3 张、marketing-workflow 5 张、live-danmu-ai 6 张，共 26 张、约 2.6MB；≤1100px 图册落到条目内容下方全宽。
+- 版本号 20261220c → 20261221d（15 页 32 处，另有 gallery.js 自身的 `?v=20261221d`）。
+- 本地验证（`.notes/shot_works_redo.py` + `.notes/debug_anchor4.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 下 hero 高 = innerHeight、marquee 顶 = innerHeight、无横向溢出、0 pageerror；图册灯箱打开（01 / 06）→ 下一张（02 / 06）→ Esc 关闭、标题 / 图注 / 计数正确；锚点点击（用户在目录可见时点击）#hooker / #skills 落点 top≈90px。截图 预览截图/wr_*.png。
