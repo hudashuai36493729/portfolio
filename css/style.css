@@ -2632,3 +2632,23 @@ html.glb-lock{overflow:hidden}
 .dgal__t{display:inline-flex;align-items:center;gap:8px}
 .dgal__cnt{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:var(--pop);color:#141416;font-size:10px;letter-spacing:.08em;font-weight:600}
 /* ============ works-v5-album-20261221 end ============ */
+
+/* ============ 2026-12-21 展示图册 v6：紧凑叠放（几张图叠在一起） ============ */
+.dgal__pack{display:block;position:relative;width:min(100%,320px);aspect-ratio:4/3;margin-top:0}
+.dgal__shot{position:absolute;left:50%;top:50%;width:72%;display:block;padding:clamp(3px,.32vw,4px);background:#fbfaf7;border-radius:6px;box-shadow:0 16px 30px -22px rgba(18,18,22,.5),0 1px 4px -2px rgba(18,18,22,.14);transition:transform .55s var(--ease),box-shadow .55s var(--ease);will-change:transform}
+.dgal__shot:nth-child(1){z-index:6;transform:translate(-50%,-50%) rotate(-1.4deg)}
+.dgal__shot:nth-child(2){z-index:5;transform:translate(calc(-50% + 13px),calc(-50% - 7px)) rotate(2.8deg)}
+.dgal__shot:nth-child(3){z-index:4;transform:translate(calc(-50% - 13px),calc(-50% + 7px)) rotate(-4deg)}
+.dgal__shot:nth-child(4){z-index:3;transform:translate(calc(-50% + 20px),calc(-50% - 11px)) rotate(5.2deg)}
+.dgal__shot:nth-child(5){z-index:2;transform:translate(calc(-50% - 20px),calc(-50% + 11px)) rotate(-6.2deg)}
+.dgal__shot:nth-child(6){z-index:1;transform:translate(calc(-50% + 26px),calc(-50% - 15px)) rotate(7deg)}
+.dgal__shot .dgal__pk{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-radius:3px;background:#e9e7e3;display:block;border:0}
+.dgal:hover .dgal__shot:nth-child(1){transform:translate(-50%,-50%) rotate(-2deg) scale(1.02);box-shadow:0 22px 40px -24px rgba(18,18,22,.55),0 2px 6px -2px rgba(18,18,22,.16)}
+.dgal:hover .dgal__shot:nth-child(2){transform:translate(calc(-50% + 20px),calc(-50% - 11px)) rotate(4deg)}
+.dgal:hover .dgal__shot:nth-child(3){transform:translate(calc(-50% - 20px),calc(-50% + 11px)) rotate(-5.6deg)}
+.dgal:hover .dgal__shot:nth-child(4){transform:translate(calc(-50% + 28px),calc(-50% - 15px)) rotate(7deg)}
+.dgal:hover .dgal__shot:nth-child(5){transform:translate(calc(-50% - 28px),calc(-50% + 15px)) rotate(-8.4deg)}
+.dgal:hover .dgal__shot:nth-child(6){transform:translate(calc(-50% + 33px),calc(-50% - 19px)) rotate(9deg)}
+.dgal:hover .dgal__shot .dgal__pk{transform:none}
+.dgal__row{width:min(100%,320px)}
+/* ============ works-v6-album-20261221 end ============ */

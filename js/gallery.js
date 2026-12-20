@@ -49,14 +49,14 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个展示图册注入紧凑的缩略图合集（最多 6 张；多于 6 张时最后一格显示 +N）+ 行内数量角标
+  // 给每个展示图册注入叠放的缩略图（最多 6 层，第一张在最上层居中，其余在后方左右错位叠放）+ 行内数量角标
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
     const pack = btn.querySelector('.dgal__pack');
     if (!pack || pack.querySelector('img')) return;
     const max = 6;
-    shots.slice(0, max).forEach((s, i) => {
+    shots.slice(0, max).forEach((s) => {
       const tile = document.createElement('span');
       tile.className = 'dgal__shot';
       const img = document.createElement('img');
@@ -65,12 +65,6 @@
       img.loading = 'lazy';
       img.className = 'dgal__pk';
       tile.appendChild(img);
-      if (shots.length > max && i === max - 1) {
-        const more = document.createElement('span');
-        more.className = 'dgal__more mono';
-        more.textContent = '+' + (shots.length - max);
-        tile.appendChild(more);
-      }
       pack.appendChild(tile);
     });
     const t = btn.querySelector('.dgal__t');
