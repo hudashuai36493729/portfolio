@@ -49,34 +49,37 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个相册包注入三张拍立得照片（第一张在最前左下，二、三张往右上、往后排）+ 数量圆贴
+  // 给每个展示图册注入紧凑的缩略图合集（最多 6 张；多于 6 张时最后一格显示 +N）+ 行内数量角标
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
     const pack = btn.querySelector('.dgal__pack');
     if (!pack || pack.querySelector('img')) return;
-    const cls = ['front', 'mid', 'back'];
-    shots.slice(0, 3).forEach((s, i) => {
-      const print = document.createElement('span');
-      print.className = 'dgal__print dgal__print--' + cls[i];
+    const max = 6;
+    shots.slice(0, max).forEach((s, i) => {
+      const tile = document.createElement('span');
+      tile.className = 'dgal__shot';
       const img = document.createElement('img');
       img.src = SRC + gid + '/' + s.f;
       img.alt = '';
       img.loading = 'lazy';
       img.className = 'dgal__pk';
-      print.appendChild(img);
-      if (i === 0) {
-        const cap = document.createElement('span');
-        cap.className = 'dgal__cap mono';
-        cap.textContent = s.cap;
-        print.appendChild(cap);
+      tile.appendChild(img);
+      if (shots.length > max && i === max - 1) {
+        const more = document.createElement('span');
+        more.className = 'dgal__more mono';
+        more.textContent = '+' + (shots.length - max);
+        tile.appendChild(more);
       }
-      pack.appendChild(print);
+      pack.appendChild(tile);
     });
-    const badge = document.createElement('span');
-    badge.className = 'dgal__badge mono';
-    badge.innerHTML = '<b>' + shots.length + '</b><span>张</span>';
-    pack.appendChild(badge);
+    const t = btn.querySelector('.dgal__t');
+    if (t && !t.querySelector('.dgal__cnt')) {
+      const cnt = document.createElement('span');
+      cnt.className = 'dgal__cnt mono';
+      cnt.textContent = shots.length + ' 张';
+      t.appendChild(cnt);
+    }
   });
 
   // 灯箱 DOM（全局唯一）
