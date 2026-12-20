@@ -596,3 +596,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - CTA 文案「交付只是开始，优化和责任没有终点。」→「交付只是开始，责任没有终点。」。
 - 版本号 20261221e → 20261221f（15 页 33 处）。
 - 本地验证（`.notes/shot_works_v3.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；图册顶（y=2289）与内容 top 对齐；三张展示图位置 front(x832,y2289) / mid(745,2343) / back(658,2397) 呈左下→右上；5 张 Skill 卡片同为 469px 且背景色一致；灯箱副标「客户关系管理系统 · 展示图册 · 6 张」，Esc 关闭正常；`verify_all` 15 页全 OK。截图 预览截图/wv3_*.png、wv4_d1024_index.png。
+- 已部署至 GitHub Pages（2026-12-21）：`69a634a feat(works): 作品页 v3——展示图册叠放 + 目录链接块 + 按钮统一 + Skill 卡片齐平`、`f288962 docs: README 作品页 v3 记录`；线上抽检 works.html / css/style.css / js/gallery.js 均包含新内容与版本号 20261221f。
