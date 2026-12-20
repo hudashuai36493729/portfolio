@@ -628,3 +628,11 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221i → 20261221j（15 页 33 处，`.notes/bump_version_20261221j.py`）。
 - 本地验证（`.notes/shot_pack_v6.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；6 包层数 [6,6,4,3,5,6] 且 z-index 6→1；图册区 320×240（比 v4 的 620×413 高度降约 42%、比 v5 网格宽 520 更窄）；灯箱打开（b2b 01 / 07）→ Esc 关闭正常；`verify_all_20261220.py` 15 页全 OK；截图 预览截图/pk6_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`564b25f feat(works): 展示图册 v6——几张图紧凑叠放`、`1c391e9 docs: README 展示图册 v6 记录`；线上 works.html / css/style.css / js/gallery.js 已包含 v6 内容（works-v6 叠放块、`dgal__shot:nth-child(1)`、320px 容器）与版本号 20261221j。
+
+## 2026-12-21（八）展示图册 v7：相册包外框
+
+- 用户反馈「可以加一个明显的相册包外框」，在 v6 叠放基础上加外框（不改叠放与灯箱逻辑）：
+  - `css/style.css` 末尾追加「2026-12-21 展示图册 v7：相册包外框」块：`.dgal__pack` 改为 360×290 圆角卡片（`width:min(100%,360px);aspect-ratio:9/7.25;border:1px solid color-mix(in srgb,var(--fg) 34%,transparent);border-radius:18px;` 半透明渐变底 `linear-gradient(165deg, color-mix(in srgb,var(--bg) 90%,transparent), color-mix(in srgb,var(--bg2) 60%,transparent))` + 柔和外阴影 + 顶部内高光 + `backdrop-filter:blur(10px)`）；`::before` 内侧 9px 一圈虚线缝线；`::after` 上边沿压线小胶囊标签「相册包 · ALBUM」（等宽字体、强调色）；hover 时外框描边变强调色。`.dgal__row{width:min(100%,360px)}` 与框等宽。
+  - 叠放位置保持 v6：6 张截图绝对居中、z 6→1 错位旋转，全部落在框内。
+- 版本号 20261221j → 20261221k（15 页 33 处，`.notes/bump_version_20261221k.py`）。
+- 本地验证（`.notes/shot_pack_v7.py`、`.notes/shot_pack_v8.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 pack 360×290（top 与内容对齐）、1866/1024 同尺寸、390 为 334×269、375 为 319×257；所有 .dgal__shot 均在外框内；black / salmon 主题外框可见；`verify_all_20261220.py` 15 页全 OK。截图 预览截图/pk7_*.png、pk8_*.png。
