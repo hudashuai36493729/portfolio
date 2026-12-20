@@ -618,3 +618,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
   - 图册顶部与条目内容 top 对齐（copy top = pack top），整个图册区高度由 ~450px 降到 ~260px（1440：pack 520×225，dgal 828×262）。
 - 版本号 20261221h → 20261221i（15 页 33 处，`.notes/bump_version_20261221i.py`）。
 - 本地验证（`.notes/shot_pack_v5.py`、`.notes/shot_pack_v5b.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 无横向溢出、0 pageerror；6 个作品图册包缩略图数 [6,6,4,3,5,6]，b2b-leadradar 7 张时第 6 格显示「+1」；灯箱打开/关闭正常；截图 预览截图/pk5_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`5de5abe feat(works): 展示图册 v5——紧凑缩略图合集`、`d49a7b1 docs: README 展示图册 v5 记录`；线上 works.html / css/style.css / js/gallery.js 已包含 v5 内容（缩略图合集、展示图册胶囊、works-v5 块）与版本号 20261221i。
