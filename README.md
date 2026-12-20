@@ -18,11 +18,14 @@ npx serve .
 
 | 页面 | 内容 |
 | --- | --- |
-| index.html | 首页：hero 姓名 + 信条 + 5 个项目入口 + 坐标 + CTA |
-| about.html | 关于我：经历 + 个人信条 + 为什么是我 |
-| works.html | 作品：5 个项目 + 我的 Skill + 我的文章（详情卡 + FAQ） |
-| articles.html | 文章：8 篇实战文章摘要 |
+| index.html | 首页：hero 姓名 + 信条 + 8 个入口（6 作品 + Skill + 文章）+ 坐标 + CTA |
+| about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像）+ 教育与工作经历 + 我的优势 |
+| works.html | 我的作品：首屏英雄页（标题 + 目录 + 跑马灯）+ 6 个作品 + 我的 Skill（#skills，5 个）+ 我的文章（#articles，8 篇），条目内容在左 1/3、右 2/3 留白；含开发逻辑 + FAQ |
+| skills.html | （旧页保留可访问，不再进导航）5 个 Skill 摘要 |
+| articles.html | （旧页保留可访问，不再进导航）8 篇实战文章摘要 |
+| article-1..8.html | 文章详情页 |
 | contact.html | 联系：电话 / GitHub 大链接 + 表单占位 + 三步流程 |
+| components.html | 组件库 / 设计规范页（不在主导航） |
 
 ## 目录结构
 
@@ -67,7 +70,7 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 | 文字 | hero 大字揭示、遮罩挖洞、信条轮换词、intro 逐词点亮、marquee 无限滚动、分区揭示级联 |
 | 指针 | 环形光标 lerp 跟随、悬停多形态、data-magnetic 磁吸按钮、卡片 3D 倾斜 + 光斑 |
 | 滚动 | Lenis 平滑滚动、顶部进度条、导航下滑隐藏、右侧 rail 索引、K 实体随滚动旅行 |
-| 导航 | 顶部导航栏：logo + 居中导航（首页/关于我/我的作品/我的文章，当前页 accent 色 + 下划线，悬停滑入） + 主题切换 + 「联系我」按钮；移动端折成第二行 |
+| 导航 | 顶部导航栏：logo + 居中导航（首页/我的经历/我的作品，当前页 accent 色 + 下划线，悬停滑入） + 主题切换 + 「简历下载」+「联系我」按钮；移动端折成第二行（联系我隐藏，简历下载保留） |
 | 主题 | black / bone / salmon 三主题（含 WebGL 颜色联动 + 鼠标光晕），localStorage 记忆 |
 | 降级 | prefers-reduced-motion 全停、触屏兜底、无 WebGL 时移除画布 |
 
@@ -533,3 +536,12 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 入口同步：index.html 两个 svc 入口 07 My Skills → `works.html#skills`、08 My Articles → `works.html#articles`；全站 footer「四处看看」的 Skill/文章 → `works.html#skills` / `works.html#articles`；article-1..8 的「← 返回全部文章」→ `works.html#articles`。旧 skills.html / articles.html 保留可访问（不进导航）。
 - 全站资源版本号 20261218n → 20261220a。
 - 本地验证（预览截图/wm_*.png）：1440 下左列宽 414px、右 2/3 空；390/360 无横向溢出、0 报错；锚点点击/rail 圆点/旧文章页返回/旧 skills·articles 页均可正常切换（rail 标签：作品 / Skill / 文章 / 开发逻辑 / FAQ / Connect）。备份：backups/works-merge-20261220。**未部署，等用户确认后再上传 GitHub。**
+
+## 2026-12-20（二）英雄页：「我的经历」首屏 + 「我的作品」首屏（仅本地，未上传 GitHub）
+
+- 全站更名：14 个主导航页正文/导航/页脚/tag/title 的「关于我」→「我的经历」（.notes/rename_about_to_exp.py）；文件名仍为 about.html，链接不变。
+- about.html 首屏重构为英雄页（`section.phero.phero--about#top`，原 phero--sm + abouttop 合并）：标题（Get to Know Me + 副标）+ 印象标签 6 条 + 头像全部收进首屏（100svh）；3D K 的 data-pose 调为 `0.72,0.24,1.1,0.2,0.6,-0.12`，避免压住头像与图注。教育/工作经历、我的优势、CTA 不变。
+- works.html 新增首屏英雄页（`section.phero.phero--works#top`，main 不再带 id）：左侧标题（tag `( 02 — 我的作品 )`、h1 All My Works、副标）+ 目录 `nav.toc`（三列：我的作品 06 / 我的 Skill 05 / 我的文章 08，共 19 个锚点链接到 #services / #skills / #articles 及各条目 id）；原跑马灯 `.marquee` 移入英雄页底部，`min-height:100svh` + flex 布局使跑马灯底边正好贴首屏底边（1440×900 / 1866×841 实测 mqBottom = innerHeight）。≤900px 目录两列（文章列跨两列），≤760px 单列并缩字号/标题。
+- CSS 末尾追加「2026-12-20 英雄页」块：`.phero--about` / `.abouthero*`、`.works-main{padding-top:0}`、`.phero--works*`、`.whero*`、`.toc*` 及 900 / 760 断点；`.phero--about+section{padding-top:0}`、`.phero--works+section{padding-top:clamp(70px,12vh,160px)}`。
+- js/main.js `goTo()` 修复：读取目标元素 `scrollMarginTop` 并作为 Lenis `offset` 传入（无 Lenis 时手动扣减），锚点跳转不再被固定导航遮挡（works 目录、组件页目录、页脚回顶部都生效）。版本号 20261220a → 20261220b（15 页 32 处）。
+- 本地验证（预览截图/ae3_*.png、we2_d*.png、we2_anchor_*.png）：1866/1440/1024/390/360 五视口 0 报错、无横向溢出；about 首屏各块底边 < innerHeight（1866: adv 697 / portrait 710 / innerH 841）；works 目录与锚点跳转落点正确（top≈56–90px）。README 增量更新。**未部署，等用户确认后再上传 GitHub。**
