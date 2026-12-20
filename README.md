@@ -528,20 +528,29 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 全站资源版本号 20261218m → 20261218n（15 个 HTML、30 处）；字体子集重跑（1359 unique chars，179872 bytes）。
 - 本地验证：1440/1920/2560/1024/768/430/390/360 八视口标题均为单行、英文标题不折行不溢出、5 张卡片正常、0 页面/控制台/HTTP 错误；截图 预览截图/title_n_desk_top.png、title_n_mob_top.png 等。
 
-## 2026-12-20 作品页三合一 + 条目左 1/3 布局 + 导航调整（仅本地，未上传 GitHub）
+## 2026-12-20 作品页三合一 + 条目左 1/3 布局 + 导航调整
 
 - works.html 在原 6 个作品之后依次新增两个区块：`section#skills`（data-rail="Skill"，head「我的 Skill / Five Skills / 五个 Skill」，5 条 skill detail，原 id 不变）与 `section#articles`（data-rail="文章"，head「我的文章 / Eight Articles / 八篇文章」，8 条 article detail，原 id 不变），共 19 条 `article.detail`；meta/og/twitter 描述同步补充 Skill/文章。
 - 详情条目布局：style.css 末尾追加覆盖块，`.detail` 改为 `minmax(0,1fr) minmax(0,2fr)`，编号 + 标题 + `.detail__copy` 全部放左列（1/3 宽，描述在标题下方），右侧 2/3 留空给后续演示视频/图集；标题字号在左栏下改为 `clamp(36px,4.1vw,78px)`（skill 标题 `clamp(30px,3.2vw,56px)`）；≤1100px 单列全宽堆叠；`#skills,#articles` 补 `scroll-margin-top`。
 - 全站 14 个主导航页面（index/about/works/contact/skills/articles/article-1..8）：`.nav__links` 只剩「首页 / 关于我 / 我的作品」（保留各页 aria-current）；删除 nav__links 内的 `a.nav__resume`，在 `.nav__right` 的 theme 与「联系我」之间新增 `a.nav__resume`（简历下载）；`.nav__right .nav__resume` 补独立样式（≤760px 字号 10px）。
 - 入口同步：index.html 两个 svc 入口 07 My Skills → `works.html#skills`、08 My Articles → `works.html#articles`；全站 footer「四处看看」的 Skill/文章 → `works.html#skills` / `works.html#articles`；article-1..8 的「← 返回全部文章」→ `works.html#articles`。旧 skills.html / articles.html 保留可访问（不进导航）。
 - 全站资源版本号 20261218n → 20261220a。
-- 本地验证（预览截图/wm_*.png）：1440 下左列宽 414px、右 2/3 空；390/360 无横向溢出、0 报错；锚点点击/rail 圆点/旧文章页返回/旧 skills·articles 页均可正常切换（rail 标签：作品 / Skill / 文章 / 开发逻辑 / FAQ / Connect）。备份：backups/works-merge-20261220。**未部署，等用户确认后再上传 GitHub。**
+- 本地验证（预览截图/wm_*.png）：1440 下左列宽 414px、右 2/3 空；390/360 无横向溢出、0 报错；锚点点击/rail 圆点/旧文章页返回/旧 skills·articles 页均可正常切换（rail 标签：作品 / Skill / 文章 / 开发逻辑 / FAQ / Connect）。备份：backups/works-merge-20261220。已部署至 GitHub Pages（2026-12-20）。
 
-## 2026-12-20（二）英雄页：「我的经历」首屏 + 「我的作品」首屏（仅本地，未上传 GitHub）
+## 2026-12-20（二）英雄页：「我的经历」首屏 + 「我的作品」首屏
 
 - 全站更名：14 个主导航页正文/导航/页脚/tag/title 的「关于我」→「我的经历」（.notes/rename_about_to_exp.py）；文件名仍为 about.html，链接不变。
 - about.html 首屏重构为英雄页（`section.phero.phero--about#top`，原 phero--sm + abouttop 合并）：标题（Get to Know Me + 副标）+ 印象标签 6 条 + 头像全部收进首屏（100svh）；3D K 的 data-pose 调为 `0.72,0.24,1.1,0.2,0.6,-0.12`，避免压住头像与图注。教育/工作经历、我的优势、CTA 不变。
 - works.html 新增首屏英雄页（`section.phero.phero--works#top`，main 不再带 id）：左侧标题（tag `( 02 — 我的作品 )`、h1 All My Works、副标）+ 目录 `nav.toc`（三列：我的作品 06 / 我的 Skill 05 / 我的文章 08，共 19 个锚点链接到 #services / #skills / #articles 及各条目 id）；原跑马灯 `.marquee` 移入英雄页底部，`min-height:100svh` + flex 布局使跑马灯底边正好贴首屏底边（1440×900 / 1866×841 实测 mqBottom = innerHeight）。≤900px 目录两列（文章列跨两列），≤760px 单列并缩字号/标题。
 - CSS 末尾追加「2026-12-20 英雄页」块：`.phero--about` / `.abouthero*`、`.works-main{padding-top:0}`、`.phero--works*`、`.whero*`、`.toc*` 及 900 / 760 断点；`.phero--about+section{padding-top:0}`、`.phero--works+section{padding-top:clamp(70px,12vh,160px)}`。
 - js/main.js `goTo()` 修复：读取目标元素 `scrollMarginTop` 并作为 Lenis `offset` 传入（无 Lenis 时手动扣减），锚点跳转不再被固定导航遮挡（works 目录、组件页目录、页脚回顶部都生效）。版本号 20261220a → 20261220b（15 页 32 处）。
-- 本地验证（预览截图/ae3_*.png、we2_d*.png、we2_anchor_*.png）：1866/1440/1024/390/360 五视口 0 报错、无横向溢出；about 首屏各块底边 < innerHeight（1866: adv 697 / portrait 710 / innerH 841）；works 目录与锚点跳转落点正确（top≈56–90px）。README 增量更新。**未部署，等用户确认后再上传 GitHub。**
+- 本地验证（预览截图/ae3_*.png、we2_d*.png、we2_anchor_*.png）：1866/1440/1024/390/360 五视口 0 报错、无横向溢出；about 首屏各块底边 < innerHeight（1866: adv 697 / portrait 710 / innerH 841）；works 目录与锚点跳转落点正确（top≈56–90px）。README 增量更新。已部署至 GitHub Pages（2026-12-20）。
+
+## 2026-12-20（三）GitHub 迭代式部署
+
+- 把 12-20 的本地改动整理为 4 个语义化提交并推送 origin/main：
+  1. `feat(works)` 作品页三合一 + 条目左 1/3 布局 + 导航精简（6f4d2a1）
+  2. `feat(about)` 我的经历首屏英雄页 + 全站更名（2f20eb8）
+  3. `feat(works)` 我的作品首屏英雄页 + 锚点跳转修复（99f1c50）
+  4. `docs` README 英雄页记录 + 资源版本号 20261220b（7715b48）
+- GitHub Pages 构建成功（commits 已上线）；线上抽检：works.html 含 19 条详情 / #skills / #articles / 英雄页目录；about.html 标题「我的经历 · 胡运奇」含 abouthero；index.html 入口指向 works.html#skills / #articles；全站资源版本号 20261220b。
