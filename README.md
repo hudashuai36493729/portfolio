@@ -597,3 +597,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221e → 20261221f（15 页 33 处）。
 - 本地验证（`.notes/shot_works_v3.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；图册顶（y=2289）与内容 top 对齐；三张展示图位置 front(x832,y2289) / mid(745,2343) / back(658,2397) 呈左下→右上；5 张 Skill 卡片同为 469px 且背景色一致；灯箱副标「客户关系管理系统 · 展示图册 · 6 张」，Esc 关闭正常；`verify_all` 15 页全 OK。截图 预览截图/wv3_*.png、wv4_d1024_index.png。
 - 已部署至 GitHub Pages（2026-12-21）：`69a634a feat(works): 作品页 v3——展示图册叠放 + 目录链接块 + 按钮统一 + Skill 卡片齐平`、`f288962 docs: README 作品页 v3 记录`；线上抽检 works.html / css/style.css / js/gallery.js 均包含新内容与版本号 20261221f。
+- 展示图册叠放方向修正（用户反馈）：第一张改为左下角、最前（front left:0; bottom:0; z-index:3），第二、三张依次向右上、往后排（mid left:15%/top:15%/z2，back left:30%/top:0/z1）；hover 时 front 向左下轻移、back 向右上轻移；版本号 20261221f → 20261221g（15 页 33 处）。实测 1440：front(658,441) / mid(745,387) / back(832,333)，390：front(28,625) / mid(78,594) / back(128,563)，无横向溢出、图片顺序与 z-index 正确；截图 预览截图/pk_*.png。
