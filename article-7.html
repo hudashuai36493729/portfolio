@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218n">
+<link rel="stylesheet" href="css/style.css?v=20261220a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI长期开发中如何避免混乱累积","description":"用 AI 长期做开发，代码为什么越攒越乱：补丁叠补丁、坏写法被当成范例、没人认长期账。写了我自己的做法：先想清边界再动手、改得对不止是能跑、定期回头收拾。","url":"article-7.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
 <script>
   // Apply saved theme before first paint; skip the long intro on repeat views.
@@ -80,14 +80,12 @@
     <a href="index.html">首页</a>
     <a href="about.html">关于我</a>
     <a href="works.html">我的作品</a>
-    <a href="skills.html">我的 Skill</a>
-    <a href="articles.html" aria-current="page">我的文章</a>
-    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
   </nav>
   <div class="nav__right">
     <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
       <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
     </button>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
     <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
   </div>
 </header>
@@ -133,7 +131,7 @@
 <p>谁决定用 AI 写，谁就得认它的长期账。它把速度提上去了，这快出来的时间拿去干什么，是自己的事。可以拿去堆一个没人敢动的仓库，也可以拿去换一个还能接着改的东西。</p>
 <p>我现在还是会经常说「先这样」。区别是说完之后会补一句：这个是临时的，记下来，回头处理；还是从今天起就这样，那得一起想好它该怎么长。AI 会把每一个「先这样」都变成「以后就这样」。不想让它越攒越乱，总得有人在那一刻多问自己一遍。</p>
       </article>
-      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="articles.html" data-cursor="返回">← 返回全部文章</a></div>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><a class="link mono" href="works.html#articles" data-cursor="返回">← 返回全部文章</a></div>
     </div>
   </section>
 
@@ -160,7 +158,7 @@
       </div>
       <div>
         <p class="mono footer__h">四处看看</p>
-        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="skills.html">Skill</a><br><a href="articles.html">文章</a><br><a href="contact.html">联系</a></p>
+        <p><a href="index.html">首页</a><br><a href="about.html">关于我</a><br><a href="works.html">作品</a><br><a href="works.html#skills">Skill</a><br><a href="works.html#articles">文章</a><br><a href="contact.html">联系</a></p>
       </div>
       <div>
         <p class="mono footer__h">其他</p>
@@ -178,6 +176,6 @@
 </footer>
 
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=20261218n"></script>
+<script type="module" src="js/main.js?v=20261220a"></script>
 </body>
 </html>

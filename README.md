@@ -524,3 +524,12 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - skills.html 的 phero 英文大标题由「Review & Asset & Skill」改为「Review & Skill」（复盘→Review、skill 保留，去掉 Asset；显示时 CSS 自动大写）。中文副标「把复盘变为资产沉淀」不变。
 - 全站资源版本号 20261218m → 20261218n（15 个 HTML、30 处）；字体子集重跑（1359 unique chars，179872 bytes）。
 - 本地验证：1440/1920/2560/1024/768/430/390/360 八视口标题均为单行、英文标题不折行不溢出、5 张卡片正常、0 页面/控制台/HTTP 错误；截图 预览截图/title_n_desk_top.png、title_n_mob_top.png 等。
+
+## 2026-12-20 作品页三合一 + 条目左 1/3 布局 + 导航调整（仅本地，未上传 GitHub）
+
+- works.html 在原 6 个作品之后依次新增两个区块：`section#skills`（data-rail="Skill"，head「我的 Skill / Five Skills / 五个 Skill」，5 条 skill detail，原 id 不变）与 `section#articles`（data-rail="文章"，head「我的文章 / Eight Articles / 八篇文章」，8 条 article detail，原 id 不变），共 19 条 `article.detail`；meta/og/twitter 描述同步补充 Skill/文章。
+- 详情条目布局：style.css 末尾追加覆盖块，`.detail` 改为 `minmax(0,1fr) minmax(0,2fr)`，编号 + 标题 + `.detail__copy` 全部放左列（1/3 宽，描述在标题下方），右侧 2/3 留空给后续演示视频/图集；标题字号在左栏下改为 `clamp(36px,4.1vw,78px)`（skill 标题 `clamp(30px,3.2vw,56px)`）；≤1100px 单列全宽堆叠；`#skills,#articles` 补 `scroll-margin-top`。
+- 全站 14 个主导航页面（index/about/works/contact/skills/articles/article-1..8）：`.nav__links` 只剩「首页 / 关于我 / 我的作品」（保留各页 aria-current）；删除 nav__links 内的 `a.nav__resume`，在 `.nav__right` 的 theme 与「联系我」之间新增 `a.nav__resume`（简历下载）；`.nav__right .nav__resume` 补独立样式（≤760px 字号 10px）。
+- 入口同步：index.html 两个 svc 入口 07 My Skills → `works.html#skills`、08 My Articles → `works.html#articles`；全站 footer「四处看看」的 Skill/文章 → `works.html#skills` / `works.html#articles`；article-1..8 的「← 返回全部文章」→ `works.html#articles`。旧 skills.html / articles.html 保留可访问（不进导航）。
+- 全站资源版本号 20261218n → 20261220a。
+- 本地验证（预览截图/wm_*.png）：1440 下左列宽 414px、右 2/3 空；390/360 无横向溢出、0 报错；锚点点击/rail 圆点/旧文章页返回/旧 skills·articles 页均可正常切换（rail 标签：作品 / Skill / 文章 / 开发逻辑 / FAQ / Connect）。备份：backups/works-merge-20261220。**未部署，等用户确认后再上传 GitHub。**
