@@ -584,3 +584,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 作品条目右栏图册改为「相册包」`.dgal__pack`：`js/gallery.js` 用 3 张截图叠放注入（front / mid / back 错位旋转，hover 微微展开）+ 右上角「N 张」角标，整块仍是 button 点击打开 `.glb` 灯箱；`.detail > .dgal` 改为居中、gap 16、`dgal__row` 宽 580px；≤1100px 图册落到条目内容下方全宽。
 - 版本号 20261221d → 20261221e（15 页 33 处，components 代码块示例同步）。
 - 本地验证（`.notes/shot_works_v2.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror、hero 高 = innerHeight；灯箱开/关正常；截图 预览截图/wv2_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`147dc96 feat(works): 作品页 v2——英雄页再设计 + Skill 卡片 + 文章横栏 + 相册包`、`24ca68c docs: README 作品页 v2 记录`；线上抽检 works.html / css/style.css / js/gallery.js 均包含新内容和版本号 20261221e。
