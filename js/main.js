@@ -23,8 +23,13 @@ if (!reduce && window.Lenis) {
 const goTo = (target) => {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  // 锚点跳转尊重元素的 scroll-margin-top（固定导航为标题让出的距离）；Lenis 的 scrollTo 不会自动读取它
+  const sm = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  if (lenis) lenis.scrollTo(el, { duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 4), offset: -sm });
+  else {
+    const top = el.getBoundingClientRect().top + scrollY - sm;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }
 };
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href'); if (id.length < 2) return;

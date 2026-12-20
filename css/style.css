@@ -2206,8 +2206,7 @@ margin:30px 0 10px}
 }
 /* ============ works-merge-20261220 end ============ */
 
-
-/* ============ 2026-12-20 英雄页：我的经历 ============ */
+/* ============ 2026-12-20 英雄页：我的经历 + 我的作品 ============ */
 
 /* 我的经历：标题 + 印象标签 + 头像全部收进首屏 */
 .phero--about{display:block;min-height:100svh;padding:clamp(104px,12.5vh,136px) 0 clamp(28px,4vh,44px)}
@@ -2226,15 +2225,43 @@ margin:30px 0 10px}
 .phero--about + section{padding-top:0}
 .phero--about + .aboutsec{margin-top:clamp(16px,3vh,40px)}
 
+/* 我的作品：英雄页 = 标题 + 目录 + 贴首屏底部的跑马灯 */
+.works-main{padding-top:0}
+.phero--works{display:flex;flex-direction:column;align-items:stretch;min-height:100svh;padding:0}
+.phero--works > .wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(100px,13vh,136px);padding-bottom:clamp(14px,2.4vh,30px)}
+.whero{display:grid;gap:clamp(16px,3vh,36px)}
+.whero__head{display:grid;gap:clamp(8px,1.4vh,16px);justify-items:start}
+.phero--works h1{font-size:clamp(50px,6.2vw,118px)}
+.phero--works .phero__sub{max-width:52ch}
+.toc{display:grid;grid-template-columns:1fr .9fr 1.22fr;gap:clamp(18px,2.8vw,48px);border-top:1px solid var(--line);padding-top:clamp(12px,1.8vh,20px)}
+.toc__col{display:grid;gap:8px;align-content:start;min-width:0}
+.toc__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:9px;text-decoration:none}
+.toc__n{font-size:11px;letter-spacing:.1em;color:color-mix(in srgb,var(--fg) 40%,transparent);transition:color .3s var(--ease)}
+.toc__head:hover .toc__n{color:var(--pop)}
+.toc__list{list-style:none;margin:0;padding:0;display:grid}
+.toc__list li{min-width:0}
+.toc__list a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:color-mix(in srgb,var(--fg) 78%,transparent);font-size:clamp(13px,.98vw,15.5px);line-height:1.35;transition:color .3s var(--ease),transform .35s var(--ease)}
+.toc__list a:hover{color:var(--fg);transform:translateX(4px)}
+.toc__i{flex:0 0 auto;font-size:10px;letter-spacing:.08em;color:var(--accent);transition:color .3s var(--ease)}
+.toc__list a:hover .toc__i{color:var(--pop)}
+.phero--works + section{padding-top:clamp(70px,12vh,160px)}
+
 @media (max-width:900px){
   .abouthero__body{grid-template-columns:1fr;gap:22px}
   .abouthero .abouttop__portrait{order:-1;justify-items:start}
   .phero--about h1{font-size:clamp(46px,9.6vw,90px)}
+  .toc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(14px,2.4vh,22px)}
+  .toc__col:last-child{grid-column:1 / -1}
 }
 @media (max-width:760px){
   .phero--about{padding-top:130px}
   .phero--about .abouttop__adv h2{font-size:clamp(32px,9vw,44px)}
   .abouthero .abouttop__portrait img{width:min(56vw,220px)}
   .phero--about .adv li{font-size:14px}
+  .phero--works h1{font-size:clamp(44px,12vw,80px)}
+  .phero--works > .wrap{padding-top:132px}
+  .toc{grid-template-columns:1fr;gap:18px}
+  .toc__col:last-child{grid-column:auto}
+  .toc__list a{font-size:13.5px;padding:6px 0}
 }
-/* ============ about-hero-20261220 end ============ */
+/* ============ heroes-20261220 end ============ */
