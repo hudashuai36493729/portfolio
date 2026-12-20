@@ -2265,3 +2265,91 @@ margin:30px 0 10px}
   .toc__list a{font-size:13.5px;padding:6px 0}
 }
 /* ============ heroes-20261220 end ============ */
+
+
+/* ============ 2026-12-21 英雄页二次调整：我的经历 + 我的作品 ============ */
+
+/* 我的经历：严格一屏（100svh），标题 / 印象标签 / 头像 / 名字全部收进首屏 */
+.phero--about{height:100svh;min-height:560px;padding:clamp(104px,12.5vh,136px) 0 clamp(20px,3vh,36px);overflow:hidden}
+.phero--about .wrap{height:100%}
+.abouthero{height:100%;align-content:center;gap:clamp(12px,2.4vh,28px)}
+.abouthero__head{gap:clamp(6px,1.1vh,14px)}
+.phero--about h1{font-size:min(clamp(54px,7.4vw,132px),15vh)}
+.abouthero__body{gap:clamp(20px,4vw,64px)}
+.abouthero .abouttop__portrait img{height:auto;width:min(clamp(170px,18vw,300px),30vh)}
+.phero--about .abouttop__adv h2{font-size:min(clamp(36px,3.5vw,62px),5.6vh)}
+.phero--about .adv__lead{line-height:1.6}
+.phero--about .adv{gap:4px}
+.phero--about .adv li{line-height:1.55}
+.phero--about + .marquee + .aboutsec{margin-top:clamp(28px,5vh,60px)}
+
+/* 我的作品：英雄页 = 标题 + 目录（严格 100svh）；跑马灯在英雄页正下方 */
+.phero--works{display:flex;flex-direction:column;justify-content:center;height:100svh;min-height:560px;padding:clamp(92px,11vh,120px) 0 clamp(14px,2.4vh,26px);overflow:hidden}
+.phero--works > .wrap{display:block;flex:none;padding-top:0;padding-bottom:0}
+.whero{gap:clamp(14px,2.6vh,30px)}
+
+/* 目录：作品列保留 6 条（英文名 + 中文名）；Skill / 文章列只做一个大入口 */
+.toc{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.9fr)}
+.toc__col--link{display:flex;flex-direction:column}
+.toc__name{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:1px;min-width:0}
+.toc__en{font-weight:500}
+.toc__cn{font-size:.8em;letter-spacing:.02em;color:color-mix(in srgb,var(--fg) 52%,transparent);transition:color .3s var(--ease)}
+.toc__list a:hover .toc__cn{color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.toc__go-s{margin-left:auto;font-size:11px;color:var(--accent);opacity:0;transform:translate(-4px,2px);transition:opacity .3s var(--ease),transform .35s var(--ease)}
+.toc__list a:hover .toc__go-s{opacity:1;transform:none}
+.toc__card{flex:1 1 auto;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);min-width:0;color:inherit;text-decoration:none}
+.toc__card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:9px}
+.toc__big{display:block;font-size:clamp(24px,2.4vw,42px);line-height:.95;color:color-mix(in srgb,var(--fg) 88%,transparent);transition:color .3s var(--ease)}
+.toc__desc{font-size:clamp(12.5px,.95vw,14px);line-height:1.6;color:color-mix(in srgb,var(--fg) 58%,transparent)}
+.toc__go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding-top:6px;font-size:11px;letter-spacing:.12em;color:color-mix(in srgb,var(--fg) 72%,transparent);transition:color .3s var(--ease)}
+.toc__go b{display:inline-block;transition:transform .35s var(--ease)}
+.toc__card:hover .toc__big,.toc__card:hover .toc__n,.toc__card:hover .toc__go{color:var(--pop)}
+.toc__card:hover .toc__go b{transform:translateX(4px)}
+
+@media (max-width:1100px){
+  .phero--works h1{font-size:clamp(44px,5.8vw,96px)}
+}
+@media (max-width:900px){
+  .toc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(14px,2.2vh,22px)}
+  .toc__col--works{grid-column:1 / -1}
+  .toc__col:last-child{grid-column:auto}
+  .phero--about h1{font-size:min(clamp(42px,9.6vw,90px),11vh)}
+  .abouthero .abouttop__portrait img{width:min(52vw,200px,27vh)}
+  .phero--about .abouttop__adv h2{font-size:min(clamp(30px,8.6vw,44px),5vh)}
+  .phero--about .adv li{font-size:clamp(12.5px,3.4vw,14px);line-height:1.5}
+}
+@media (max-width:760px){
+  .phero--about{padding-top:104px;padding-bottom:clamp(14px,2.4vh,22px)}
+  .abouthero{gap:10px}
+  .abouthero__body{gap:14px}
+  .abouthero .abouttop__adv{gap:8px}
+  .phero--about .adv li{font-size:12.5px}
+  .phero--about .adv{padding-left:12px}
+  .phero--about .adv__lead{display:none}
+  .phero--works{padding-top:104px}
+  .phero--works h1{font-size:clamp(42px,11.5vw,72px)}
+  .whero{gap:14px}
+  .toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding-top:12px}
+  .toc__col--works{grid-column:1 / -1}
+  .toc__col:last-child{grid-column:auto}
+  .toc__list a{font-size:13px;padding:4px 0}
+  .toc__big{font-size:22px}
+  .toc__desc{font-size:11.5px}
+  .toc__card{gap:8px}
+}
+/* 矮屏手机：压缩我的经历英雄页（头像 130 / 字号缩小 / 收紧间距），保证仍是一屏 */
+@media (max-width:760px) and (max-height:720px){
+  .phero--about{padding-top:112px;padding-bottom:8px}
+  .abouthero{height:auto;min-height:100%;align-content:start;gap:6px}
+  .abouthero__head{gap:4px}
+  .phero--about h1{font-size:32px}
+  .phero--about .phero__sub{font-size:14.5px;line-height:1.5}
+  .abouthero .abouttop__portrait img{width:min(40vw,130px,19vh)}
+  .abouthero .abouttop__portrait{gap:8px}
+  .abouthero__body{gap:8px}
+  .abouthero .abouttop__adv{gap:5px}
+  .phero--about .abouttop__adv h2{font-size:24px}
+  .phero--about .adv li{font-size:11px;line-height:1.42}
+  .phero--about .adv{gap:2px}
+}
+/* ============ heroes-20261221 end ============ */
