@@ -2549,3 +2549,49 @@ html.glb-lock{overflow:hidden}
   .skills-grid{grid-template-columns:1fr}
 }
 /* ============ works-redo-20261221 end ============ */
+/* ============ 2026-12-21 作品页 v3：索引链接块 / 展示图册叠放 / 按钮 / 卡片统一 ============ */
+.windex__col--link{display:flex}
+.wi-link{flex:1 1 auto;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);min-width:0;padding:clamp(12px,1.4vw,16px) 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:color .3s var(--ease)}
+.wi-link__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wi-link__n{font-size:11px;letter-spacing:.1em;color:var(--accent)}
+.wi-link__k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--fg) 40%,transparent)}
+.wi-link__big{font-size:clamp(26px,2.6vw,46px);line-height:.94;color:color-mix(in srgb,var(--fg) 90%,transparent);transition:color .3s var(--ease)}
+.wi-link__desc{font-size:clamp(12.5px,.95vw,14px);line-height:1.6;color:color-mix(in srgb,var(--fg) 58%,transparent)}
+.wi-link__go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding-top:10px;width:max-content;font-size:11px;letter-spacing:.12em;color:color-mix(in srgb,var(--fg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--fg) 28%,transparent);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.wi-link__go b{display:inline-block;transition:transform .35s var(--ease)}
+.wi-link:hover .wi-link__big,.wi-link:hover .wi-link__n,.wi-link:hover .wi-link__go{color:var(--accent)}
+.wi-link:hover .wi-link__go{border-color:var(--accent)}
+.wi-link:hover .wi-link__go b{transform:translateX(4px)}
+.wi-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+
+/* 详情按钮：GitHub 仓库（左） / 网页展示版（右） */
+.detail__actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;margin-top:2px}
+.detail__actions .link{margin-top:0}
+
+/* 展示图册：相册包（左下 → 右上层层叠）+ 顶对齐内容 */
+.detail > .detail__copy{align-self:start}
+@media (min-width:1101px){
+  .detail > .dgal{grid-row:3}
+}
+.dgal__pack{margin-top:0}
+.dgal__pk{width:70%;height:auto;aspect-ratio:16/10;border-radius:12px;box-shadow:0 16px 38px -26px color-mix(in srgb,var(--fg) 55%,transparent)}
+.dgal__pk--front{left:auto;right:0;top:0;z-index:3;transform:none}
+.dgal__pk--mid{left:15%;top:15%;z-index:2;opacity:.94;filter:saturate(.96) brightness(.99);transform:none}
+.dgal__pk--back{left:0;top:30%;z-index:1;opacity:.86;filter:saturate(.9) brightness(.97);transform:none}
+.dgal:hover .dgal__pk--front{transform:translate(1.2%,-1.2%)}
+.dgal:hover .dgal__pk--mid{transform:translate(.4%,-.4%)}
+.dgal:hover .dgal__pk--back{transform:translate(-.8%,.8%)}
+.dgal__badge{right:10px;top:10px}
+
+/* Skill 卡片：统一颜色，控制高度 */
+.scard__p{line-height:1.7}
+@media (max-width:1100px){
+  .windex__grid{grid-template-columns:1fr 1fr}
+  .windex__col--works{grid-column:1 / -1}
+}
+
+@media (max-width:760px){
+  .wi-link{padding:12px 0 10px}
+  .wi-link__big{font-size:28px}
+}
+/* ============ works-v3-20261221 end ============ */

@@ -1,4 +1,4 @@
-/* SeeK · 作品界面图册：列表缩略图 + 全屏灯箱 */
+/* SeeK · 作品展示图册：列表缩略图 + 全屏灯箱 */
 (() => {
   const GALLERIES = {
     'easy-crm': [
@@ -76,7 +76,7 @@
   glb.id = 'glb';
   glb.setAttribute('role', 'dialog');
   glb.setAttribute('aria-modal', 'true');
-  glb.setAttribute('aria-label', '作品界面图册');
+  glb.setAttribute('aria-label', '作品展示图册');
   glb.setAttribute('aria-hidden', 'true');
   glb.innerHTML = `
     <div class="glb__bar">
@@ -154,7 +154,7 @@
     const cn = (art && art.querySelector('h3 .cn') ? art.querySelector('h3 .cn').textContent : '').trim();
     cur = { id: gid, shots, idx: 0, label: cn || en, lastFocus: document.activeElement };
     elTitle.textContent = en;
-    elSub.textContent = (cn ? cn + ' · ' : '') + '界面图册 · ' + shots.length + ' 张';
+    elSub.textContent = (cn ? cn + ' · ' : '') + '展示图册 · ' + shots.length + ' 张';
     buildThumbs();
     render();
     glb.classList.add('is-open');
