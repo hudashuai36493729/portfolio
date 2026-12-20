@@ -2652,3 +2652,11 @@ html.glb-lock{overflow:hidden}
 .dgal:hover .dgal__shot .dgal__pk{transform:none}
 .dgal__row{width:min(100%,320px)}
 /* ============ works-v6-album-20261221 end ============ */
+
+/* ============ 2026-12-21 展示图册 v7：相册包外框 ============ */
+.dgal__pack{width:min(100%,360px);aspect-ratio:9/7.25;border:1px solid color-mix(in srgb,var(--fg) 34%,transparent);border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg2) 60%,transparent));box-shadow:0 22px 46px -30px color-mix(in srgb,var(--fg) 45%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 38%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.dgal__pack::before{content:"";position:absolute;inset:9px;border:1px dashed color-mix(in srgb,var(--fg) 26%,transparent);border-radius:12px;pointer-events:none;z-index:0}
+.dgal__pack::after{content:"相册包 · ALBUM";position:absolute;left:50%;top:-11px;transform:translateX(-50%);padding:4px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--fg) 24%,transparent);background:var(--bg);color:var(--accent);font:500 10px/1.2 var(--mono);letter-spacing:.16em;white-space:nowrap;z-index:8;box-shadow:0 6px 14px -10px color-mix(in srgb,var(--fg) 40%,transparent)}
+.dgal:hover .dgal__pack{border-color:var(--accent);box-shadow:0 26px 52px -30px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent)}
+.dgal__row{width:min(100%,360px)}
+/* ============ works-v7-album-20261221 end ============ */
