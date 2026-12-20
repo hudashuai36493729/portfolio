@@ -19,8 +19,8 @@ npx serve .
 | 页面 | 内容 |
 | --- | --- |
 | index.html | 首页：hero 姓名 + 信条 + 8 个入口（6 作品 + Skill + 文章）+ 坐标 + CTA |
-| about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像）+ 教育与工作经历 + 我的优势 |
-| works.html | 我的作品：首屏英雄页（标题 + 目录 + 跑马灯）+ 6 个作品 + 我的 Skill（#skills，5 个）+ 我的文章（#articles，8 篇），条目内容在左 1/3、右 2/3 留白；含开发逻辑 + FAQ |
+| about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像，严格一屏 100svh）+ 跑马灯「终身学习 K 越努力越幸运」+ 教育与工作经历 + 我的优势 |
+| works.html | 我的作品：首屏英雄页（标题 + 目录：作品 6 条带中文名 / Skill·文章大入口，严格一屏 100svh）+ 跑马灯（英雄页正下方）+ 6 个作品 + 我的 Skill（#skills，5 个）+ 我的文章（#articles，8 篇），条目内容在左 1/3、右 2/3 留白；含开发逻辑 + FAQ |
 | skills.html | （旧页保留可访问，不再进导航）5 个 Skill 摘要 |
 | articles.html | （旧页保留可访问，不再进导航）8 篇实战文章摘要 |
 | article-1..8.html | 文章详情页 |
@@ -554,3 +554,11 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
   3. `feat(works)` 我的作品首屏英雄页 + 锚点跳转修复（99f1c50）
   4. `docs` README 英雄页记录 + 资源版本号 20261220b（7715b48）
 - GitHub Pages 构建成功（commits 已上线）；线上抽检：works.html 含 19 条详情 / #skills / #articles / 英雄页目录；about.html 标题「我的经历 · 胡运奇」含 abouthero；index.html 入口指向 works.html#skills / #articles；全站资源版本号 20261220b。
+
+## 2026-12-21 英雄页二次调整：我的经历 / 我的作品
+
+- 我的经历（about.html）：英雄页改为严格 100svh 一屏（`.phero--about{height:100svh;min-height:560px;overflow:hidden}`），内容垂直居中；修复头像被拉伸的 bug（`.abouthero .abouttop__portrait img{height:auto}`——此前 HTML 的 height="380" 让头像在宽度缩小时高度恒为 380）；各块加 vh 感知上限（h1 15vh、头像 `min(clamp(170px,18vw,300px),30vh)`、h2 5.6vh、间距 vh clamp），头像下的名字「胡运奇」完整显示在首屏内；≤900 单列、隐藏 `.adv__lead`；新增矮屏手机（≤760 且 ≤720 高）压缩模式（头像 130、h1 32px、列表 11px），375×667 / 360×640 也能一屏。
+- 我的经历新增跑马灯：hero 与 `section.aboutsec#experience` 之间插入 `.marquee`（跑马灯顶部 = 英雄页底部 = innerHeight，首屏看不到，下滚才露出）；周期「终身学习 + svg#mark + 越努力越幸运(out) + svg#mark」×6（12 span + 12 svg，与首页同样的两半循环）；间距 `.phero--about + .marquee + .aboutsec{margin-top:clamp(28px,5vh,60px)}`。
+- 我的作品（works.html）：跑马灯从英雄页内移出，放到 hero 之后、`#services` 之前（`.phero--works{height:100svh}` 严格一屏，跑马灯顶部 = innerHeight）；英雄页内容（标题 + 目录）垂直居中。目录重做：作品列保留 6 条并加中文名（Easy CRM 客户关系管理系统 / B2B Lead Radar B2B 获客雷达 / Hooker 自动获客工具 / Bilibili View Predictor B站播放量预测 / Marketing Workflow 营销工作流优化 / Live Danmu AI 直播弹幕智能采集回复系统）；Skill / 文章两列不再列明细，各做一个大入口卡片（Five Skills / 把复盘沉淀成可复用的方法 / 点击查看 → → #skills；Eight Articles / 八篇实战文章，来自亲手做过的项目 / 点击查看 → → #articles）；所有目录链接（列头、作品行、大卡片）加 `data-cursor="点击查看"`（悬停显示「点击查看」光标标签），hover 时作品行位移 + ↗ 出现、卡片标题变强调色 + 箭头右移。≤900 / ≤760 目录两列（作品列跨两列）。
+- 全站资源版本号 20261220b → 20261220c（15 页 32 处）。
+- 本地验证（`.notes/measure_heros.py`、`.notes/measure_heros_short.py`、`.notes/shot_heroes2.py`、`.notes/shot_h2_checks.py`、`.notes/verify_all_20261220.py`）：1920×1080 / 1866×841 / 1792×1024 / 2560×1440 / 1536×864 / 1440×900 / 1366×768 / 1366×690 / 1280×720 / 1280×600 / 1024×768 / 430×932 / 390×844 / 375×667 / 360×640 / 360×800 全部：hero 高 = innerHeight、marquee 顶 = innerHeight、内容底边 < hero 底边、无横向溢出、0 报错；目录锚点点击落点 top≈90px；15 页桌面/手机导航均为 首页/我的经历/我的作品 + 简历下载在联系我左侧。截图 预览截图/h2_*.png、h3_*.png、h4_*.png。已部署至 GitHub Pages（2026-12-21）。
