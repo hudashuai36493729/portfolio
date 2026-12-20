@@ -20,7 +20,7 @@ npx serve .
 | --- | --- |
 | index.html | 首页：hero 姓名 + 信条 + 8 个入口（6 作品 + Skill + 文章）+ 坐标 + CTA |
 | about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像，严格一屏 100svh）+ 跑马灯「终身学习 K 越努力越幸运」+ 教育与工作经历 + 我的优势 |
-| works.html | 我的作品：首屏英雄页（SELECTED WORKS 巨幅字排版 + 三行说明 + SCROLL / 06 WORKS · 05 SKILLS · 08 ARTICLES，严格一屏 100svh）+ 跑马灯（英雄页正下方）+ 目录区「THE INDEX / 目录」（作品 6 条带中英文名 + Skill·文章两张入口卡，点击锚点跳转）+ 6 个作品 + 我的 Skill（#skills，5 个）+ 我的文章（#articles，8 篇），条目内容在左 1/3、右 2/3 放界面图册（点击打开灯箱）；含开发逻辑 + FAQ |
+| works.html | 我的作品：首屏英雄页（SELECTED 实心 + WORKS 描边巨幅字 + 跑马灯同款红色 mark + FROM BUSINESS PROBLEMS TO AI TOOLS + SCROLL / 06 WORKS · 05 SKILLS · 08 ARTICLES，严格一屏 100svh）+ 跑马灯 +「THE INDEX / 目录」区块（作品 6 行中英文列表 + Skill·文章两张入口卡）+ 6 个作品（左 1/3 文字，右 2/3 相册包，点击打开灯箱）+ 我的 Skill（#skills，5 张卡片）+ 我的文章（#articles，8 行横栏列表）；含开发逻辑 + FAQ |
 | skills.html | （旧页保留可访问，不再进导航）5 个 Skill 摘要 |
 | articles.html | （旧页保留可访问，不再进导航）8 篇实战文章摘要 |
 | article-1..8.html | 文章详情页 |
@@ -574,3 +574,13 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261220c → 20261221d（15 页 32 处，另有 gallery.js 自身的 `?v=20261221d`）。
 - 本地验证（`.notes/shot_works_redo.py` + `.notes/debug_anchor4.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 下 hero 高 = innerHeight、marquee 顶 = innerHeight、无横向溢出、0 pageerror；图册灯箱打开（01 / 06）→ 下一张（02 / 06）→ Esc 关闭、标题 / 图注 / 计数正确；锚点点击（用户在目录可见时点击）#hooker / #skills 落点 top≈90px。截图 预览截图/wr_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`b56f68a feat(works): 作品页重做——新英雄页 + 目录区 + 界面图册 + 去模块小标题`、`7b57333 docs: README 作品页重做记录`；线上抽检 works.html / css/style.css / js/gallery.js / about.html / index.html 与图册图片均 200 且包含新改内容，版本号 20261221d。
+
+## 2026-12-21（三）作品页 v2：英雄页再设计 / Skill 卡片 / 文章横栏 / 相册包
+
+- 我的作品英雄页重做（`section.wh#top`，替换上一版 `.phero--works`）：两行巨幅字「SELECTED」实心 + 「WORKS」描边（复用跑马灯 `.out` 的描边规则：Noto Sans SC 900、背景色填充 + 背景色描边 1.1px，用户提供参考为「像滚动字条一样」）+ 跑马灯同款红色 `#mark` 箭头 + strip「FROM BUSINESS PROBLEMS TO AI TOOLS」（letter-spacing .2em → .1em，≤760 .07em，字母不再散）+ 新 lede「6个作品、5个skill、8篇文章均来源于真实业务问题或学习经验分享。」+ SCROLL + 统计 06 WORKS / 05 SKILLS / 08 ARTICLES；`height:100svh` 严格一屏。
+- 目录移出英雄页：原 3 列目录改为跑马灯下方独立 `.windex#index`（data-rail="目录"）；head 改为「THE INDEX / 目录」；三列（1.6fr / .8fr / .9fr）：作品 6 行列表（序号 + 英文名 + 中文名）+ Skill / 文章两张入口卡；卡片大标题改为 My Skills / My Articles（中文「我的 Skill」「我的文章」）；各区块 head 改为 My Works / 我的作品、My Skills / 我的 Skill、My Articles / 我的文章。
+- 我的 Skill 改为卡片网格 `.skills-grid`（5 张 `.scard`，第 3 张 `.scard--accent` 珊瑚色底；结构：顶部「01 / META SKILL + SKILL」、中文大标题、仓库名、引导句、1–2 段正文、底部 chips + 「GitHub 仓库 →」链接；≤1180 三列、≤760 两列、≤520 一列）。
+- 我的文章改为横栏列表 `.alist`（8 行 `a.arow` 整行可点进 article-N.html）：左侧英文名 + 中文副题，右侧简短描述（取原 detail__line），下边线分隔，hover 行内强调；≤760 单列堆叠（英文 22px / 中文 12px / 描述 12.5px）。
+- 作品条目右栏图册改为「相册包」`.dgal__pack`：`js/gallery.js` 用 3 张截图叠放注入（front / mid / back 错位旋转，hover 微微展开）+ 右上角「N 张」角标，整块仍是 button 点击打开 `.glb` 灯箱；`.detail > .dgal` 改为居中、gap 16、`dgal__row` 宽 580px；≤1100px 图册落到条目内容下方全宽。
+- 版本号 20261221d → 20261221e（15 页 33 处，components 代码块示例同步）。
+- 本地验证（`.notes/shot_works_v2.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror、hero 高 = innerHeight；灯箱开/关正常；截图 预览截图/wv2_*.png。
