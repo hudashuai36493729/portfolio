@@ -49,7 +49,7 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个相册包注入叠放的三张封面图 + 数量角标
+  // 给每个相册包注入三张拍立得照片（第一张在最前左下，二、三张往右上、往后排）+ 数量圆贴
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
@@ -57,16 +57,25 @@
     if (!pack || pack.querySelector('img')) return;
     const cls = ['front', 'mid', 'back'];
     shots.slice(0, 3).forEach((s, i) => {
+      const print = document.createElement('span');
+      print.className = 'dgal__print dgal__print--' + cls[i];
       const img = document.createElement('img');
       img.src = SRC + gid + '/' + s.f;
       img.alt = '';
       img.loading = 'lazy';
-      img.className = 'dgal__pk dgal__pk--' + cls[i];
-      pack.appendChild(img);
+      img.className = 'dgal__pk';
+      print.appendChild(img);
+      if (i === 0) {
+        const cap = document.createElement('span');
+        cap.className = 'dgal__cap mono';
+        cap.textContent = s.cap;
+        print.appendChild(cap);
+      }
+      pack.appendChild(print);
     });
     const badge = document.createElement('span');
     badge.className = 'dgal__badge mono';
-    badge.textContent = shots.length + ' 张';
+    badge.innerHTML = '<b>' + shots.length + '</b><span>张</span>';
     pack.appendChild(badge);
   });
 

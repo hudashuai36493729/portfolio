@@ -2596,3 +2596,27 @@ html.glb-lock{overflow:hidden}
   .wi-link__big{font-size:28px}
 }
 /* ============ works-v3-20261221 end ============ */
+
+/* ============ 2026-12-21 展示图册 v4：相册拍立得叠放 ============ */
+.dgal__pack{width:min(100%,620px);aspect-ratio:3/2;margin-top:0}
+.dgal__print{position:absolute;display:block;background:#fbfaf7;color:#1b1b1e;padding:clamp(7px,.68vw,10px) clamp(7px,.68vw,10px) clamp(24px,2.4vw,34px);border-radius:5px;box-shadow:0 28px 56px -34px rgba(18,18,22,.55),0 3px 10px -4px rgba(18,18,22,.18);transition:transform .65s var(--ease),box-shadow .5s var(--ease);will-change:transform}
+.dgal__pk{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;border:0;border-radius:3px;background:#e9e7e3;box-shadow:none;transition:transform .65s var(--ease),opacity .4s var(--ease)}
+.dgal__cap{position:absolute;left:clamp(9px,.8vw,12px);right:clamp(9px,.8vw,12px);bottom:clamp(7px,.75vw,10px);font-size:clamp(8px,.72vw,10px);letter-spacing:.1em;line-height:1.3;color:#5f5e63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 第一张（最前）在左下角；第二、三张依次往右上、往后排 */
+.dgal__print--front{left:0;bottom:5%;width:62%;z-index:3;transform:rotate(-4deg)}
+.dgal__print--mid{left:25%;top:12%;width:56%;z-index:2;transform:rotate(2.5deg);filter:brightness(.985)}
+.dgal__print--back{right:0;top:5%;width:54%;z-index:1;transform:rotate(7deg);filter:brightness(.955)}
+.dgal:hover .dgal__print--front{transform:translate(-2.4%,2.6%) rotate(-7deg);box-shadow:0 36px 64px -34px rgba(18,18,22,.6),0 4px 12px -4px rgba(18,18,22,.2)}
+.dgal:hover .dgal__print--mid{transform:translate(0,-.4%) rotate(1.2deg)}
+.dgal:hover .dgal__print--back{transform:translate(2.2%,-2.4%) rotate(9.5deg)}
+/* 贴在第一张照片上沿的胶带 */
+.dgal__print--front::before{content:"";position:absolute;left:50%;top:clamp(-15px,-1.05vw,-9px);width:34%;height:clamp(16px,1.7vw,23px);transform:translateX(-50%) rotate(-4deg);background:linear-gradient(180deg,color-mix(in srgb,var(--pop) 58%,#fff5ee),color-mix(in srgb,var(--pop) 40%,#fff5ee));opacity:.9;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%,3% 52%);box-shadow:0 2px 6px -2px rgba(18,18,22,.28);z-index:2;pointer-events:none}
+/* 右上角数量圆贴 */
+.dgal__badge{right:1%;top:0;width:clamp(46px,4.2vw,60px);height:clamp(46px,4.2vw,60px);padding:0;border:0;border-radius:50%;background:var(--pop);color:#151517;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;letter-spacing:0;font-family:var(--mono);font-size:clamp(8px,.72vw,10px);transform:rotate(9deg);box-shadow:0 12px 26px -14px rgba(18,18,22,.5);z-index:5}
+.dgal__badge b{font-family:var(--display);font-weight:400;font-size:clamp(15px,1.45vw,21px);letter-spacing:.01em}
+.dgal__badge span{margin-top:3px;opacity:.76;letter-spacing:.16em}
+.dgal__row{width:min(100%,620px)}
+@media (max-width:760px){
+  .dgal__badge{font-size:8px}
+}
+/* ============ works-v4-album-20261221 end ============ */
