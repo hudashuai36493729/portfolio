@@ -647,3 +647,18 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221k → 20261221l（15 页 33 处，`.notes/bump_version_20261221l.py`）。
 - 本地验证（`.notes/shot_pack_v9.py`、`.notes/shot_pack_v9b.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 pack 360×250（top 与条目内容对齐）；6 张叠图 hover 前 left 784…872、z 6→1，全部在框内；其他包（3/4/5/6/7 张）叠图均铺满 328 宽照片区；外框下方无 `.dgal__row`；三主题可见；灯箱打开 01/06 → ArrowRight 02/06 → Esc 关闭正常；`verify_all_20261220.py` 30/30 OK。截图 预览截图/pk9_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`7d58464 feat(works): 展示图册 v8——有序叠放 + 相册封面一体化 + 版本号 20261221l`、`0009cc0 docs: README 展示图册 v8 记录`；Pages built（0009cc0）；线上抽检 works.html 版本 20261221l 且无 `.dgal__row`、css/style.css 含 works-v8 块（`.dgal__deck`、`.dgal__head`）、js/gallery.js 含 `.dgal__deck` 与等距步进逻辑。
+
+## 2026-12-21（十）展示图册 v9：向右上叠放 + 去掉相册包外框
+
+- 用户反馈：① 图片堆叠方向改为「向右上」叠放（前一张在左下最前，后面的图片依次向右上错开，按手绘示意）；② 去掉「相册包」外框与标签，只保留图集本身。
+- `js/gallery.js`：
+  - 叠图横向：`stepX = 34 / (n - 1)`，第 i 张 `left = i * stepX%`（最前一张 0%，最后一张 34%–100% 铺满）；
+  - 叠图纵向：新增 `place()`，按 `rise = deck.clientHeight - 第一张高` 等分 `bottom = rise * i / (n - 1)`，使最后一张贴顶、最前一张贴底；`requestAnimationFrame(place)` + `ResizeObserver(deck)` 保证旋转/缩放后仍对齐；
+  - 数量胶囊不变（写全部张数，显示最多 6 层）。
+- `css/style.css` 末尾追加「2026-12-21 展示图册 v9：向右上叠放 + 去掉相册包外框」块：
+  - `.dgal__pack` 去掉边框、圆角、背景、阴影与毛玻璃，改纯 flex 纵向（gap 10px、宽 360px），`::before/::after` 关闭（删除虚线缝线与「相册包 · ALBUM」标签）；
+  - `.dgal__deck` 宽 100%、`aspect-ratio: 1.5 / 1`；`.dgal__shot` 绝对定位 `left:0; bottom:0; width:66%`；nth-child(1…6) z-index 6→1（最前 z6）；
+  - hover：第 1 张上浮 3px 并加阴影，第 2–6 张依次 `translate(2px,-2px)` … `translate(10px,-10px)` 向右上微张；
+  - 保留 `.dgal__head`（`● 展示图册` + 数量胶囊）与 `.dgal__go`（「点击查看 →」右对齐下划线）。
+- 版本号 20261221l → 20261221m（15 页 33 处，`.notes/bump_version_20261221m.py`）。
+- 本地验证（`.notes/shot_pack_v10.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 下 `.dgal__pack` 360×301、top 350 与详情内容对齐；6 张叠图 left 0/24/49/73/98/122、top 89/71/53/35/17/0（逐张向右上）、z 6→1，全部在 `.dgal__deck` 内；3/4/5/6/7 张的叠图均铺满 328 宽照片区（末张右沿=360、贴顶）；外框样式 border 0 / background none / ::before、::after 为 none；灯箱 01/06 → Esc 正常；三主题（骨白/黑/珊瑚）可见；`verify_all_20261220.py` 30/30 OK。截图 预览截图/pk10_*.png。
