@@ -663,3 +663,15 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221l → 20261221m（15 页 33 处，`.notes/bump_version_20261221m.py`）。
 - 本地验证（`.notes/shot_pack_v10.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 下 `.dgal__pack` 360×301、top 350 与详情内容对齐；6 张叠图 left 0/24/49/73/98/122、top 89/71/53/35/17/0（逐张向右上）、z 6→1，全部在 `.dgal__deck` 内；3/4/5/6/7 张的叠图均铺满 328 宽照片区（末张右沿=360、贴顶）；外框样式 border 0 / background none / ::before、::after 为 none；灯箱 01/06 → Esc 正常；三主题（骨白/黑/珊瑚）可见；`verify_all_20261220.py` 30/30 OK。截图 预览截图/pk10_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`9a12600 feat(works): 展示图册 v9——向右上叠放 + 去掉相册包外框 + 版本号 20261221m`、`a6a516a docs: README 展示图册 v9 记录`；Pages built（a6a516a，29812ms）；线上抽检 works.html 版本 20261221m、含 `.dgal__deck` 且无 `.dgal__row`，css/style.css 含 works-v9 块、`::before/::after` 已关闭，js/gallery.js 含 `rise` 纵向计算、`ResizeObserver(place)`、`34 / (n - 1)` 横向步进。
+
+## 2026-12-21（十一）展示图册 v10：标准 4 张叠放 + 张数胶囊移到左下 + 灯箱放大
+
+- 用户反馈：① 目录区 My Skills 描述改为「把经验和知识沉淀成可复用的资产」，My Articles 描述改为「分享文章经验，也逼自己理清讲清。」；② 灯箱左右切换按钮放大并靠近图片；③ 打开图册后图片偏小，放大图片、扩大展示面；④ 展示图册以 4 张为标准叠放，只显示 4 张（点击查看全部）；⑤ 图册右上角「几张」胶囊挪到图册左下角。
+- 文案：`works.html` 两处 `.wi-link__desc` 按上述替换。
+- 叠放数量：`js/gallery.js` 缩略图注入 `shots.slice(0, 4)`（最多 4 层，3 张的作品显示 3 层）；数量胶囊仍写实际总张数（如 6 张 / 7 张）；`.dgal__cnt` 改为 `.dgal__pack` 绝对定位左下角（`left:0; bottom:0`，`.dgal__head` 改 `position:static`、`justify-content:flex-start`）。
+- 灯箱放大（`css/style.css` 末尾追加「2026-12-21 展示图册 v10」块）：
+  - 压缩占位：`.glb__bar` padding 8–12px、关闭按钮 38px、标题 16–22px；`.glb__stage` 左右 padding 14–40px；`.glb__foot` padding 6/10/2–6px、说明 13–15px；缩略图按钮宽 48–80px、gap 6px、底 padding 10–16px；图片 `max-width: min(100%, 1680px)`。
+  - 1440×900 实测：图片由 1095×685 → 1197×749（面积 +19.5%）；1866×841：1109×694；1024×768：971×607；手机 370×232。
+  - 左右切换按钮：48px → 60px（手机 46px），图标字号 19px；`gallery.js` 新增 `syncImg()` 把图片实际显示宽度写入 `--imgw`，按钮用 `left/right: max(10px, calc(50% - var(--imgw)/2 - 76px))` 贴近图片两侧（1440 下间隙 16px；窄屏自动贴边）；`elImg` load 与 `resize` 时同步。
+- 版本号 20261221m → 20261221n（15 页 33 处，`.notes/bump_version_20261221n.py`）。
+- 本地验证（`.notes/shot_v10.py`、`.notes/test_v10_all.py`、`.notes/shot_index_v10.py`）：6 个图册叠图层数 [4,4,4,3,4,4]、胶囊 [6 张,7 张,4 张,3 张,5 张,6 张]、胶囊均位于 pack 左下角（0,0）；灯箱 6 作品打开/切换/关闭正常（easy-crm 6 张、b2b 7 张、hooker 4 张、bilibili 3 张、live-danmu 6 张，含 390×844 竖图显示 347×748 且 `--imgw` 同步）；1440/1866/1024/390/375 无横向溢出、0 pageerror；`verify_all_20261220.py` 30/30 OK。截图 预览截图/gv10_*.png。
