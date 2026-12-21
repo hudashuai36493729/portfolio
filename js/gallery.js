@@ -49,14 +49,14 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个展示图册注入叠放的缩略图（最多 6 层：第 1 张在左下最上层，依次向右上错开、层级递减并在后）+ 数量胶囊
+  // 给每个展示图册注入叠放的缩略图（标准 4 张：第 1 张在左下最上层，依次向右上错开、层级递减并在后）+ 数量胶囊
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
     const pack = btn.querySelector('.dgal__pack');
     if (!pack || pack.querySelector('img')) return;
     const deck = pack.querySelector('.dgal__deck') || pack;
-    const list = shots.slice(0, 6);
+    const list = shots.slice(0, 4);
     const n = list.length;
     const stepX = n > 1 ? 34 / (n - 1) : 0;
     const tiles = [];
@@ -136,12 +136,21 @@
 
   function pad(n) { return String(n).padStart(2, '0'); }
 
+  // 把当前图片的实际显示宽度写进 --imgw，供左右切换按钮贴近图片两侧
+  function syncImg() {
+    const r = elImg.getBoundingClientRect();
+    if (r.width > 0) glb.style.setProperty('--imgw', r.width.toFixed(1) + 'px');
+  }
+  elImg.addEventListener('load', syncImg);
+  window.addEventListener('resize', syncImg);
+
   function render() {
     const { id, shots, idx, label } = cur;
     if (!shots.length) return;
     const s = shots[idx];
     elImg.src = SRC + id + '/' + s.f;
     elImg.alt = label + ' · ' + s.cap;
+    requestAnimationFrame(syncImg);
     elCap.textContent = s.cap;
     elCount.textContent = pad(idx + 1) + ' / ' + pad(shots.length);
     [...elThumbs.children].forEach((b, i) => {

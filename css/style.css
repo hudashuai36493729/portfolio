@@ -2705,3 +2705,37 @@ html.glb-lock{overflow:hidden}
 .dgal:hover .dgal__shot:nth-child(5){transform:translate(8px,-8px)}
 .dgal:hover .dgal__shot:nth-child(6){transform:translate(10px,-10px)}
 /* ============ works-v9-album-20261221 end ============ */
+
+/* ============ 2026-12-21 展示图册 v10：标准 4 张 + 数量胶囊移到左下 + 灯箱放大 ============ */
+.dgal__pack{position:relative}
+.dgal__head{position:static;justify-content:flex-start}
+.dgal__cnt{position:absolute;left:0;bottom:0;z-index:3;padding:3px 10px;border-radius:99px;background:var(--pop);color:#141416;font-size:10px;letter-spacing:.08em;font-weight:600;line-height:1.35}
+/* 灯箱：压缩顶栏 / 底栏 / 缩略图占位，把展示面留给图片 */
+.glb__bar{padding:clamp(8px,1.2vh,12px) var(--g)}
+.glb__title b{font-size:clamp(16px,1.5vw,22px)}
+.glb__close{width:38px;height:38px;font-size:14px}
+.glb__stage{padding:0 clamp(14px,2.6vw,40px)}
+.glb__stage img{max-width:min(100%,1680px);border-radius:10px}
+.glb__foot{padding:clamp(6px,1vh,10px) var(--g) clamp(2px,.6vh,6px)}
+.glb__cap{font-size:clamp(13px,1vw,15px)}
+.glb__thumbs{gap:6px;padding:2px var(--g) clamp(10px,1.8vh,16px)}
+.glb__thumbs button{width:clamp(48px,4.6vw,80px);border-radius:6px}
+/* 左右切换按钮：放大并贴近图片两侧 */
+.glb__nav{width:60px;height:60px;font-size:19px}
+.glb__nav--prev{left:max(10px,calc(50% - var(--imgw,60vw) / 2 - 76px))}
+.glb__nav--next{right:max(10px,calc(50% - var(--imgw,60vw) / 2 - 76px))}
+@media (max-width:760px){
+  .glb__bar{padding:8px 16px}
+  .glb__title b{font-size:15px}
+  .glb__close{width:34px;height:34px;font-size:13px}
+  .glb__stage{padding:0 10px}
+  .glb__stage img{width:100%;border-radius:8px}
+  .glb__nav{width:46px;height:46px;font-size:16px}
+  .glb__nav--prev{left:max(6px,calc(50% - var(--imgw,100%) / 2 - 56px))}
+  .glb__nav--next{right:max(6px,calc(50% - var(--imgw,100%) / 2 - 56px))}
+  .glb__foot{padding:8px 16px 2px}
+  .glb__thumbs{padding:2px 16px 10px;gap:5px}
+  .glb__thumbs button{width:clamp(44px,13vw,64px)}
+}
+/* ============ works-v10-gallery-20261221 end ============ */
+
