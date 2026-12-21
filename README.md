@@ -688,3 +688,11 @@ python ..\.notes\make-subset-font.py   # 收集 HTML 与 JS 用字并 pyftsubset
 - 版本号 20261221n → 20261221o（15 页 33 处，`.notes/bump_version_20261221o.py`）。
 - 本地验证（`.notes/shot_gal_v11.py`、`.notes/shot_gal_v11_theme.py`、`.notes/verify_all_20261220.py`）：六组张数 6/7/4/3/5/6，切图 / 缩略图 / Esc / 竖图 06-mobile 221×477 contain / 三主题 / 1440+390 均正常，无 pageerror、无横向溢出；`verify_all` 30/30 OK。截图 预览截图/gal11_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`068603e feat(works): 展示图册 v11——全屏图册（圆形展开 + FLIP + 逐图说明）`；Pages built；线上 works.html 版本 20261221o 且无 work 链接，js/gallery.js 含 `.gal`，css/style.css 含 works-v11 块，work-1.html 返回 404。
+
+## 2026-12-21（十三）展示图册 v11.1：去掉灰白底框与四角十字，图片放大
+
+- 用户反馈：点开图册后第一张图片太小，背后有一块灰白色背景框。
+- 改动：`.gal__frame` 去掉背景（`background:none`）、边框、内边距与圆角，并删掉四角十字 `.gal__mk` 与网格纹理 `::before`（gallery.js 中同步移除四个 `<i class="gal__mk">`）；`.gal__body` 列宽改为 `minmax(0,2.25fr) minmax(280px,.85fr)`、栏间距 `clamp(18px,2.2vw,44px)`、左右边距 `clamp(16px,2.6vw,40px)`（顶栏同步）；`.gal__img` 不再受固定框高度限制，改为 `width/height:auto; max-width:100%; max-height:calc(100svh - 200px)`（手机端 `max-height:52svh`、`.gal__frame{height:auto}`）。
+- 本地测量（`.notes/shot_gal_v12.py`）：1440×900 图片 968×606（占屏宽 67.2%，原 762×477），左列 37px 起、y=148；`frameBg` transparent、`borderTopWidth` 0、`padding` 0、`marks` 0；右栏 366px 无溢出；竖图 06-mobile 325×700；390 手机 358×225、无横向溢出、无 pageerror；三主题截图与 `verify_all_20261220.py` 30/30 OK（`gal11_black/salmon_d1440_open.png` 已用新布局重拍）。截图 `预览截图/gal12_*.png`。
+- 版本号 20261221o → 20261221p（15 页 33 处，`.notes/bump_version_20261221p.py`）。
+- 已部署至 GitHub Pages（2026-12-21）：`137499d feat(works): 图册 v11.1——去掉灰白底框与四角十字，图片放大`。
