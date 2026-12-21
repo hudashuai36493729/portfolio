@@ -70,6 +70,7 @@ python ..\.notes\make-subset-font.py   # 收集 HTML 与 JS 用字并 pyftsubset
 | 加载 | 000→100 计数 + K 标记，clip-path 揭幕，一次会话只放完整版 |
 | 背景 | WebGL 星座 K 线框（滚动散开、页脚聚合停靠）+ 尘埃点，双画布 scissor 分屏不遮挡页脚 logo |
 | 文字 | hero 大字揭示、遮罩挖洞、信条轮换词、intro 逐词点亮、marquee 无限滚动、分区揭示级联 |
+| 图册 | 点作品图册 → 从点击点圆形展开全屏 + 缩略图 FLIP 到大图；左侧大图、右侧逐图说明；←/→、缩略图、触控切换，右上 ✕ 或 Esc 关闭 |
 | 指针 | 环形光标 lerp 跟随、悬停多形态、data-magnetic 磁吸按钮、卡片 3D 倾斜 + 光斑 |
 | 滚动 | Lenis 平滑滚动、顶部进度条、导航下滑隐藏、右侧 rail 索引、K 实体随滚动旅行 |
 | 导航 | 顶部导航栏：logo + 居中导航（首页/我的经历/我的作品，当前页 accent 色 + 下划线，悬停滑入） + 主题切换 + 「简历下载」+「联系我」按钮；移动端折成第二行（联系我隐藏，简历下载保留） |
@@ -676,3 +677,14 @@ python ..\.notes\make-subset-font.py   # 收集 HTML 与 JS 用字并 pyftsubset
 - 版本号 20261221m → 20261221n（15 页 33 处，`.notes/bump_version_20261221n.py`）。
 - 本地验证（`.notes/shot_v10.py`、`.notes/test_v10_all.py`、`.notes/shot_index_v10.py`）：6 个图册叠图层数 [4,4,4,3,4,4]、胶囊 [6 张,7 张,4 张,3 张,5 张,6 张]、胶囊均位于 pack 左下角（0,0）；灯箱 6 作品打开/切换/关闭正常（easy-crm 6 张、b2b 7 张、hooker 4 张、bilibili 3 张、live-danmu 6 张，含 390×844 竖图显示 347×748 且 `--imgw` 同步）；1440/1866/1024/390/375 无横向溢出、0 pageerror；`verify_all_20261220.py` 30/30 OK。截图 预览截图/gv10_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`5de3990 feat(works): 展示图册 v10——标准 4 张叠放、张数胶囊左下、灯箱放大 + 版本号 20261221n`、`2bc3e71 docs: README 展示图册 v10 记录`；Pages built（2bc3e71，41611ms）；线上抽检 works.html 版本 20261221n 且两处描述已更新，css/style.css 含 works-v10 块（1680 max-width、`.dgal__cnt` 绝对定位左下、`.glb__nav` 60px），js/gallery.js 含 `slice(0, 4)`、`syncImg()` 与 `--imgw`。
+
+## 2026-12-21（十二）展示图册 v11：全屏图册（圆形展开 + FLIP + 逐图说明）
+
+- 用户反馈（参考 daiuuuuu.github.io/portfolio/）：点击图册要有铺满整页的交互特效；重设计图册 UI 并带右上角 ✕ 退出；图册可切换图片，每张图配原说明文档内容（拆开与图搭配、去 AI 味）；删除原「项目说明」入口。
+- `js/gallery.js` 整体重写：GALLERIES 每组加 `kicker/repo/demo`，每张图加 `text` 两段（六组共 31 张，按截图事实重写为口语化说明）；新建全局 `.gal` 全屏图册——`.gal__top`（SeeK / 展示图册 + 快捷键提示 + 右上 `.gal__close` ✕）、左侧 `.gal__frame` 四角十字 + 大图 + 缩略图条 / 计数 / ←→、右侧 `.gal__panel`（eyebrow、英文大标题、中文副标、图序 kicker、图注、说明段落、GitHub 仓库 + 网页展示版链接）。
+- 动效：打开时按点击点圆形展开（`clip-path: circle(0% → 145%)`，0.85s `--ease-io`），同时从被点缩略图 FLIP 到大图（900ms）并逐项上移淡入右侧说明；切图时图片与文案依次淡入（WAAPI）；`window.__seekLenis.stop()/start()` 暂停/恢复 Lenis，`html.gal-lock` 锁滚动；Esc / ← / → / Tab 焦点陷阱、缩略图点击、触屏左右滑动；`prefers-reduced-motion` 跳过动画；打开/关闭时清残留的自定义游标气泡。
+- `js/main.js` 暴露 `window.__seekLenis = lenis`；`css/style.css` 末尾追加 `works-v11-gallery-20261221` 块（`.gal` fixed z-index:95、三主题变量、圆展开过渡、图像 `object-fit:contain` 兼容竖图，≤900px 单列可滚）。
+- `works.html` 删除 6 处「项目说明 →」链接；删除 `site/work-1..6.html`（说明内容已拆进图册）；`.notes/make-subset-font.py` 扫描范围加上 `js/*.js` 并重跑（glyphs 1400，subset 186140）；`site/README.md` 页面表 / 目录 / 字体说明同步。
+- 版本号 20261221n → 20261221o（15 页 33 处，`.notes/bump_version_20261221o.py`）。
+- 本地验证（`.notes/shot_gal_v11.py`、`.notes/shot_gal_v11_theme.py`、`.notes/verify_all_20261220.py`）：六组张数 6/7/4/3/5/6，切图 / 缩略图 / Esc / 竖图 06-mobile 221×477 contain / 三主题 / 1440+390 均正常，无 pageerror、无横向溢出；`verify_all` 30/30 OK。截图 预览截图/gal11_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`068603e feat(works): 展示图册 v11——全屏图册（圆形展开 + FLIP + 逐图说明）`；Pages built；线上 works.html 版本 20261221o 且无 work 链接，js/gallery.js 含 `.gal`，css/style.css 含 works-v11 块，work-1.html 返回 404。
