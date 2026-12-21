@@ -16,6 +16,7 @@ const state = { scroll: window.scrollY, vel: 0, mx: 0, my: 0, px: innerWidth / 2
 let lenis = null;
 if (!reduce && window.Lenis) {
   lenis = new window.Lenis({ lerp: 0.14, wheelMultiplier: 1.15, smoothWheel: true });
+  window.__seekLenis = lenis;
   lenis.on('scroll', (e) => { state.scroll = e.scroll; state.vel = e.velocity; });
 } else {
   addEventListener('scroll', () => { state.vel = scrollY - state.scroll; state.scroll = scrollY; }, { passive: true });

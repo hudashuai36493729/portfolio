@@ -20,7 +20,7 @@ npx serve .
 | --- | --- |
 | index.html | 首页：hero 姓名 + 信条 + 8 个入口（6 作品 + Skill + 文章）+ 坐标 + CTA |
 | about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像，严格一屏 100svh）+ 跑马灯「终身学习 K 越努力越幸运」+ 教育与工作经历 + 我的优势 |
-| works.html | 我的作品：首屏英雄页（SELECTED 实心 + WORKS 描边巨幅字 + 跑马灯同款红色 mark + FROM BUSINESS PROBLEMS TO AI TOOLS + SCROLL / 06 WORKS · 05 SKILLS · 08 ARTICLES，严格一屏 100svh）+ 跑马灯 +「THE INDEX / 目录」区块（作品 6 行中英文列表 + Skill·文章两张入口卡）+ 6 个作品（左 1/3 文字，右 2/3 相册包，点击打开灯箱）+ 我的 Skill（#skills，5 张卡片）+ 我的文章（#articles，8 行横栏列表）；含开发逻辑 + FAQ |
+| works.html | 我的作品：首屏英雄页（SELECTED 实心 + WORKS 描边巨幅字 + 跑马灯同款红色 mark + FROM BUSINESS PROBLEMS TO AI TOOLS + SCROLL / 06 WORKS · 05 SKILLS · 08 ARTICLES，严格一屏 100svh）+ 跑马灯 +「THE INDEX / 目录」区块（作品 6 行中英文列表 + Skill·文章两张入口卡）+ 6 个作品（左 1/3 文字，右 2/3 相册包，点击展开全屏图册：圆形展开 + 逐图说明）+ 我的 Skill（#skills，5 张卡片）+ 我的文章（#articles，8 行横栏列表）；含开发逻辑 + FAQ |
 | skills.html | （旧页保留可访问，不再进导航）5 个 Skill 摘要 |
 | articles.html | （旧页保留可访问，不再进导航）8 篇实战文章摘要 |
 | article-1..8.html | 文章详情页 |
@@ -36,7 +36,7 @@ site/
                       Noto Sans SC 900 大标题回退、hero 字号按汉字宽度调整）
   js/main.js          交互（滚动/指针/磁吸/倾斜/揭示/时钟）；scrub 用 Intl.Segmenter
                       中文分词逐词点亮；时钟 Asia/Shanghai
-  js/gallery.js       作品页界面图册（数据 + 灯箱：打开 / 切换 / 缩略图 / 键盘 / 锁定滚动）
+  js/gallery.js       作品页界面图册（数据 + 全屏图册：圆形展开 / FLIP / 逐图说明 / 缩略图 / 键盘 / 锁定滚动）
   assets/gallery/     6 个作品的界面截图（jpg，每个 3–7 张）
   js/scene.js         WebGL 舞台（星座 K + 实体 K，滚动跟随 + 页脚停靠）
   vendor/             lenis.min.js / three.module.min.js / RoomEnvironment.js
@@ -52,7 +52,7 @@ site/
 `noto-sans-sc-900-subset.woff2` 是只含站点用字的子集（约 110KB）。文案改动后重新生成：
 
 ```sh
-python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyftsubset
+python ..\.notes\make-subset-font.py   # 收集 HTML 与 JS 用字并 pyftsubset
 ```
 
 ## 换文案要点
