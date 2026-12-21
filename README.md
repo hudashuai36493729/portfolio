@@ -637,3 +637,12 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
 - 版本号 20261221j → 20261221k（15 页 33 处，`.notes/bump_version_20261221k.py`）。
 - 本地验证（`.notes/shot_pack_v7.py`、`.notes/shot_pack_v8.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 pack 360×290（top 与内容对齐）、1866/1024 同尺寸、390 为 334×269、375 为 319×257；所有 .dgal__shot 均在外框内；black / salmon 主题外框可见；`verify_all_20261220.py` 15 页全 OK。截图 预览截图/pk7_*.png、pk8_*.png。
 - 已部署至 GitHub Pages（2026-12-21）：`e381a89 feat(works): 展示图册 v7——相册包外框 + 版本号 20261221k`、`64aacb7 docs: README 展示图册 v7 记录`；Pages built（64aacb7）；线上抽检 works.html 版本 20261221k、css/style.css 含 works-v7 块（`.dgal__pack::before` 虚线、`var(--fg) 34%` 描边）、js/gallery.js 未变。
+
+## 2026-12-21（九）展示图册 v8：有序叠放 + 相册封面一体化
+
+- 用户反馈：① 图片堆叠更有秩序（从左到右、从前到后）；② 相册包与展示图册有机结合。经确认后实现「封面即入口」：
+  - `works.html` 6 个 `.dgal` 按钮内部改为 `.dgal__pack > [ .dgal__head（`.dgal__t` 展示图册 + `.dgal__cnt` 数量胶囊）+ .dgal__deck（照片堆）+ .dgal__go「点击查看 →」]`，删除旧 `.dgal__row`（框外下方不再有独立文字行）；上沿压线标签「相册包 · ALBUM」与虚线缝线保留。
+  - 堆叠改为有序：`js/gallery.js` 把 `.dgal__shot` 注入 `.dgal__deck`（最多 6 张），按张数等距铺满：`step = 27 / (n - 1)`（n=6 时 5.4%、n=4 时 9%、n=3 时 13.5%）；第 1 张 left 0 最上层（z6），依次向右、z 逐层递减（…→ z1），无旋转；数量胶囊写全部张数（b2b 7 张 / 最多显示 6 层）。
+  - `css/style.css` 末尾追加「2026-12-21 展示图册 v8：有序叠放 + 相册封面一体化」块：`.dgal__pack` 改 flex 纵向（padding 15px 15px 12px、gap 10px、宽 360px、高度自适应 ≈250px，较 v7 的 290 更紧凑）；`.dgal__head/.dgal__t`（等宽强调色 + 圆点）/`.dgal__cnt`；`.dgal__deck` 宽 100%、aspect 2.05:1；`.dgal__shot` 绝对定位 left/top 0、宽 73%、无旋转；hover 第 1 张上浮 3px、其余向右依次错开 3–15px；`.dgal__go` 右对齐、下划线、hover 强调色。
+- 版本号 20261221k → 20261221l（15 页 33 处，`.notes/bump_version_20261221l.py`）。
+- 本地验证（`.notes/shot_pack_v9.py`、`.notes/shot_pack_v9b.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 pack 360×250（top 与条目内容对齐）；6 张叠图 hover 前 left 784…872、z 6→1，全部在框内；其他包（3/4/5/6/7 张）叠图均铺满 328 宽照片区；外框下方无 `.dgal__row`；三主题可见；灯箱打开 01/06 → ArrowRight 02/06 → Esc 关闭正常；`verify_all_20261220.py` 30/30 OK。截图 预览截图/pk9_*.png。
