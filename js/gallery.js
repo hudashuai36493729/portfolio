@@ -368,10 +368,6 @@
     <div class="gal__body">
       <section class="gal__stage" aria-label="图片">
         <figure class="gal__frame">
-          <i class="gal__mk gal__mk--tl" aria-hidden="true"></i>
-          <i class="gal__mk gal__mk--tr" aria-hidden="true"></i>
-          <i class="gal__mk gal__mk--bl" aria-hidden="true"></i>
-          <i class="gal__mk gal__mk--br" aria-hidden="true"></i>
           <img class="gal__img" alt="">
         </figure>
         <div class="gal__bar">
