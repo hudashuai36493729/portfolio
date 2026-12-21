@@ -49,31 +49,37 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个展示图册注入叠放的缩略图（最多 6 层，第一张在最上层居中，其余在后方左右错位叠放）+ 行内数量角标
+  // 给每个展示图册注入叠放的缩略图（最多 6 层：第 1 张最左最上层，依次向右、层级递减并在后）+ 数量胶囊
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
     const pack = btn.querySelector('.dgal__pack');
     if (!pack || pack.querySelector('img')) return;
-    const max = 6;
-    shots.slice(0, max).forEach((s) => {
+    const deck = pack.querySelector('.dgal__deck') || pack;
+    const list = shots.slice(0, 6);
+    const step = list.length > 1 ? 27 / (list.length - 1) : 0;
+    list.forEach((s, i) => {
       const tile = document.createElement('span');
       tile.className = 'dgal__shot';
+      tile.style.left = (i * step).toFixed(2) + '%';
       const img = document.createElement('img');
       img.src = SRC + gid + '/' + s.f;
       img.alt = '';
       img.loading = 'lazy';
       img.className = 'dgal__pk';
       tile.appendChild(img);
-      pack.appendChild(tile);
+      deck.appendChild(tile);
     });
-    const t = btn.querySelector('.dgal__t');
-    if (t && !t.querySelector('.dgal__cnt')) {
-      const cnt = document.createElement('span');
-      cnt.className = 'dgal__cnt mono';
-      cnt.textContent = shots.length + ' 张';
-      t.appendChild(cnt);
+    let cnt = pack.querySelector('.dgal__cnt');
+    if (!cnt) {
+      const t = btn.querySelector('.dgal__t');
+      if (t) {
+        cnt = document.createElement('span');
+        cnt.className = 'dgal__cnt mono';
+        t.appendChild(cnt);
+      }
     }
+    if (cnt) cnt.textContent = shots.length + ' 张';
   });
 
   // 灯箱 DOM（全局唯一）

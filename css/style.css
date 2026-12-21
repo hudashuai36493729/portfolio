@@ -2660,3 +2660,28 @@ html.glb-lock{overflow:hidden}
 .dgal:hover .dgal__pack{border-color:var(--accent);box-shadow:0 26px 52px -30px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent)}
 .dgal__row{width:min(100%,360px)}
 /* ============ works-v7-album-20261221 end ============ */
+
+/* ============ 2026-12-21 展示图册 v8：有序叠放 + 相册封面一体化 ============ */
+.dgal__pack{display:flex;flex-direction:column;gap:10px;width:min(100%,360px);aspect-ratio:auto;padding:15px 15px 12px}
+.dgal__pack::before{inset:7px}
+.dgal__head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dgal__t{display:inline-flex;align-items:center;gap:7px;font:500 11px/1.2 var(--mono);letter-spacing:.16em;color:var(--accent)}
+.dgal__t::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dgal__cnt{line-height:1.3}
+.dgal__deck{position:relative;display:block;width:100%;aspect-ratio:2.05/1;z-index:1}
+.dgal__shot{position:absolute;left:0;top:0;width:73%;transform:none}
+.dgal__shot:nth-child(1){z-index:6;transform:none}
+.dgal__shot:nth-child(2){z-index:5;transform:none}
+.dgal__shot:nth-child(3){z-index:4;transform:none}
+.dgal__shot:nth-child(4){z-index:3;transform:none}
+.dgal__shot:nth-child(5){z-index:2;transform:none}
+.dgal__shot:nth-child(6){z-index:1;transform:none}
+.dgal:hover .dgal__shot:nth-child(1){transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(18,18,22,.55),0 2px 6px -2px rgba(18,18,22,.16)}
+.dgal:hover .dgal__shot:nth-child(2){transform:translateX(3px)}
+.dgal:hover .dgal__shot:nth-child(3){transform:translateX(6px)}
+.dgal:hover .dgal__shot:nth-child(4){transform:translateX(9px)}
+.dgal:hover .dgal__shot:nth-child(5){transform:translateX(12px)}
+.dgal:hover .dgal__shot:nth-child(6){transform:translateX(15px)}
+.dgal__go{position:relative;z-index:2;align-self:flex-end;font-size:11px;letter-spacing:.12em;color:color-mix(in srgb,var(--fg) 72%,transparent);padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--fg) 42%,transparent);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.dgal:hover .dgal__go{border-color:var(--accent)}
+/* ============ works-v8-album-20261221 end ============ */
