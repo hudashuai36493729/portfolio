@@ -49,7 +49,7 @@
   const cards = [...document.querySelectorAll('.dgal[data-gallery]')].filter((b) => GALLERIES[b.dataset.gallery]);
   if (!cards.length) return;
 
-  // 给每个展示图册注入叠放的缩略图（最多 6 层：第 1 张最左最上层，依次向右、层级递减并在后）+ 数量胶囊
+  // 给每个展示图册注入叠放的缩略图（最多 6 层：第 1 张在左下最上层，依次向右上错开、层级递减并在后）+ 数量胶囊
   cards.forEach((btn) => {
     const gid = btn.dataset.gallery;
     const shots = GALLERIES[gid];
@@ -57,11 +57,13 @@
     if (!pack || pack.querySelector('img')) return;
     const deck = pack.querySelector('.dgal__deck') || pack;
     const list = shots.slice(0, 6);
-    const step = list.length > 1 ? 27 / (list.length - 1) : 0;
+    const n = list.length;
+    const stepX = n > 1 ? 34 / (n - 1) : 0;
+    const tiles = [];
     list.forEach((s, i) => {
       const tile = document.createElement('span');
       tile.className = 'dgal__shot';
-      tile.style.left = (i * step).toFixed(2) + '%';
+      tile.style.left = (i * stepX).toFixed(2) + '%';
       const img = document.createElement('img');
       img.src = SRC + gid + '/' + s.f;
       img.alt = '';
@@ -69,7 +71,23 @@
       img.className = 'dgal__pk';
       tile.appendChild(img);
       deck.appendChild(tile);
+      tiles.push(tile);
     });
+    // 竖直方向：第 1 张贴底（左下），后面的依次向上错开，铺满 deck 的剩余高度
+    const place = () => {
+      const h = deck.clientHeight;
+      const t = tiles[0] ? tiles[0].offsetHeight : 0;
+      const rise = Math.max(0, h - t);
+      tiles.forEach((tile, i) => {
+        tile.style.bottom = (n > 1 ? (rise * i) / (n - 1) : 0).toFixed(2) + 'px';
+      });
+    };
+    place();
+    requestAnimationFrame(place);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(place);
+      ro.observe(deck);
+    }
     let cnt = pack.querySelector('.dgal__cnt');
     if (!cnt) {
       const t = btn.querySelector('.dgal__t');

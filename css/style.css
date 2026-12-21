@@ -2685,3 +2685,23 @@ html.glb-lock{overflow:hidden}
 .dgal__go{position:relative;z-index:2;align-self:flex-end;font-size:11px;letter-spacing:.12em;color:color-mix(in srgb,var(--fg) 72%,transparent);padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--fg) 42%,transparent);transition:color .3s var(--ease),border-color .3s var(--ease)}
 .dgal:hover .dgal__go{border-color:var(--accent)}
 /* ============ works-v8-album-20261221 end ============ */
+
+/* ============ 2026-12-21 展示图册 v9：向右上叠放 + 去掉相册包外框 ============ */
+.dgal__pack{display:flex;flex-direction:column;gap:10px;width:min(100%,360px);padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dgal__pack::before,.dgal__pack::after{content:none;display:none}
+.dgal:hover .dgal__pack{border-color:transparent;box-shadow:none}
+.dgal__deck{position:relative;display:block;width:100%;aspect-ratio:1.5/1;z-index:1}
+.dgal__shot{position:absolute;left:0;bottom:0;top:auto;width:66%;transform:none}
+.dgal__shot:nth-child(1){z-index:6;transform:none}
+.dgal__shot:nth-child(2){z-index:5;transform:none}
+.dgal__shot:nth-child(3){z-index:4;transform:none}
+.dgal__shot:nth-child(4){z-index:3;transform:none}
+.dgal__shot:nth-child(5){z-index:2;transform:none}
+.dgal__shot:nth-child(6){z-index:1;transform:none}
+.dgal:hover .dgal__shot:nth-child(1){transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(18,18,22,.55),0 2px 6px -2px rgba(18,18,22,.16)}
+.dgal:hover .dgal__shot:nth-child(2){transform:translate(2px,-2px)}
+.dgal:hover .dgal__shot:nth-child(3){transform:translate(4px,-4px)}
+.dgal:hover .dgal__shot:nth-child(4){transform:translate(6px,-6px)}
+.dgal:hover .dgal__shot:nth-child(5){transform:translate(8px,-8px)}
+.dgal:hover .dgal__shot:nth-child(6){transform:translate(10px,-10px)}
+/* ============ works-v9-album-20261221 end ============ */
