@@ -662,3 +662,4 @@ python ..\.notes\make-subset-font.py   # 收集全部 HTML 页面字符并 pyfts
   - 保留 `.dgal__head`（`● 展示图册` + 数量胶囊）与 `.dgal__go`（「点击查看 →」右对齐下划线）。
 - 版本号 20261221l → 20261221m（15 页 33 处，`.notes/bump_version_20261221m.py`）。
 - 本地验证（`.notes/shot_pack_v10.py`）：1440×900 / 1866×841 / 1024×768 / 390×844 / 375×667 无横向溢出、0 pageerror；1440 下 `.dgal__pack` 360×301、top 350 与详情内容对齐；6 张叠图 left 0/24/49/73/98/122、top 89/71/53/35/17/0（逐张向右上）、z 6→1，全部在 `.dgal__deck` 内；3/4/5/6/7 张的叠图均铺满 328 宽照片区（末张右沿=360、贴顶）；外框样式 border 0 / background none / ::before、::after 为 none；灯箱 01/06 → Esc 正常；三主题（骨白/黑/珊瑚）可见；`verify_all_20261220.py` 30/30 OK。截图 预览截图/pk10_*.png。
+- 已部署至 GitHub Pages（2026-12-21）：`9a12600 feat(works): 展示图册 v9——向右上叠放 + 去掉相册包外框 + 版本号 20261221m`、`a6a516a docs: README 展示图册 v9 记录`；Pages built（a6a516a，29812ms）；线上抽检 works.html 版本 20261221m、含 `.dgal__deck` 且无 `.dgal__row`，css/style.css 含 works-v9 块、`::before/::after` 已关闭，js/gallery.js 含 `rise` 纵向计算、`ResizeObserver(place)`、`34 / (n - 1)` 横向步进。
