@@ -20,10 +20,10 @@ npx serve .
 | --- | --- |
 | index.html | 首页：hero 姓名 + 信条 + 8 个入口（6 作品 + Skill + 文章）+ 坐标 + CTA |
 | about.html | 我的经历：首屏英雄页（标题 + 印象标签 + 头像，严格一屏 100svh）+ 跑马灯「终身学习 K 越努力越幸运」+ 教育与工作经历 + 我的优势 |
-| works.html | 我的作品：首屏英雄页（SELECTED 实心 + WORKS 描边巨幅字 + 跑马灯同款红色 mark + FROM BUSINESS PROBLEMS TO AI TOOLS + SCROLL / 06 WORKS · 05 SKILLS · 08 ARTICLES，严格一屏 100svh）+ 跑马灯 +「THE INDEX / 目录」区块（作品 6 行中英文列表 + Skill·文章两张入口卡）+ 6 个作品（左 1/3 文字，右 2/3 相册包，点击展开全屏图册：圆形展开 + 逐图说明）+ 我的 Skill（#skills，5 张卡片）+ 我的文章（#articles，8 行横栏列表）；含开发逻辑 + FAQ |
+| works.html | 我的作品：首屏英雄页（SELECTED 实心 + WORKS 描边巨幅字 + 跑马灯同款红色 mark + FROM BUSINESS PROBLEMS TO AI TOOLS + SCROLL / 06 WORKS · 05 SKILLS · 10 ARTICLES，严格一屏 100svh）+ 跑马灯 +「THE INDEX / 目录」区块（作品 6 行中英文列表 + Skill·文章两张入口卡）+ 6 个作品（左 1/3 文字，右 2/3 展示图册）：展示图册 = 最多 4 张截图向左下→右上（前→后）叠放，左下角「N 张」胶囊，点击图片叠放处打开全屏图册（圆形展开 + 逐图说明）（v11.1 起全屏圆形展开、无灰底框）+ 我的 Skill（#skills，5 张卡片）+ 我的文章（#articles，10 行横栏列表）；含开发逻辑 + FAQ |
 | skills.html | （旧页保留可访问，不再进导航）5 个 Skill 摘要 |
-| articles.html | （旧页保留可访问，不再进导航）8 篇实战文章摘要 |
-| article-1..8.html | 文章详情页 |
+| articles.html | （旧页保留可访问，不再进导航）10 篇实战文章摘要 |
+| article-1..10.html | 文章详情页（9《RAG知识库分块策略》、10《RAG知识库优化策略》含代码块样式与 Word 版下载） |
 | contact.html | 联系：电话 / GitHub 大链接 + 表单占位 + 三步流程 |
 | components.html | 组件库 / 设计规范页（不在主导航） |
 
@@ -696,3 +696,14 @@ python ..\.notes\make-subset-font.py   # 收集 HTML 与 JS 用字并 pyftsubset
 - 本地测量（`.notes/shot_gal_v12.py`）：1440×900 图片 968×606（占屏宽 67.2%，原 762×477），左列 37px 起、y=148；`frameBg` transparent、`borderTopWidth` 0、`padding` 0、`marks` 0；右栏 366px 无溢出；竖图 06-mobile 325×700；390 手机 358×225、无横向溢出、无 pageerror；三主题截图与 `verify_all_20261220.py` 30/30 OK（`gal11_black/salmon_d1440_open.png` 已用新布局重拍）。截图 `预览截图/gal12_*.png`。
 - 版本号 20261221o → 20261221p（15 页 33 处，`.notes/bump_version_20261221p.py`）。
 - 已部署至 GitHub Pages（2026-12-21）：`137499d feat(works): 图册 v11.1——去掉灰白底框与四角十字，图片放大`。
+
+## 2026-12-26 新增两篇 RAG 文章（article-9 / article-10）
+
+- 来源：`D:\工作助手\_github_publish\rag-knowledge-articles` 仓库（github.com/hudashuai36493729/rag-knowledge-articles）里的《RAG知识库分块策略》《RAG知识库优化策略》（用户 12-26 指定，Word 原稿同目录）。
+- 新增 `article-9.html`《RAG知识库分块策略》（英文标题 RAG Chunking Strategies；副标「从基础规则到语义、主题与代理式分块」）与 `article-10.html`《RAG知识库优化策略》（RAG Optimization Strategies；副标「从优化检索到优化提问，两条线分别怎么修」）。正文用 markdown-it-py 从 md 原样渲染（`.notes/build_rag_articles_20261226.py`）：保留开头目录（嵌套有序/无序列表）、各级标题、代码块（article-9 共 10 个 python 代码块）、加粗与行内代码；标题、meta、og、JSON-LD 用新文章信息。
+- 排序：接在原有 8 篇之后（09、10）；article-8 的 NEXT 改为 article-9；9 的 PREV/NEXT = 8/10；10 的 PREV = 9（NEXT 空）。
+- works.html：#articles 的 .alist 末尾加 2 行（RAG Chunking Strategies / RAG知识库分块策略 / 固定长度到代理式分块，十种切法怎么选。；RAG Optimization Strategies / RAG知识库优化策略 / 优化检索、优化提问，两条线分别怎么修。）；hero 统计 08→10、windex 08→10、lede「8 篇文章」→「10 篇文章」、meta 描述 8→10。index.html：My Articles 入口 08→10、描述改「10 篇实战文章：用 AI 做业务的真实经验。」。articles.html（旧页）：10 篇、JSON-LD 加 2 条、details 加 2 条（09/10）。
+- 文章详情页新增「下载 Word 版 ↓」链接（`.article__meta-links` 内，在「← 返回全部文章」左边；指向 GitHub 仓库 raw 的 .docx，新窗口打开）。
+- css/style.css 末尾追加「2026-12-26 文章详情：代码块 / 行内代码 / Word 下载」块：pre 代码块（圆角 14、浅灰底、等宽字体、横向滚动；390 手机 11.5px）、行内 code、嵌套列表缩进、`.article__meta-links`；并补 `.article__body ol/ul/li::marker` 的列表符号样式（原全局 reset list-style:none，补后目录数字/圆点正常显示）。
+- 版本号 20261221q → 20261226a（17 页 37 处）；字体子集重跑（unique chars 1478，woff2 197520B）。
+- 本地验证：`shot_rag_articles_20261226.py` — 1440/390 无 JS 错、无横向溢出；article-9 的 10 个 pre 在 390 可横向滚动、1440 不需要；Word 链接、返回链接、上一篇/下一篇正确；`verify_all_20261226.py`（17 页 1440+390）34 OK / 0 失败。截图 `预览截图\rag_*.png`。

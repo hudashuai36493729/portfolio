@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG知识库优化策略 · 胡运奇</title>
+<meta name="description" content="RAG 效果不好？文章把优化拆成两条线：优化检索——分块策略选择、QA 对、结构化增强、GraphRAG；优化提问——多查询检索、RAG Fusion、后退一步提示、HyDE、混合检索。">
+<meta name="keywords" content="胡运奇,文章,RAG知识库优化策略,RAG,检索优化,提问优化,查询扩展,RAG Fusion,HyDE,GraphRAG,混合检索">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="RAG知识库优化策略 · 胡运奇">
+<meta property="og:description" content="RAG 效果不好？文章把优化拆成两条线：优化检索——分块策略选择、QA 对、结构化增强、GraphRAG；优化提问——多查询检索、RAG Fusion、后退一步提示、HyDE、混合检索。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAG知识库优化策略 · 胡运奇">
+<meta name="twitter:description" content="RAG 效果不好？文章把优化拆成两条线：优化检索——分块策略选择、QA 对、结构化增强、GraphRAG；优化提问——多查询检索、RAG Fusion、后退一步提示、HyDE、混合检索。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RAG知识库优化策略","description":"RAG 效果不好？文章把优化拆成两条线：优化检索——分块策略选择、QA 对、结构化增强、GraphRAG；优化提问——多查询检索、RAG Fusion、后退一步提示、HyDE、混合检索。","url":"article-10.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">我的经历</a>
+    <a href="works.html">我的作品</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <h1 class="display bi"><span class="en">RAG Optimization Strategies</span><span class="cn">RAG知识库优化策略</span></h1>
+      <p class="phero__sub">从优化检索到优化提问，两条线分别怎么修</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<h2>目录</h2>
+<ol>
+<li>优化检索：先把业务线做好
+<ul>
+<li>分块策略选择</li>
+<li>QA 对生成</li>
+<li>结构化增强</li>
+<li>GraphRAG</li>
+</ul>
+</li>
+<li>优化提问：让问题更容易被找到
+<ul>
+<li>提问优化</li>
+<li>查询扩展（多查询检索）</li>
+<li>RAG Fusion</li>
+<li>后退一步提示</li>
+<li>假设性文档嵌入（HyDE）</li>
+<li>混合检索</li>
+</ul>
+</li>
+<li>写在最后</li>
+</ol>
+<h2>一、优化检索：先把业务线做好</h2>
+<p>RAG 效果不理想，很多人的第一反应是换模型、改 Prompt。先别急着动这些，把知识库的运行拆成两条线看，排查会清楚很多。</p>
+<p>第一条是<strong>业务线</strong>，也就是数据准备阶段：原始数据先分片，再转成向量，写入向量数据库、建立索引。第二条是<strong>用户线</strong>，也就是回答生成阶段：用户提出一个问题，问题转成向量，到库里找相似度最高的 Top N 个块，和原问题一起交给 LLM 生成答案。</p>
+<p>检索效果不好，两条线都可以查。优化检索，是回头修业务线，让知识存得合适、找得到；优化提问，是修用户线，让用户的问题以更容易被别人听懂、也更容易被检索到的形式进入知识库。下面分开讲，每个方法配一个小例子。</p>
+<h3>分块策略选择：回头看看切法适不适合原文</h3>
+<p>不管 RAG 用什么模型、什么样的 Prompt，分块永远是知识库最基础的一环。知识库用了一阵子，后来又加了新的原始数据，或者最初那套切法本来就是随手定的，都有必要回头检查：现在的切法，到底适不适合手里的原文？</p>
+<p>这里尤其要想到<strong>小-大分块</strong>。小块拿去做向量检索，命中更精准；一旦命中了，又不把这一小块孤零零地交给模型，而是把它对应的父块或者更大的完整上下文一起返回。小块负责“找得到”，大块负责“答得全”，两边各干各的活。</p>
+<p><strong>小例子：</strong> 一份设备手册写着：“主机保修一年，电池保修六个月，保修期从签收次日起算。”如果按固定字数硬切，刚好把“电池保修六个月”和“从签收次日起算”分到了两块。用户问“电脑买了八个月，电池还能免费保修吗”，检索可能只命中“保修六个月”这个小块，却缺少从什么时候开始算的条件。采用小-大分块后，小块负责被找到，再把包含起算条款的整段父文档交给模型，它才能算出已经超过六个月，给出准确回答。</p>
+<h3>QA 对生成：提前替用户把问题问一遍</h3>
+<p>用户的问题和文档的写法经常对不上。文档里是书面说明，用户嘴里出来的却是口语和简称。可以在建库时多做一步：用 Prompt 让 LLM 根据每个语义块，生成 3 个相关的问答变体，整理成标准的问答对。</p>
+<p>这些问题向量化以后存进问题库，同时记住它们各自对应的原文块。等用户真的来问，系统先拿他的问题去问题库里匹配，一旦撞上意思相近的生成问题，就顺着关联找到原始文档。同一份知识多了几个语义入口，被捞出来的机会自然更大。</p>
+<p><strong>小例子：</strong> 某段说明书写着：“设备显示 E07，多为滤网堵塞。请先关机断电，取出滤网清洗，晾干后装回。”可以把它交给 LLM，生成三个问题：“设备报 E07 是什么原因？”“E07 故障怎么处理？”“出现 E07 要先断电吗？”后来用户问得很口语：“机器跳 E07 了，第一步干啥？”虽然说法不同，问题向量却很容易和第三个生成问题对上，系统就能找回原来那段处理说明。</p>
+<h3>结构化增强：给每份文档贴清来源和版本</h3>
+<p>结构化增强，说白了就是<strong>元数据标注</strong>。除了正文，再给文档打上来源、时间、作者等信息。可别小看这些“旁支信息”，检索前可以用它们过滤范围：先只留下某一年份、某一来源、某位作者的材料，再做相似度匹配。</p>
+<p>知识库越大、版本越多，这一步越值钱。原来要在全库里大海捞针，现在先缩小到一小片区域慢慢找，效率和准确性都会好一些。</p>
+<p><strong>小例子：</strong> 财务制度库里有 2022 版和 2025 版两份差旅报销规定，措辞大差不差。用户问“现在出差住宿能报多少”，如果不筛选年份，旧版规定也可能因为意思相近被召回。给文档补上 <code>year=2025</code>、<code>部门=财务</code>、<code>来源=制度库</code> 这些元数据，检索时先限定现行版本，再比较语义，旧标准就不会来添乱。</p>
+<h3>GraphRAG：有关系的问题，不能只靠字面相似</h3>
+<p>组织架构、产品依赖这一类知识，实体和关系盘根错节，光靠文本匹配常常不够用。文档里可能一句一个地方：这里说 A 依赖 B，那里说 B 又依赖 C。用户问的是整条关系链，检索却只捞回来几段零散的文字。</p>
+<p>**图 RAG（GraphRAG）**走的是另一条路：把实体和关系抽出来，构建对应的知识图谱，让“谁连着谁”明明白白。LLM 在寻找答案时，就可以借助图谱做关系推理，从一个实体顺着关系走到下一个实体，把只靠相似度串不起来的信息接上。</p>
+<p><strong>小例子：</strong> 知识库里有这样两句话：“订单服务依赖库存服务”“库存服务依赖仓储系统”。用户问“订单服务依赖哪些服务，再往下还会牵涉谁？”普通文本匹配能搜到含“订单服务”的句子，却很难把后面的链路补全。在知识图谱里，从订单服务顺着“依赖”关系走到库存服务，再走到仓储系统，直接依赖和间接依赖就能一起答出来。</p>
+<h2>二、优化提问：让问题更容易被找到</h2>
+<p>现实里的用户提问，很少照着知识库的目录来。有时候问得太模糊、太口语，或者只给出一种表达；有时候又恰恰相反，问得太具体、太专业。前者让检索不知道往哪儿找，后者可能文档里压根没有一模一样的说法。两头都会把召回率和回答准确性拉下来。</p>
+<p>这一部分先说最基础的提问优化，再分别看模糊、口语的问题怎么办，太具体、太专业的问题又怎么办，最后说说用假想答案去检索的 HyDE，以及最常用的混合检索。</p>
+<h3>提问优化：先把用户的问题写清楚</h3>
+<p>最基础的一种做法，是在用户提问之后、检索之前，加一道“翻译”：让大模型先把用户的问题优化表达，写成结构更清晰的语段，再拿这段话去向量数据库里找相似知识。</p>
+<p>用户原话往往夹杂语气词、指代和省略，重写相当于帮他把“我到底想问什么”说明白。不过重写只该整理表达，不能改动原意，更不能自作主张添上用户没提过的条件。</p>
+<p><strong>小例子：</strong> 用户输入的是：“哎，我那台刚买的电脑没两天就开不了机了，还能退吗？”大模型可以把它重写成：“刚购买的笔记本电脑在短期内出现无法开机故障，是否可以退换货，具体流程是什么？”意思还是原来那个意思，但关键信息清楚了，拿去检索更容易找到售后政策或退换货说明。</p>
+<h3>查询扩展（多查询检索）：模糊的问题，多换几种问法</h3>
+<p>如果用户的问题很模糊、很口语，甚至表达很单一，只拿原句去搜一次，很容易漏。更直接的办法是让大模型对原问题生成几个语义等价的子问题，每个子问题分别去检索，再把搜出来的结果合并、去重、排序。</p>
+<p>这就是<strong>查询扩展</strong>，落到实现上常叫<strong>多查询检索</strong>。它特别适合开放性的问题：用户自己都没想好从哪个角度问，那就替他多铺几条路。</p>
+<p><strong>小例子：</strong> 用户只问了一句“知识库效果不太好，怎么优化？”模型可以扩展成三个子问题：“RAG 检索效果差有哪些原因？”“如何提高 RAG 知识库的召回率？”“RAG 知识库的常用优化方法有哪些？”原问题问得宽，子问题分别从原因、召回、方法几个方向去搜，能碰到的相关材料就更多。</p>
+<h3>RAG Fusion：多路结果要投票，别直接堆在一起</h3>
+<p>多查询检索能带回更多结果，但新的麻烦也来了：几路结果里会有重复，也会有噪声。直接全堆到模型面前，既不省 token，也容易把真正有用的内容埋掉。</p>
+<p>这时候可以用 <strong>RAG Fusion</strong> 对多路结果打分和重排。它的核心是强调<strong>共识文档</strong>：同一个意思，如果在多个查询结果里反复出现，就说明它被多路检索共同“投票”认可了，可信度更高，应该往前排；只在某一路里冒泡的内容，权重就低一些。去重、降噪、重排之后，召回率上去了，交给模型的候选也更干净。</p>
+<p><strong>小例子：</strong> 接着上面的问题，三路子查询各搜回一批结果。关于“检索效果差怎么办”，文档 A 在三路结果里都出现，而且都排在前面；文档 B 只在一路排第一；文档 C 只有某一路顺带提了一下。原样拼接，A 可能重复三遍，B、C 也混在里面。RAG Fusion 重新打分后，三路都认可的文档 A 被顶到最前面，只在一边出现的结果往后放，重复的合并掉。哪些是共识，哪些是噪声，一下就分出来了。</p>
+<h3>后退一步提示：问题问得太细，先退到上一层</h3>
+<p>还有一种常见情况：用户的问题不是太模糊，反而太具体、太专业。比如问“RAG 算法中的 K 参数有什么用”。问题本身没毛病，可知识库里的文档未必有这句原话。越是盯着细节问，越可能因为措辞太窄而检索失败。</p>
+<p>这种时候可以让 LLM“后退一步”，把原始问题抽象成更通用的问题。检索时，<strong>原始问题和抽象后的问题一起用</strong>：原问题抓细节，抽象问题补背景，两边都不丢。</p>
+<p><strong>小例子：</strong> 用户问“RAG 算法里的 K 参数有什么用？”可以让模型后退一步，改写成更通用的“RAG 检索中 Top-K 的取值如何影响检索效果？”原问题负责去找明确提到 K 参数的说明；抽象问题负责去找检索数量、召回率和上下文长度之间关系的段落。两路一起查，既知道 K 是干什么的，也知道它设大设小会有什么影响。</p>
+<h3>假设性文档嵌入（HyDE）：先写一份“假答案”，再找真文档</h3>
+<p>还有一种挺巧的办法，叫<strong>假设性文档嵌入</strong>，有人把它叫作“精准语义导弹”。做法是：先让 LLM 对用户的问题生成一份最理想、最完美的答案，然后把这个假想答案转成向量，拿它去检索真实文档。</p>
+<p>用户问题通常很短，跟知识库里成段成篇的文档在写法上差得远。假想答案虽然未必正确，但它的措辞、结构和关键词更像文档正文，和真实文档的向量也更容易靠近，相当于在短问题与长文档之间搭了一座桥。</p>
+<p><strong>小例子：</strong> 用户问“新员工第一年有年假吗？”直接拿这句话去搜，可能对不上制度文件里的“带薪年休假”“累计工作年限”“折算”等说法。HyDE 会让模型先写出一份假设性的理想回答：“员工入职后，根据累计工作年限和在本公司的司龄确定年假天数，当年年假按剩余日历天数折算……”它也许不是你们公司的真实规定，但这段话很像人事制度文件，拿它的向量去搜，就更容易找到真实的员工手册和年假制度条款。</p>
+<p>这里始终要记住：假答案只用来“探路”，不能直接当结论。最终回复仍然必须以检索到的真实文档为准，假想答案里编出来的数字或条件，一个都不能照单全收。</p>
+<h3>混合检索：向量加关键词，给精确匹配上保险</h3>
+<p>问题改清楚了，最后还要让检索方式接得住。<strong>混合检索</strong>就是最基础、也最常用的一种优化方式。</p>
+<p>纯向量检索擅长找“意思差不多”的内容，可遇到专有名词、代码片段、ID 编号这类必须精确匹配的东西，就明显吃亏了。这些字符一旦换个写法，语义上可能还像，字面上却对不上。混合检索用“向量 + 关键词”两条腿走路：</p>
+<ol>
+<li>向量检索先找语义相近的内容；</li>
+<li>关键词检索再锁定字面精确匹配的结果；</li>
+<li>最后用加权融合器把两边结果合并，比如权重设成向量 60%、关键词 40%。</li>
+</ol>
+<p>两条路各自有短板，合在一起，整体检索就更稳。至于 60/40 怎么分，那是一个示例起点，并不是放之四海而皆准的比例。</p>
+<p><strong>小例子：</strong> 用户问“ERR_AUTH_401 怎么排查？”如果只看向量，系统可能召回一堆“登录失败”“认证异常”“权限不足”的段落，意思都沾边，却没有一条准确提到这个错误码。关键词检索能死死咬住 <code>ERR_AUTH_401</code>，把包含该错误码的排障文档捞出来；向量检索则补上相关的认证原理和排查步骤。两路加权合并后，既有精确命中的文档，也有语义相关的背景，回答就稳多了。</p>
+<h2>写在最后：两条线要一起看</h2>
+<p>RAG 的检索效果不好，不等于模型不行，也不一定是你 Prompt 写得差。回到开头那两条线：业务线上，检查分块策略合不合适，尤其是小-大分块；看 QA 对能不能提前铺好语义入口，元数据能不能帮着缩小范围，遇到关系复杂的问题有没有知识图谱兜底。用户线上，先把口语问题重写成清晰的查询，再用多查询和 RAG Fusion 应对模糊，用后退一步和 HyDE 应对太专业、太具体的问题，最后用混合检索把字面命中补上。</p>
+<p>两条线不是二选一。知识存得歪，问题问得再漂亮也捞不出来；知识备得再全，用户问得没头没尾，也照样对不上号。先回头修好业务线，再把用户线理顺，模型和 Prompt 才能接得住一份真正可用的检索结果。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><span class="article__meta-links"><a class="link mono article__word" href="https://github.com/hudashuai36493729/rag-knowledge-articles/raw/main/RAG%E7%9F%A5%E8%AF%86%E5%BA%93%E4%BC%98%E5%8C%96%E7%AD%96%E7%95%A5.docx" target="_blank" rel="noopener" data-cursor="下载">下载 Word 版 <b>↓</b></a><a class="link mono" href="works.html#articles" data-cursor="返回">← 返回全部文章</a></span></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-9.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>RAG知识库分块策略</b></a>
+        <span class="article-nav__item is-empty"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="tel:15537409718">155 3740 9718</a><br><a href="mailto:364993729@qq.com">364993729@qq.com</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">我的经历</a><br><a href="works.html">作品</a><br><a href="works.html#skills">Skill</a><br><a href="works.html#articles">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">我的经历</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261226a"></script>
+</body>
+</html>

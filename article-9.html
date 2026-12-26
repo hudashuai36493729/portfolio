@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG知识库分块策略 · 胡运奇</title>
+<meta name="description" content="RAG 知识库怎么分块？从固定长度、递归字符、按句、结构感知，到语义分块、主题分块、小-大分块、代理式分块与混合分块，十种切法从浅到深讲清楚，每种附带一个能跑的 Python 最小示例。">
+<meta name="keywords" content="胡运奇,文章,RAG知识库分块策略,RAG,分块,Chunking,知识库,语义分块,代理式分块,混合分块">
+<meta name="author" content="胡运奇">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="胡运奇 · 作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="RAG知识库分块策略 · 胡运奇">
+<meta property="og:description" content="RAG 知识库怎么分块？从固定长度、递归字符、按句、结构感知，到语义分块、主题分块、小-大分块、代理式分块与混合分块，十种切法从浅到深讲清楚，每种附带一个能跑的 Python 最小示例。">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAG知识库分块策略 · 胡运奇">
+<meta name="twitter:description" content="RAG 知识库怎么分块？从固定长度、递归字符、按句、结构感知，到语义分块、主题分块、小-大分块、代理式分块与混合分块，十种切法从浅到深讲清楚，每种附带一个能跑的 Python 最小示例。">
+<meta name="twitter:image" content="assets/avatar.jpg">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/mark-k.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/coign-57-bold-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RAG知识库分块策略","description":"RAG 知识库怎么分块？从固定长度、递归字符、按句、结构感知，到语义分块、主题分块、小-大分块、代理式分块与混合分块，十种切法从浅到深讲清楚，每种附带一个能跑的 Python 最小示例。","url":"article-9.html","inLanguage":"zh-CN","author":{"@type":"Person","name":"胡运奇"}}</script>
+<script>
+  // Apply saved theme before first paint; skip the long intro on repeat views.
+  try {
+    var t = localStorage.getItem('seek-theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('dwb-seen')) document.documentElement.classList.add('seen');
+  } catch (e) {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<!-- Brand sprite: logo + mark exactly as drawn in the Figma brand file -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284 77">
+    <text x="0" y="60" font-size="54" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">SeeK</text>
+    <circle cx="150" cy="46" r="4.5" fill="currentColor"/>
+    <g fill="currentColor" transform="translate(162 60) scale(0.054 -0.054)">
+      <path d="M368 369H948V240H368ZM365 814H946V601H823V692H482V595H365ZM587 463H725V-82H587ZM755 299Q778 257 813.5 215.5Q849 174 891.5 139.0Q934 104 978 80Q963 67 945.0 47.5Q927 28 910.5 7.0Q894 -14 883 -32Q838 1 795.5 48.0Q753 95 717.5 150.0Q682 205 656 262ZM562 312 666 277Q637 210 595.5 149.5Q554 89 503.0 40.5Q452 -8 394 -41Q379 -17 353.0 16.0Q327 49 305 68Q360 92 409.0 130.0Q458 168 497.5 215.0Q537 262 562 312ZM516 660 644 616Q620 572 586.5 528.5Q553 485 515.5 447.5Q478 410 442 382Q432 396 414.0 415.5Q396 435 377.5 454.0Q359 473 344 485Q394 516 441.0 563.0Q488 610 516 660ZM664 601 768 671Q801 642 837.5 606.5Q874 571 905.5 536.0Q937 501 956 471L844 393Q827 422 797.0 458.5Q767 495 732.0 532.5Q697 570 664 601ZM27 353Q88 367 170.5 390.0Q253 413 338 438L363 309Q288 284 209.0 259.5Q130 235 62 214ZM43 672H345V539H43ZM138 855H271V55Q271 10 261.5 -17.0Q252 -44 226 -60Q200 -76 163.0 -81.0Q126 -86 75 -86Q72 -60 61.5 -23.5Q51 13 37 40Q63 39 87.5 38.5Q112 38 120 39Q130 39 134.0 42.0Q138 45 138 55Z"/>
+      <path d="M425 855H579V562H425ZM647 305 748 368Q782 339 820.5 304.0Q859 269 893.5 234.0Q928 199 950 170L841 98Q822 126 789.0 162.5Q756 199 718.5 236.5Q681 274 647 305ZM612 75 723 146Q760 126 805.5 100.0Q851 74 893.5 47.0Q936 20 965 -2L845 -83Q821 -61 781.0 -33.0Q741 -5 696.0 23.5Q651 52 612 75ZM252 137 384 83Q351 52 309.0 20.5Q267 -11 223.0 -38.5Q179 -66 140 -86Q127 -72 107.5 -53.5Q88 -35 68.0 -17.0Q48 1 32 12Q91 35 152.0 69.0Q213 103 252 137ZM71 783H931V659H71ZM43 617H960V398H816V497H180V398H43ZM126 113Q124 125 118.0 146.0Q112 167 105.0 189.5Q98 212 92 228Q124 233 154.5 242.5Q185 252 230 269Q254 278 305.0 299.0Q356 320 419.5 349.5Q483 379 548.0 413.5Q613 448 666 485L765 403Q635 326 486.5 266.0Q338 206 194 166V160Q194 160 183.5 155.5Q173 151 160.0 144.0Q147 137 136.5 129.0Q126 121 126 113ZM126 113 124 199 195 238 776 269Q778 247 781.5 218.5Q785 190 789 173Q652 164 553.0 157.0Q454 150 385.0 145.0Q316 140 271.0 136.0Q226 132 198.5 128.5Q171 125 154.5 121.5Q138 118 126 113ZM199 285Q197 297 190.5 317.5Q184 338 177.0 360.0Q170 382 164 398Q182 401 200.5 408.5Q219 416 242 428Q254 434 278.0 446.5Q302 459 333.0 476.5Q364 494 395.0 515.0Q426 536 451 558L545 481Q484 441 406.0 403.0Q328 365 248 337V333Q248 333 236.0 325.0Q224 317 211.5 306.0Q199 295 199 285ZM199 285 198 357 251 387 597 399Q592 380 588.0 355.5Q584 331 583 316Q489 311 425.5 307.5Q362 304 321.0 301.0Q280 298 256.5 295.5Q233 293 220.0 290.5Q207 288 199 285ZM453 213H593V46Q593 -1 580.5 -29.0Q568 -57 531 -72Q495 -87 450.5 -90.0Q406 -93 352 -93Q346 -64 331.0 -26.0Q316 12 301 39Q325 38 352.0 37.5Q379 37 401.0 37.0Q423 37 431 37Q444 37 448.5 40.0Q453 43 453 51Z" transform="translate(1000 0)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-footer" viewBox="0 0 203 77">
+    <text x="0" y="74" font-size="90" font-weight="900" fill="currentColor" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">See</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 22 48">
+    <path d="M0 0L21.7536 16.1414L0 37.964V0Z"/>
+    <path d="M0 48.0001H21.7536L0 26.6016V48.0001Z"/>
+  </symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__count display">000</span>
+    <svg class="loader__mark"><use href="#mark"/></svg>
+  </div>
+  <span class="loader__note mono">胡运奇 · 作品集</span>
+</div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="SeeK·探索 — 首页" data-magnetic>
+    <svg><use href="#logo"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="about.html">我的经历</a>
+    <a href="works.html">我的作品</a>
+  </nav>
+  <div class="nav__right">
+    <button class="theme" type="button" aria-label="Switch colour theme" data-magnetic>
+      <i data-t="bone"></i><i data-t="black"></i><i data-t="salmon"></i>
+    </button>
+    <a class="nav__resume" href="assets/胡运奇-简历.pdf" download>简历下载</a>
+    <a class="btn btn--ghost nav__cta" href="contact.html" data-magnetic><span>联系我</span></a>
+  </div>
+</header>
+
+
+<aside class="rail" aria-label="On this page"></aside>
+
+
+<main>
+  <section class="phero phero--sm" id="top" data-rail="Top" data-pose="0.7,-0.05,1.1,-0.2,-0.8,0.2">
+    <div class="wrap">
+      <h1 class="display bi"><span class="en">RAG Chunking Strategies</span><span class="cn">RAG知识库分块策略</span></h1>
+      <p class="phero__sub">从基础规则到语义、主题与代理式分块</p>
+    </div>
+  </section>
+
+  <section class="article" id="article" data-rail="正文" data-pose="0.74,0.1,1.1,0.3,0.6,0.1">
+    <div class="wrap">
+      <article class="article__body">
+<h2>目录</h2>
+<ol>
+<li>为什么要分块？</li>
+<li>理想的分块标准与常见参数</li>
+<li>分块策略：由浅到深
+<ul>
+<li>基础分块：固定长度、递归字符、按句</li>
+<li>结构感知：Markdown、HTML、问答轮次</li>
+<li>语义分块与主题分块</li>
+<li>高级策略：小-大分块、代理式分块</li>
+<li>混合分块</li>
+</ul>
+</li>
+<li>不同分块方式的优劣与适用场景</li>
+<li>如何选择最适合的分块策略？</li>
+<li>怎么判断分块结果好不好？</li>
+<li>总结</li>
+</ol>
+<h2>一、为什么要分块？</h2>
+<p>“垃圾进，垃圾出。”这句话在 AI 时代分量越来越重，放到 RAG 知识库上尤其贴切。喂进去的是垃圾数据，返回来的往往也只能是垃圾结果。模型再强，Prompt 调得再精，检索出来的内容如果不准确，答案还是不会准。检索算法和 Embedding 都优化过一轮，却忽略了最基础的分块，最后的效果一样好不了。不恰当的分块，本质上就是给模型喂垃圾；分块的质量，很大程度上决定了 RAG 性能的下限。</p>
+<p>那为什么一定要分块？说到底有两个绕不开的原因。</p>
+<p>第一是上下文的限制。大模型每次能接收的上下文窗口有限，整个知识库不可能一次装进去。如果不对知识分块，检索时就没法精准找到与问题对应的那一段，只能把一大段甚至一整篇材料塞给模型。这样不但 token 成本和延迟上去了，无关内容还会稀释关键信息，模型更容易漏掉条件、忘记前文，甚至一本正经地给出没有依据的回答。</p>
+<p>第二是语义的完整度。分块不只是为了“装得下”，它本身就是向量检索的基本单位。Embedding 会把每一块单独压成一个向量，如果一句话被从中间切断，前半句和后半句分别落在两个向量里，哪一块都只保留了半截意思。问题来检索时，很难和某一块完整对上。好的分块，会尽量让每一块成为一个完整、独立的意思单元，这样向量才能更准确地表示它，也为后面的检索和生成打好基础。</p>
+<h2>二、理想的分块标准与常见参数</h2>
+<p>既然不是随便切几刀就行，那什么样的分块才算好？最核心的是平衡两件事：信息密度和上下文完整性。</p>
+<p>一块里的信息要足够、要集中，不能切成一两个词、两三句话的碎渣，否则检索到了也答不全；同时，一块话又要尽量把意思说完整，别让一个条件、一个指代、一个结论落在隔壁块里。理想状态是：拿单独一块出来，意思基本能读懂；放回原文，又不会丢失它依赖的前提。</p>
+<p>实际调参时，最常打交道的是两个参数：</p>
+<ul>
+<li><code>chunk_size</code>：每块的最大长度。常见起步值有 256、512、1024，单位可能是 token，也可能是字符，取决于你用的是什么工具、什么模型。注意它是上限，不是精确长度：上限设成 100，有的块可能只有 95，文档最后一块剩 27 个字符也很正常。</li>
+<li><code>chunk_overlap</code>：相邻两块重叠多少内容，通常先设为 <code>chunk_size</code> 的 10%～20%。比如 512 token 的块，可以先试 50 到 100 token 的重叠。它相当于在边界处留一条缓冲带，防止一个关键句、一个限定条件恰好被切在缝里，上一块看不全，下一块也接不上。</li>
+</ul>
+<p>这两个数只是起手值，没有放之四海而皆准的标准答案。分块也不是越小越好，或者越大越好，关键是适合你手里的文档和要回答的问题。</p>
+<h2>三、分块策略：由浅到深</h2>
+<p>下面按原来的思路，由浅到深往下讲：先是基础分块，再是结构感知，然后是语义分块和主题分块，最后是小-大分块、代理式分块与混合分块。</p>
+<p>每个策略后面都放一个 Python 最小示例。基础几类用 LangChain 的分块器，LDA 用 scikit-learn，代理式分块用大模型的结构化输出。为了直观，前面的长度都按字符来算；如果你的预算按 token 走，要把分块器的计长方式换成对应的 tokenizer。代码里的参数也是演示用的起点，不要当成硬规定。</p>
+<p>下面的代码按 Python 3.11 和 LangChain 1.x 的接口写。哪个策略要跑，再装对应的依赖，没必要一上来把整套全家桶都塞进生产环境。</p>
+<h3>固定长度分块</h3>
+<p>固定长度分块是最基础的一种：设定一个块大，比如每 256 个字符，或者每 256 个 token，按顺序一刀一刀切下去。它不管句子，也不管段落，只认长度。实现简单、速度快，特别适合拿来当对照基线，或者处理格式非常规整的简单文本。</p>
+<pre><code class="language-python">def fixed_length_chunks(text: str, chunk_size: int = 256,
+                        chunk_overlap: int = 32) -&gt; list[str]:
+    &quot;&quot;&quot;按固定字符数切块，相邻块重叠 chunk_overlap 个字符。&quot;&quot;&quot;
+    if chunk_size &lt;= 0 or not 0 &lt;= chunk_overlap &lt; chunk_size:
+        raise ValueError(&quot;需要 0 &lt;= chunk_overlap &lt; chunk_size&quot;)
+    step = chunk_size - chunk_overlap
+    return [text[i:i + chunk_size]
+            for i in range(0, len(text), step)]
+</code></pre>
+<h3>递归字符分块</h3>
+<p>递归字符分块会挑更自然的地方下手，不是一上来就硬切。它会维护一组分隔符，按优先级一层层退让：先找段落之间的空行，段落内部再找换行，然后找句号、问号，实在找不到再按空格或单个字符切。LangChain 的 <code>RecursiveCharacterTextSplitter</code> 就是这种思路，默认一般按段落、换行、空格、字符的优先级来。</p>
+<p>中文文本建议把常用标点也写进分隔符列表，否则遇到一整段没有换行的中文，可能很快就退到按空格甚至按字切了。</p>
+<pre><code class="language-python">from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=300,
+    chunk_overlap=50,
+    separators=[&quot;\n\n&quot;, &quot;\n&quot;, &quot;。&quot;, &quot;！&quot;, &quot;？&quot;, &quot;；&quot;, &quot;，&quot;, &quot; &quot;, &quot;&quot;],
+    keep_separator=&quot;end&quot;,
+)
+chunks = splitter.create_documents(
+    [text],
+    metadatas=[{&quot;source&quot;: &quot;操作手册.md&quot;}],
+)
+</code></pre>
+<h3>按句分块</h3>
+<p>按句分块是把文本先拆成一句一句，再决定怎么装进块里。它可以每个句子单独成块，也可以把相邻的句子拼到一起，直到接近长度上限为止；块与块之间还可以留一两个重复句，保持衔接。对法律条文、新闻报道、规章制度这类句子边界清楚、本身写得也比较规范的文本，它往往比直接按字数切舒服得多。</p>
+<p>中文可以按句号、问号、叹号这类句末标点分句；英文可以用 NLTK 的 <code>sent_tokenize</code>，但中文别直接拿 <code>nltk.punkt</code> 硬套，它对中文断句不太友好。下面是一个中文分句加上按长度装块的小例子：</p>
+<pre><code class="language-python">import re
+
+def split_sentences(text: str) -&gt; list[str]:
+    parts = re.split(r&quot;(?&lt;=[。！？!?])&quot;, text)
+    return [part.strip() for part in parts if part.strip()]
+
+def sentence_chunks(text: str, max_chars: int = 300,
+                    overlap_sentences: int = 1) -&gt; list[str]:
+    sentences = split_sentences(text)
+    chunks, buf, size = [], [], 0
+    for sentence in sentences:
+        if buf and size + len(sentence) &gt; max_chars:
+            chunks.append(&quot;&quot;.join(buf))
+            buf = buf[-overlap_sentences:] if overlap_sentences else []
+            size = sum(len(s) for s in buf)
+        buf.append(sentence)
+        size += len(sentence)
+    if buf:
+        chunks.append(&quot;&quot;.join(buf))
+    return chunks
+</code></pre>
+<p>这个方法假设每个句子本身不会超过 <code>max_chars</code>。真遇到特别长的句子，还是得再交给递归字符分块兜底。</p>
+<h3>结构感知分块</h3>
+<p>不少文档本来就有现成的结构：Markdown 的标题层级、HTML 的标签、产品手册的章节、客服记录的问答轮次。这些东西就是作者已经画好的内容边界，放着不用，非要按字数硬切，实在可惜。</p>
+<p>按文档结构切，好处不只是“切得整齐”。标题、章节、说话人这些结构信息还能一起保留到元数据里，后面检索可以按章节过滤，也能顺着来源回去定位原文。常见的做法有按 Markdown 标题切、按 HTML 标题切，以及按对话轮次切。</p>
+<p>先看 Markdown 和 HTML。LangChain 提供了 <code>MarkdownHeaderTextSplitter</code> 和 <code>HTMLHeaderTextSplitter</code>，它们会把各自的标题层级写进每个块的 metadata 里。</p>
+<pre><code class="language-python">from langchain_text_splitters import (
+    MarkdownHeaderTextSplitter,
+    HTMLHeaderTextSplitter,
+)
+
+headers = [(&quot;#&quot;, &quot;h1&quot;), (&quot;##&quot;, &quot;h2&quot;), (&quot;###&quot;, &quot;h3&quot;)]
+md_splitter = MarkdownHeaderTextSplitter(headers_to_split_on=headers)
+md_docs = md_splitter.split_text(markdown_text)
+
+headers = [(&quot;h1&quot;, &quot;h1&quot;), (&quot;h2&quot;, &quot;h2&quot;), (&quot;h3&quot;, &quot;h3&quot;)]
+html_splitter = HTMLHeaderTextSplitter(headers_to_split_on=headers)
+html_docs = html_splitter.split_text(html_text)
+</code></pre>
+<p><code>HTMLHeaderTextSplitter</code> 运行时还要装 <code>beautifulsoup4</code> 和 <code>lxml</code>，环境里缺了会直接报 <code>ImportError</code>。它按标题切出来的块也不一定短，遇到超长章节，同样要准备二次切分。</p>
+<p>对话记录又是另一种结构。一问一答本来就是一个完整的小回合，最好一对一对地保留，再把若干回合放到同一个块里。比如每三轮对话作为一块，也可以调成两轮或者五轮。下面假设已经把日志解析成一组 <code>(用户, 助手)</code> 问答对：</p>
+<pre><code class="language-python">def dialogue_chunks(qa_pairs: list[tuple[str, str]],
+                    rounds_per_chunk: int = 3) -&gt; list[str]:
+    chunks = []
+    for start in range(0, len(qa_pairs), rounds_per_chunk):
+        group = qa_pairs[start:start + rounds_per_chunk]
+        chunks.append(&quot;\n&quot;.join(
+            f&quot;用户：{q}\n助手：{a}&quot; for q, a in group
+        ))
+    return chunks
+</code></pre>
+<h3>语义分块</h3>
+<p>字数和标点都不一定靠谱的时候，就只能看内容本身了。语义分块的想法很直接：先用 Embedding 模型把每个句子或小段转成向量，再比较相邻内容的相似度。意思还很连贯，就继续往下并；一旦相似度明显掉下来，说明这里可能换话题了，就在这个位置切一刀。</p>
+<p>LangChain 的 <code>SemanticChunker</code> 就是这么做的。它先按句子拆开，再按设定的断点阈值合并。<code>breakpoint_threshold_type=&quot;percentile&quot;</code> 表示按句间距离的百分位来找断点；<code>breakpoint_threshold_amount=70</code> 可以理解成：距离最大的那约 30% 的位置会被当作候选切点。数值越低，切得越碎；数值越高，切得越整。先从 70 左右开始试，再根据结果调，不要把它当成某个固定真理。</p>
+<pre><code class="language-python">from langchain_experimental.text_splitter import SemanticChunker
+from langchain_huggingface import HuggingFaceEmbeddings
+
+embedding = HuggingFaceEmbeddings(
+    model_name=&quot;BAAI/bge-small-zh-v1.5&quot;
+)
+splitter = SemanticChunker(
+    embeddings=embedding,
+    breakpoint_threshold_type=&quot;percentile&quot;,
+    breakpoint_threshold_amount=70,
+    sentence_split_regex=r&quot;(?&lt;=[。！？!?])(?=[^。！？!?])&quot;,
+)
+docs = splitter.create_documents([text])
+</code></pre>
+<p>这里有个小坑：<code>SemanticChunker</code> 默认的断句正则更偏英文，中文文本最好自己指定句末标点，不然它可能把一整段当成一句。示例里的正则只负责基础分句，遇到成对引号、英文缩写等情况还得换成更合适的句子切分器。语义分块的效果也很依赖 Embedding 模型的质量、阈值和文本本身的结构，免不了要拿真实语料反复试。</p>
+<h3>主题分块</h3>
+<p>语义分块比的是相邻句子的相似度，主题分块则站得更高一点：先用主题模型看文档在讲哪些主题，再按主题的变化来切。原稿里提到的是 LDA（Latent Dirichlet Allocation）主题模型。</p>
+<p>它适合长文档的探索性分析，能帮你看到一篇文章大致从哪个主题转到哪个主题。但它的局限也很明显：结果不太稳定，主题数量、分词、停用词这些都要调，短文本上效果更容易飘，实际项目里用得比较少，不建议直接搬上生产环境。</p>
+<p>下面这段用 scikit-learn 的 LDA 做演示：先给每个段落打上主导主题标签，再把连续同标签的段落拼成一个块。注意，中文要先分词、去掉停用词，再把词用空格连起来再喂给 <code>CountVectorizer</code>。</p>
+<pre><code class="language-python">from sklearn.decomposition import LatentDirichletAllocation
+from sklearn.feature_extraction.text import CountVectorizer
+
+# paragraphs 是已经分好词的段落列表，词之间用空格隔开
+def lda_topic_chunks(paragraphs, n_topics=5):
+    vectorizer = CountVectorizer(token_pattern=r&quot;(?u)\b\w+\b&quot;)
+    X = vectorizer.fit_transform(paragraphs)
+    lda = LatentDirichletAllocation(
+        n_components=n_topics,
+        random_state=42,
+        learning_method=&quot;batch&quot;,
+    )
+    labels = lda.fit_transform(X).argmax(axis=1)
+
+    chunks, buf, current = [], [], labels[0]
+    for paragraph, label in zip(paragraphs, labels):
+        if buf and label != current:
+            chunks.append(&quot;\n&quot;.join(buf))
+            buf = []
+            current = label
+        buf.append(paragraph)
+    if buf:
+        chunks.append(&quot;\n&quot;.join(buf))
+    return chunks
+</code></pre>
+<h3>小-大分块（Parent-Child）</h3>
+<p>切得小，检索准；切得大，上下文全。小-大分块干脆把这两个需求交给两层文档：小块负责被检索到，大块负责被送进大模型。</p>
+<p>建索引时，把文档切成较小的子块，拿子块去做向量检索。一旦某个子块命中，却不把它直接交给模型，而是返回它对应的父文档，或者包含它的一整段、整节内容。这样既保留了小块在匹配上的精度，又补回了回答问题需要的上下文。这跟前面说的父文档检索器（ParentDocumentRetriever）是同一个思路。</p>
+<p>LangChain 里有现成的 <code>ParentDocumentRetriever</code>。下面用 Chroma 当向量库演示，换成你项目里的 Qdrant、Milvus 或别的向量库也完全可以。</p>
+<pre><code class="language-python">from langchain_core.documents import Document
+from langchain_chroma import Chroma
+from langchain_openai import OpenAIEmbeddings
+from langchain_classic.retrievers import ParentDocumentRetriever
+from langchain_classic.storage import InMemoryStore
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+embeddings = OpenAIEmbeddings(model=&quot;text-embedding-3-small&quot;)
+vectorstore = Chroma(
+    collection_name=&quot;rag_parent_child_demo&quot;,
+    embedding_function=embeddings,
+)
+
+child_splitter = RecursiveCharacterTextSplitter(chunk_size=200)
+parent_splitter = RecursiveCharacterTextSplitter(chunk_size=1200)
+retriever = ParentDocumentRetriever(
+    vectorstore=vectorstore,
+    docstore=InMemoryStore(),
+    child_splitter=child_splitter,
+    parent_splitter=parent_splitter,
+)
+
+raw_doc = Document(page_content=text, metadata={&quot;source&quot;: &quot;制度手册.txt&quot;})
+retriever.add_documents([raw_doc])
+results = retriever.invoke(&quot;试用期员工的转正流程是什么？&quot;)
+</code></pre>
+<p>这里 <code>chunk_size=200</code> 和 <code>1200</code> 只是示意。子块多小、父块多大，要看你的文档和问题；父块也不是越大越好，大到把无关内容都带进来，前面的精度优势就没了。</p>
+<p>代码按 LangChain 1.x 的包路径写成：父文档检索器在 <code>langchain-classic</code> 里。如果你用的是 0.3.x 等旧版本，对应的导入路径通常是 <code>langchain.retrievers</code> 和 <code>langchain.storage</code>，装包前先核对一下版本，别把两套路径混着抄。</p>
+<p>示例里的 <code>InMemoryStore</code> 只把父文档放在内存里，进程一重启就没了。演示跑通之后，生产环境要换成合适的持久化 docstore；否则子块索引还在，父文档却找不回来，问答照样会断。</p>
+<h3>代理式分块（Agentic Chunking）</h3>
+<p>再往前一步，就是让大模型直接参与分块。让模型读原文，根据语义判断哪些内容属于一个完整的“知识单元”，在哪儿切、怎么组织，都交给它决定。这样切出来的块，可能比固定规则或单纯的向量相似度更接近人理解文档的方式。</p>
+<p>需要提醒的是，这种做法的质量和成本是绑在一起的：效果可能更细、更有条理，但调用大模型的费用和延迟也高，输出还不一定每次稳定。所以它更适合小规模、内容价值很高的知识库，比如核心科研文献、企业核心专利、重要政策文件等；普通业务知识库没必要一上来就用，生产环境更要慎重。</p>
+<p>下面用 Pydantic 定义输出结构，让模型返回若干知识单元。<code>title</code> 和 <code>question</code> 还能顺手作为后面检索用的辅助信息。</p>
+<pre><code class="language-python">from pydantic import BaseModel, Field
+from langchain_openai import ChatOpenAI
+
+class KnowledgeUnit(BaseModel):
+    title: str = Field(description=&quot;这块知识点的标题&quot;)
+    question: str = Field(description=&quot;这块内容能回答的问题&quot;)
+    content: str = Field(description=&quot;忠于原文的知识内容&quot;)
+
+class KnowledgeUnits(BaseModel):
+    units: list[KnowledgeUnit]
+
+llm = ChatOpenAI(model=&quot;gpt-4o-mini&quot;, temperature=0)
+extractor = llm.with_structured_output(KnowledgeUnits)
+
+prompt = &quot;&quot;&quot;你是一个严谨的文档分析师。请把原文拆成若干个独立的知识单元。
+每个单元只讲清楚一个知识点，并保留原文的条件和限定语。
+不要补充原文没有的信息。输出 title、question、content。
+原文：
+{text}
+&quot;&quot;&quot;
+result = extractor.invoke(prompt.format(text=text))
+for unit in result.units:
+    print(unit.title, unit.question, unit.content, sep=&quot;\n&quot;)
+</code></pre>
+<p>如果原文很长，超过模型一次能读的上下文，就要先用别的方法粗切成合适的段，再交给模型做代理式分块。另外，模型有可能漏掉条件、改动原意或者多编内容，实际使用时最好保留原文位置，做必要的校验。</p>
+<h3>混合分块</h3>
+<p>现实里的文档往往不止一种结构，也很少只适合一种切法。混合分块，就是把前面的策略组合起来用。</p>
+<p>一个很实用的组合是“先按结构粗切，再按递归字符或语义细切”。先用 <code>MarkdownHeaderTextSplitter</code> 之类的工具按标题做第一轮切分，把章节边界和标题元数据保留下来；接着检查每一块的大小，超过阈值的，再用 <code>RecursiveCharacterTextSplitter</code> 或语义分块切一轮。这样既保留原文的结构，又不会让某一个章节动辄几千字、把检索粒度拖垮。</p>
+<p>特别是技术白皮书、年报、长篇手册，或者同时包含文字、表格、代码的复杂文档，这种组合很合适。如果还有图片和表格，先完成 OCR、表格解析，把它们转成带标题或说明的 Markdown/HTML 文本，再做后面的分块；否则单靠文本分块器，处理不了图片里的内容。</p>
+<pre><code class="language-python">from langchain_text_splitters import (
+    MarkdownHeaderTextSplitter,
+    RecursiveCharacterTextSplitter,
+)
+
+header_splitter = MarkdownHeaderTextSplitter(
+    headers_to_split_on=[(&quot;#&quot;, &quot;h1&quot;), (&quot;##&quot;, &quot;h2&quot;), (&quot;###&quot;, &quot;h3&quot;)],
+    strip_headers=False,
+)
+sections = header_splitter.split_text(markdown_text)
+
+fine_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=400,
+    chunk_overlap=60,
+    separators=[&quot;\n\n&quot;, &quot;\n&quot;, &quot;。&quot;, &quot;！&quot;, &quot;？&quot;, &quot;；&quot;, &quot;，&quot;, &quot; &quot;, &quot;&quot;],
+    keep_separator=&quot;end&quot;,
+)
+
+hybrid_chunks = []
+for section in sections:
+    if len(section.page_content) &lt;= 400:
+        hybrid_chunks.append(section)
+    else:
+        hybrid_chunks.extend(fine_splitter.split_documents([section]))
+</code></pre>
+<p>这里第二步用的是递归字符分块，代价低、容易稳住。如果预算允许，也可以把它换成上一节的语义分块，切出来的边界可能更贴近话题变化。<code>split_documents</code> 会保留原文档的 metadata，所以二次切出来的小块依然知道自己在哪一章、哪一节。</p>
+<h2>四、不同分块方式的优劣与适用场景</h2>
+<p>策略没有十全十美。同一套切法，放在制度文件上可能很舒服，放到聊天记录上就可能一塌糊涂。下面把前面提到的几种方式放在一起，逐个说优点、缺点和适用场景。</p>
+<h3>固定长度分块</h3>
+<ul>
+<li>优点：实现最简单，速度快、成本低、结果可复现，拿来当基线非常合适。</li>
+<li>缺点：完全不管语义和句子边界，容易把一句话、一个条件拦腰截断，丢掉上下文。</li>
+<li>适用场景：格式规整、内容本身比较碎的简单文本；更适合做对照基线，不建议直接拿来处理复杂文档。</li>
+</ul>
+<h3>递归字符分块</h3>
+<ul>
+<li>优点：会优先在段落、换行、标点这些较自然的位置切，比固定长度更少破坏语义，同时实现简单、成本低。</li>
+<li>缺点：本质还是规则驱动，并不真正理解内容；遇到没有标点的长句、超长 URL 或专有名词，最后仍然可能要硬切。使用前要针对语料调分隔符和块大小。</li>
+<li>适用场景：通用首选。普通文章、说明文档、产品手册、混合语料都可以先用它跑基线。</li>
+</ul>
+<h3>按句分块</h3>
+<ul>
+<li>优点：以句子为单位，语义比较完整，粒度细；找具体条款、某个事实时命中更干净。</li>
+<li>缺点：单句往往缺少前提和上下文，跨句推理、需要前后条件的问答容易答不全；特别长的句子仍然要再切。</li>
+<li>适用场景：法律条文、新闻报道、规章制度、条款类文本；也适合作为小粒度检索单元，和其他策略配合。</li>
+</ul>
+<h3>结构感知分块</h3>
+<ul>
+<li>优点：利用文档自带的标题、标签和问答轮次，切出来的块更有上下文；还能保留章节、说话人这些 metadata，方便检索时过滤和来源追溯。</li>
+<li>缺点：依赖原文结构规范。格式乱的文档、扫描件效果会打折；有的章节本身太长，有的标题下又只有一句话，块大小可能很不均匀，通常还要二次切分。</li>
+<li>适用场景：Markdown、HTML 技术文档、产品手册、接口文档；有明确说话轮次的客服记录、访谈、会议纪要也很适合。</li>
+</ul>
+<h3>语义分块</h3>
+<ul>
+<li>优点：按内容的变化来找边界，能在没有标题的文章里识别话题转折，块内语义通常更连贯。</li>
+<li>缺点：需要额外的 Embedding 计算，建库更慢、有成本；效果依赖 Embedding 模型、断点阈值和文本结构，要反复实验调参。</li>
+<li>适用场景：没有清晰标题、话题转换又比较明显的长文章、访谈整理、会议转写等多主题文本。</li>
+</ul>
+<h3>主题分块（LDA）</h3>
+<ul>
+<li>优点：从主题分布的角度找边界，适合对长文档做粗略的主题划分和探索性分析。</li>
+<li>缺点：需要设置主题数、预处理文本，结果不稳定，短文本上效果更差；调参成本高，原文也不推荐直接用于生产环境。</li>
+<li>适用场景：长文档的主题演化分析、资料研究等探索性任务，不适合要求稳定复现的生产切分。</li>
+</ul>
+<h3>小-大分块</h3>
+<ul>
+<li>优点：用小块去检索，命中更精准；返回大块或父文档补充上下文，回答更有机会完整。它在检索精度和上下文完整度之间找了个折中。</li>
+<li>缺点：要维护父文档和子文档的映射，存储和管理更复杂；父块太大同样会引入噪声、增加 token 成本，父子块的尺寸都要调。</li>
+<li>适用场景：对问答质量要求高的系统，尤其是技术文档、法律条文、长手册等需要完整上下文的场景。</li>
+</ul>
+<h3>代理式分块</h3>
+<ul>
+<li>优点：让大模型判断语义边界和知识单元，有机会识别固定规则看不出来的结构；切出来的块质量高，还可以顺带生成标题、问题等辅助信息。</li>
+<li>缺点：调用大模型，费用高、延迟长；输出稳定性受模型和 Prompt 影响，可能遗漏原文条件或擅自改写，需要校验和保留原文位置。长文档还可能超出模型上下文，要先粗切。</li>
+<li>适用场景：小规模、高价值的知识库，比如科研文献、企业核心专利、重要政策材料；不建议拿去做大规模、频繁更新的日常切分。</li>
+</ul>
+<h3>混合分块</h3>
+<ul>
+<li>优点：把结构感知与递归字符或语义分块结合，既保留章节和元数据，又能控制块大小，处理真实世界复杂文档更稳。</li>
+<li>缺点：步骤更多，要调的参数也更多，排查问题比单一方法麻烦；前面解析不准确，后面的元数据继承也会跟着错。</li>
+<li>适用场景：结构较完整但内容很长的复杂文档，比如技术白皮书、年报、长篇产品手册，以及包含文字、表格、代码的混合文档。</li>
+</ul>
+<h2>五、如何选择最适合的分块策略？</h2>
+<p>没有哪一种分块策略是万能的，只有更适合你当前数据、业务和资源条件的选择。原稿里给了三个判断顺序，我觉得很实在：先看数据类型，再看业务需求，最后算成本账。</p>
+<p>先说数据类型。结构化程度高的 Markdown、HTML、表单类文档，优先考虑结构感知；有明确说话轮次的客服、访谈记录，就按问答轮次切；没有标题和结构的普通长文本，可以从递归字符开始，话题转折明显的再试语义分块；长文档、复杂度高的文档，可以考虑混合分块。</p>
+<p>再看业务需求。你更需要“查得准”，还是更需要“答得全”？查条款、查编号、查某个操作步骤，句子级或小块检索可能更利落；需要把前因后果讲清楚的高质量问答，就要考虑小-大分块，给模型足够的上下文；需要保留章节出处、按来源过滤的，可以从结构感知入手。</p>
+<p>最后看计算资源和维护成本。规则切分便宜、快，也容易复现；语义分块通常要多跑一遍 Embedding，代理式分块则直接要调用大模型，成本和延迟都上去了。技术选型不能只看理论上限，还要看自己的预算和团队能不能维护。</p>
+<p>更稳妥的落地方式，是用简单高效的方案先跑一个基线，比如递归字符分块加上合适的 overlap。接着看真实问题的失败样本：是句子被切碎了，还是上下文不够，还是结构丢了？再针对性地升级到更复杂的策略。一步一步来，比一上来堆满高级方案更容易找到问题，也更容易证明改动有没有用。</p>
+<h2>六、怎么判断分块结果好不好？</h2>
+<p>分块调得好不好，不能只看感觉，得回到检索和最终回答上来。原稿提到要看两个重点指标，但这里得把一个容易混的地方说清楚：常说的“命中率”和“召回率”不是一回事。</p>
+<p>第一个是 <code>Hit@k</code>，可以理解为“前 k 个检索结果里有没有命中”。只要返回的前 k 块里至少有一块与问题相关、包含能帮助回答的证据，这次就算命中。它看的是有没有“找到”，不要求把所有相关证据都找回来，所以很适合快速看检索有没有着落。</p>
+<p>第二个是 <code>Recall@k</code>，也就是召回率，重点是“相关的证据被找回了多少”。比如一个问题需要两段证据才能答完整，前 5 块只找回其中一段，Hit@5 可以算命中，但证据召回率只有 1/2。如果你只报“召回率 86%”，却不说 k 是多少、相关证据怎么定义，这个数其实没法比较。看召回率时还要一起看 <code>k</code> 和标准证据的切分口径。</p>
+<p>第三个是回答正确率。检索找到材料，不代表最终答案就一定对。把分块方案换掉、其他条件保持不变，在同一套问答测试集上，让模型根据检索结果回答，再看答案是否和标准答案一致、完整。它检验的是从检索到生成的最终结果。</p>
+<p>这三个指标可以放在一起看：命中率低，先查切块、Embedding 和检索；命中率高但召回率低，说明只有部分证据被找到，可能要扩大 k、做多路检索，或者调整父子块；检索指标都不错但回答正确率上不去，就不要再把锅全甩给分块，得检查上下文是否冲突、Prompt 是否合适、模型有没有按证据回答。固定同一批问题、同一个模型和同一份上下文预算，每次只改一个分块变量，结果才有比较的意义。</p>
+<h2>七、总结</h2>
+<p>分块不是什么高深的算法，但它绝对不是建库前顺手切一下的杂活。它往下决定 Embedding 能看到什么语义，往上影响检索能不能命中，也决定模型最终能拿到多少合适的上下文。原始文档选什么样的切法、<code>chunk_size</code> 和 <code>chunk_overlap</code> 怎么设、需不需要结构信息或父子文档，这些都要结合数据特点、业务需求和成本来定。</p>
+<p>没有万能的分块方案，先跑基线，再做评估，再迭代。把分块这一关打好，后面的检索优化和生成才有一个可靠的地基。</p>
+      </article>
+      <div class="article__meta mono"><span>文 / 胡运奇</span><span class="article__meta-links"><a class="link mono article__word" href="https://github.com/hudashuai36493729/rag-knowledge-articles/raw/main/RAG%E7%9F%A5%E8%AF%86%E5%BA%93%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5.docx" target="_blank" rel="noopener" data-cursor="下载">下载 Word 版 <b>↓</b></a><a class="link mono" href="works.html#articles" data-cursor="返回">← 返回全部文章</a></span></div>
+    </div>
+  </section>
+
+  <section class="article-nav" id="more" data-rail="继续读" data-pose="0.72,0.2,1.1,0.1,-0.5,0.05">
+    <div class="wrap">
+      <div class="article-nav__grid">
+        <a class="article-nav__item" href="article-8.html" data-cursor="上一篇"><span class="mono">← PREV</span><b>多Agent协同与工具接入</b></a>
+        <a class="article-nav__item article-nav__item--next" href="article-10.html" data-cursor="下一篇"><span class="mono">NEXT →</span><b>RAG知识库优化策略</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <p class="mono footer__h">胡运奇</p>
+        <p>会业务的 ai 软件开发者<br>营销做起 · 代码入行 · AI 加持</p>
+      </div>
+      <div>
+        <p class="mono footer__h">打个招呼</p>
+        <p><a href="tel:15537409718">155 3740 9718</a><br><a href="mailto:364993729@qq.com">364993729@qq.com</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">四处看看</p>
+        <p><a href="index.html">首页</a><br><a href="about.html">我的经历</a><br><a href="works.html">作品</a><br><a href="works.html#skills">Skill</a><br><a href="works.html#articles">文章</a><br><a href="contact.html">联系</a></p>
+      </div>
+      <div>
+        <p class="mono footer__h">其他</p>
+        <p><a href="https://github.com/hudashuai36493729" target="_blank" rel="noopener me">GitHub</a><br><a href="assets/胡运奇-简历.pdf" download>简历下载</a></p>
+      </div>
+    </div>
+    <svg class="footer__logo" role="img" aria-label="SeeK"><use href="#logo-footer"/></svg>
+    <div class="footer__row mono">
+      <span>© <span class="year">2026</span> 胡运奇</span>
+      <nav class="footer__legal" aria-label="Legal"><a href="about.html">我的经历</a><a href="works.html">作品</a></nav>
+      <span>江苏 · 苏州 — <time class="clock">--:--:--</time></span>
+      <a class="footer__top" href="#top" data-magnetic>回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=20261226a"></script>
+</body>
+</html>
